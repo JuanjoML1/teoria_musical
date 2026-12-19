@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Teoría musical</title>
+        <meta name="description" content="Acordes, escalas y armonía para guitarra, ukelele y guitarlele.">
+        <link rel="stylesheet" href="css/colores.css">
+        <link rel="stylesheet" href="css/estilo.css">
+        <link rel="stylesheet" href="css/estilo-texto.css">
+        <link rel="stylesheet" href="css/teoria.css">
+    </head>
+
+    <body>
+
+        <!-- Botonera: la misma que en los cancioneros -->
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-home" class="oculto">🏠</button>
+                <button id="btn-menu" title="Secciones" aria-label="Secciones">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+                <button id="btn-tools" title="Herramientas" aria-label="Herramientas">⚙️</button>
+                <button id="btn-acerca" class="oculto">❓</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <h1>Teoría musical</h1>
+            <p class="subtitulo">Acordes, escalas y armonía para guitarra, ukelele y guitarlele</p>
+            <div id="buscador-container">
+                <input type="text" id="buscador" placeholder="Buscar: cejilla, cadencia, modos... o un acorde (Lam7 + Enter)">
+            </div>
+        </div>
+
+        <!-- Menú ☰ -->
+        <div id="secciones-lateral">
+            <a href="#bloque-toca" class="btn-indice">🎸 Toca</a>
+            <a href="#bloque-entiende" class="btn-indice">📖 Entiende</a>
+            <a href="#bloque-instrumentos" class="btn-indice">🪕 Instrumentos</a>
+            <a href="#bloque-herramientas" class="btn-indice">🧰 Herramientas</a>
+            <a href="#bloque-rutas" class="btn-indice">🧭 Rutas</a>
+        </div>
+
+        <!-- Menú ⚙️ -->
+        <div id="tools-lateral">
+            <a href="acordes.html" class="btn-indice">Diccionario de acordes</a>
+            <a class="btn-indice">Mástil interactivo</a>
+            <a class="btn-indice">Círculo de quintas</a>
+            <a class="btn-indice">Campo armónico</a>
+            <a class="btn-indice">Calculadora de cejilla</a>
+            <a class="btn-indice">Identificador de acordes</a>
+        </div>
+
+        <!-- Presentación -->
+        <section class="presentacion">
+            <h2>Los cuatro acordes del pop, <span id="progresion-instrumento">en guitarra</span></h2>
+            <p>Do – Lam – Fa – Sol: con estos cuatro acordes se tocan cientos de canciones.
+                <span id="progresion-modo">Ves qué dedo pisa cada nota.</span></p>
+            <div id="progresion-pop" aria-live="polite"></div>
+            <p class="ayuda-botones">
+                Prueba los botones: <kbd>G</kbd>/<kbd>U</kbd>/<kbd>L</kbd> cambia entre guitarra, ukelele y
+                guitarlele; 🎸/📖 cambia de nivel: <em>Usuario</em> (dedos) o
+                <em>Aprendiz</em> (intervalos).
+            </p>
+        </section>
+
+        <main id="contenido">
+
+            <!-- TOCA: nivel Usuario -->
+            <section class="bloque" id="bloque-toca">
+                <h2>🎸 Toca</h2>
+                <p>Para empezar a tocar ya: acordes, rasgueos y trucos, sin teoría obligatoria.</p>
+                <div class="rejilla">
+                    <a class="tarjeta" href="acordes.html" data-clave="acordes diccionario buscar">
+                        <span class="icono">📕</span>
+                        <strong>Diccionario de acordes</strong>
+                        <span class="desc">Todas las posiciones en guitarra, ukelele y guitarlele, con su sonido.</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="afinar diagrama empezar">
+                        <span class="icono">👣</span>
+                        <strong>Primeros pasos</strong>
+                        <span class="desc">Afinar, leer un diagrama y poner tus primeros acordes.</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="ritmo rasgueo compás vals 6/8 rumba">
+                        <span class="icono">🥁</span>
+                        <strong>Rasgueos</strong>
+                        <span class="desc">4/4, vals, 6/8, balada, pop y rumba.</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="tonalidad tono acordes de una canción">
+                        <span class="icono">🎼</span>
+                        <strong>Los acordes de cada tono</strong>
+                        <span class="desc">Si la canción está en Sol, ¿qué acordes van a salir?</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="cejilla capo transportar cambiar tono">
+                        <span class="icono">🔧</span>
+                        <strong>Cejilla y capo</strong>
+                        <span class="desc">Tocar en tonos difíciles con formas fáciles.</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ENTIENDE: nivel Aprendiz -->
+            <section class="bloque" id="bloque-entiende">
+                <h2>📖 Entiende</h2>
+                <p>La teoría, paso a paso. Cada apartado lleva su nivel:</p>
+                <p class="leyenda">
+                    <span class="nivel b">B</span> básico
+                    <span class="nivel m">M</span> medio
+                    <span class="nivel a">A</span> avanzado
+                </p>
+                <div class="rejilla">
+                    <a class="tarjeta pronto" data-clave="notas ritmo intervalos escalas campo armónico círculo de quintas inversiones">
+                        <span class="icono">1</span>
+                        <strong>Lo básico</strong>
+                        <span class="desc">Notas, ritmo, intervalos, escalas, campo armónico y círculo de quintas.</span>
+                        <span class="niveles"><span class="nivel b">B</span></span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="tríadas tétradas séptima sus add power chords tensiones inversiones">
+                        <span class="icono">E1</span>
+                        <strong>Formación de acordes</strong>
+                        <span class="desc">De los power chords a las tensiones alteradas.</span>
+                        <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="tonal funciones dominante cadencias modulación dominantes secundarios intercambio pachelbel">
+                        <span class="icono">2</span>
+                        <strong>Armonía tonal funcional</strong>
+                        <span class="desc">Funciones, cadencias, modulación, dominantes secundarios y recursos clásicos.</span>
+                        <span class="niveles"><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="modos dórico frigio lidio mixolidio subcomplejos jazz">
+                        <span class="icono">3</span>
+                        <strong>Armonía modal tonal</strong>
+                        <span class="desc">Los modos, sus acordes determinantes y los subcomplejos.</span>
+                        <span class="niveles"><span class="nivel a">A</span></span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="modal moderna">
+                        <span class="icono">4</span>
+                        <strong>Armonía modal moderna</strong>
+                        <span class="desc">En construcción.</span>
+                        <span class="niveles"><span class="nivel a">A</span></span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="historia origen grecia gregoriano polifonía">
+                        <span class="icono">H1</span>
+                        <strong>El origen de la armonía</strong>
+                        <span class="desc">De Pitágoras y el canto gregoriano a la tríada.</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- INSTRUMENTOS -->
+            <section class="bloque" id="bloque-instrumentos">
+                <h2>🪕 Instrumentos</h2>
+                <p>Lo específico de cada instrumento.</p>
+                <div class="rejilla">
+                    <a class="tarjeta pronto" data-clave="guitarra rítmica acordes abiertos cejilla caged drops jazz">
+                        <span class="icono">🎸</span>
+                        <strong>Guitarra rítmica</strong>
+                        <span class="desc">Acordes abiertos, cejillas, CAGED, inversiones y acordes de jazz.</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="guitarra solista escalas pentatónica arpegios">
+                        <span class="icono">🎸</span>
+                        <strong>Guitarra solista</strong>
+                        <span class="desc">Escala mayor, pentatónicas, arpegios y subcomplejos en el mástil.</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="ukelele afinación gcea low-g barítono">
+                        <span class="icono">🪕</span>
+                        <strong>Ukelele</strong>
+                        <span class="desc">Afinaciones, acordes y rasgueos propios del ukelele.</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="guitarlele ukelele guitarra conversión formas">
+                        <span class="icono">🔁</span>
+                        <strong>Ya sé guitarra, ¿y el ukelele?</strong>
+                        <span class="desc">Las mismas formas con otro nombre: cómo pasar de un instrumento a otro.</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- HERRAMIENTAS -->
+            <section class="bloque" id="bloque-herramientas">
+                <h2>🧰 Herramientas</h2>
+                <p>Para practicar y para explicar en clase.</p>
+                <div class="rejilla">
+                    <a class="tarjeta pronto" data-clave="mástil escalas modos arpegios posiciones caged">
+                        <span class="icono">🎯</span>
+                        <strong>Mástil interactivo</strong>
+                        <span class="desc">Escalas, modos y arpegios en cualquier tono.</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="círculo quintas tonalidades armadura relativo">
+                        <span class="icono">⭕</span>
+                        <strong>Círculo de quintas</strong>
+                        <span class="desc">Tonalidades, relativos y armaduras de un vistazo.</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="campo armónico grados funciones dominantes secundarios">
+                        <span class="icono">🧱</span>
+                        <strong>Campo armónico</strong>
+                        <span class="desc">Los acordes de cada tonalidad y su función.</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="cejilla capo transportar">
+                        <span class="icono">🧮</span>
+                        <strong>Calculadora de cejilla</strong>
+                        <span class="desc">«Está en Mib: cejilla en el 3 y toca en Do».</span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="identificar nombre de un acorde">
+                        <span class="icono">🔍</span>
+                        <strong>Identificador de acordes</strong>
+                        <span class="desc">Pisa unas notas y te dice qué acorde es.</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- RUTAS -->
+            <section class="bloque" id="bloque-rutas">
+                <h2>🧭 Rutas</h2>
+                <p>Itinerarios guiados, de principio a fin.</p>
+                <div class="rejilla">
+                    <a class="tarjeta pronto" data-clave="coro parroquia ruta">
+                        <span class="icono">🙏</span>
+                        <strong>Ruta del coro</strong>
+                        <span class="desc">Ocho paradas para acompañar canciones en misa.</span>
+                        <span class="niveles"><span class="nivel b">B</span></span>
+                    </a>
+                    <a class="tarjeta pronto" data-clave="pop rock clase ruta">
+                        <span class="icono">🤘</span>
+                        <strong>Ruta pop-rock</strong>
+                        <span class="desc">El camino de las clases: de los acordes abiertos a los solos.</span>
+                        <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span></span>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <p id="sin-resultados" class="oculto">No hay nada con ese nombre... todavía.</p>
+
+        <footer>
+            Teoría musical · Juanjo Moreno
+        </footer>
+
+        <script src="js/barra_lateral.js"></script>
+        <script src="js/preferencias.js"></script>
+        <script src="datos/acordes-guitarra.js"></script>
+        <script src="js/motor-acordes.js"></script>
+        <script src="js/diagrama.js"></script>
+        <script src="js/portada.js"></script>
+    </body>
+
+</html>

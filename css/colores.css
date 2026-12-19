@@ -1,0 +1,49 @@
+/* =====================================================
+   colores.css
+   Solo colores. Común a los dos cancioneros.
+   ===================================================== */
+
+/* ---------- Modo claro ---------- */
+:root {
+    --bg: #ffffff;
+    --bg-lateral: #e0e0e0;
+    --bg-listas: #f0f0f0;
+
+    --texto: #000000;
+
+    --linea-clara: #cccccc;
+
+    --hover-lista: #d8d8d8;
+
+    --sombra: rgba(0, 0, 0, 0.2);
+
+    /* Colores musicales */
+    --estribillo: #00028e;
+    --puente: #aa8844;
+    --solo: #662200;
+    --acorde-gr: #cc0000;
+    --acorde-ag: #337733;
+}
+
+/* ---------- Modo oscuro ----------
+   Solo se redefine lo que cambia. */
+body.dark {
+    --bg: #121212;
+    --bg-lateral: #1e1e1e;
+    --bg-listas: #2a2a2a;
+
+    --texto: #f0f0f0;
+
+    --linea-clara: #dddddd;
+
+    --hover-lista: #3d3d3d;
+
+    --sombra: rgba(0, 0, 0, 0.7);
+
+    /* Colores musicales */
+    --estribillo: #4da6ff;
+    --puente: #d9b26f;
+    --solo: #aa6600;
+    --acorde-gr: #ff6666;
+    --acorde-ag: #66cc66;
+}

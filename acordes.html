@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Diccionario de acordes · Teoría musical</title>
+        <meta name="description" content="Posiciones de acordes para guitarra, ukelele y guitarlele.">
+        <link rel="stylesheet" href="css/colores.css">
+        <link rel="stylesheet" href="css/estilo.css">
+        <link rel="stylesheet" href="css/estilo-texto.css">
+        <link rel="stylesheet" href="css/teoria.css">
+    </head>
+
+    <body class="pagina-diccionario">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-home" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <h1>Diccionario de acordes</h1>
+            <div id="buscador-container">
+                <input type="text" id="buscador" autocomplete="off" spellcheck="false"
+                    placeholder="Escribe un acorde: Lam7, Re/Fa#, Sol#m7b5, Cmaj9...">
+            </div>
+            <div id="selector-raiz" class="selector-raiz" role="group" aria-label="Tónica"></div>
+            <div class="fila-tipo">
+                <label for="selector-tipo">Tipo:</label>
+                <select id="selector-tipo"></select>
+            </div>
+        </div>
+
+        <section id="resumen" class="resumen oculto" aria-live="polite">
+            <div class="resumen-cabecera">
+                <h2 id="resumen-nombre"></h2>
+                <button id="btn-escuchar" class="btn-escuchar" title="Escuchar" aria-label="Escuchar">▶</button>
+            </div>
+            <p id="resumen-descripcion"></p>
+            <p class="formula" id="resumen-formula"></p>
+        </section>
+
+        <p id="mensaje" class="mensaje"></p>
+
+        <main id="resultados"></main>
+
+        <footer>
+            Posiciones de guitarra tomadas de los apuntes <em>Guitarra Rítmica I</em> y <em>II</em>.
+            En ukelele y guitarlele se obtienen a partir de ellas.
+        </footer>
+
+        <script src="js/barra_lateral.js"></script>
+        <script src="js/preferencias.js"></script>
+        <script src="datos/acordes-guitarra.js"></script>
+        <script src="js/motor-acordes.js"></script>
+        <script src="js/diagrama.js"></script>
+        <script src="js/sonido.js"></script>
+        <script src="js/diccionario.js"></script>
+    </body>
+
+</html>

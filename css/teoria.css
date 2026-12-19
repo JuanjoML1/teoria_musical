@@ -1,0 +1,568 @@
+/* =====================================================
+   teoria.css
+   Lo propio del portal de teoría (portada, diccionario...). Los archivos colores.css,
+   estilo.css y estilo-texto.css son copia de los cancioneros
+   y conviene no tocarlos para poder sincronizarlos.
+   ===================================================== */
+
+/* ---------- Colores propios del portal ---------- */
+:root {
+    --nivel-b: #2e7d32;   /* básico   (B) */
+    --nivel-m: #b26a00;   /* medio    (M) */
+    --nivel-a: #b00020;   /* avanzado (A) */
+    --tarjeta-borde: var(--linea-clara);
+}
+
+body.dark {
+    --nivel-b: #66cc66;
+    --nivel-m: #e0a040;
+    --nivel-a: #ff6b7f;
+}
+
+/* -----------------------------------------------------
+   Cabecera
+   ----------------------------------------------------- */
+#barra-fija h1 {
+    margin: 0 0 0.2em;
+}
+
+.subtitulo {
+    margin: 0 0 0.8em;
+    opacity: 0.75;
+}
+
+#barra-fija #buscador-container {
+    margin-bottom: 0;
+}
+
+/* -----------------------------------------------------
+   Presentación: la progresión de ejemplo
+   ----------------------------------------------------- */
+.presentacion {
+    margin: 1.5em 0 0.5em;
+    padding: 1.2em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg-listas);
+}
+
+.presentacion h2 {
+    margin: 0 0 0.3em;
+    font-size: 1.3em;
+}
+
+.presentacion p {
+    margin: 0.3em 0;
+}
+
+.ayuda-botones {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.ayuda-botones kbd {
+    display: inline-block;
+    min-width: 1.4em;
+    padding: 0 0.3em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 4px;
+    background: var(--bg);
+    font-family: system-ui, sans-serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+#progresion-pop {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5em;
+    margin: 1em 0 0.3em;
+}
+
+.acorde {
+    display: block;
+    margin: 0;
+    color: var(--texto);
+    text-align: center;
+    text-decoration: none;
+}
+
+.pie-acorde {
+    font-size: 1.05em;
+}
+
+.acorde small {
+    opacity: 0.7;
+}
+
+.cifra-en {
+    opacity: 0.6;
+}
+
+/* Diagrama SVG (los colores salen de colores.css) */
+.diagrama {
+    display: block;
+    width: 140px;
+    height: auto;
+    margin: 0 auto 0.3em;
+    overflow: visible;
+}
+
+.diagrama .cejuela { fill: var(--texto); }
+.diagrama .traste  { stroke: var(--linea-clara); stroke-width: 1.5; }
+.diagrama .cuerda  { stroke: var(--texto); stroke-width: 1.2; opacity: 0.7; }
+.diagrama .cejilla { fill: var(--estribillo); opacity: 0.85; }
+
+.diagrama .punto { fill: var(--estribillo); }
+.diagrama .punto.raiz { fill: var(--acorde-gr); }
+
+.diagrama .aire {
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 1.5;
+}
+.diagrama .aire.raiz { stroke: var(--acorde-gr); stroke-width: 2.2; }
+
+.diagrama text {
+    font-family: Arial, sans-serif;
+    text-anchor: middle;
+}
+.diagrama .etiqueta { fill: #fff; font-size: 14px; font-weight: bold; }
+.diagrama .etiqueta.media { font-size: 12px; }
+.diagrama .etiqueta.larga { font-size: 10px; }
+.diagrama .num-traste { fill: var(--texto); font-size: 14px; font-weight: bold; opacity: 0.85; text-anchor: start; }
+.diagrama .etiqueta-aire { fill: var(--texto); font-size: 12px; font-weight: bold; }
+.diagrama .marca { fill: var(--texto); font-size: 18px; opacity: 0.75; }
+
+body.dark .diagrama .etiqueta { fill: #121212; }
+
+/* -----------------------------------------------------
+   Bloques de contenido (Toca, Entiende, ...)
+   Con nivel Aprendiz, "Entiende" pasa delante de "Toca".
+   ----------------------------------------------------- */
+#contenido {
+    display: flex;
+    flex-direction: column;
+}
+
+#bloque-toca      { order: 1; }
+#bloque-entiende  { order: 2; }
+#bloque-instrumentos { order: 3; }
+#bloque-herramientas { order: 4; }
+#bloque-rutas     { order: 5; }
+
+body.nivel-aprendiz #bloque-entiende { order: 0; }
+
+.bloque h2 {
+    margin: 1.2em 0 0.2em;
+}
+
+.bloque > p {
+    margin: 0 0 0.8em;
+    opacity: 0.8;
+}
+
+/* -----------------------------------------------------
+   Tarjetas
+   ----------------------------------------------------- */
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+}
+
+.tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    padding: 0.9em 1em;
+    border: 1px solid var(--tarjeta-borde);
+    border-radius: 8px;
+    background-color: var(--bg-listas);
+    color: var(--texto);
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+a.tarjeta[href]:hover {
+    background-color: var(--hover-lista);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--sombra);
+}
+
+.tarjeta .icono {
+    font-size: 1.6em;
+    line-height: 1;
+}
+
+.tarjeta strong {
+    font-size: 1.05em;
+}
+
+.tarjeta .desc {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Páginas aún sin hacer: tarjeta sin enlace */
+.tarjeta.pronto {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.tarjeta.pronto::after {
+    content: "Próximamente";
+    position: absolute;
+    top: 0.6em;
+    right: 0.7em;
+    font-size: 0.7em;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Etiquetas de nivel (B) (M) (A) */
+.niveles {
+    display: flex;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 0.3em;
+}
+
+.nivel {
+    padding: 0 0.45em;
+    border: 1.5px solid currentColor;
+    border-radius: 10px;
+    font-size: 0.75em;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.nivel.b { color: var(--nivel-b); }
+.nivel.m { color: var(--nivel-m); }
+.nivel.a { color: var(--nivel-a); }
+
+/* Leyenda de niveles */
+.leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8em;
+    align-items: center;
+    font-size: 0.9em;
+}
+
+#sin-resultados {
+    margin: 2em 0;
+    text-align: center;
+    opacity: 0.7;
+}
+
+/* -----------------------------------------------------
+   Pie
+   ----------------------------------------------------- */
+footer {
+    margin-top: 3em;
+    padding-top: 1em;
+    border-top: 1px solid var(--linea-clara);
+    font-size: 0.85em;
+    text-align: center;
+    opacity: 0.7;
+}
+
+/* -----------------------------------------------------
+   Móvil (≤ 768 px): mismo corte que los cancioneros
+   ----------------------------------------------------- */
+@media (max-width: 768px) {
+    body {
+        padding-top: calc(var(--alto-botonera) + 10px);
+    }
+
+    .diagrama {
+        width: 100px;
+    }
+
+    #progresion-pop {
+        gap: 0.8em;
+    }
+}
+
+/* =====================================================
+   Diccionario de acordes (acordes.html)
+   ===================================================== */
+.selector-raiz {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0.6em 0 0.4em;
+}
+
+.selector-raiz button,
+.fila-tipo select {
+    padding: 4px 8px;
+    border: 1px solid var(--linea-clara);
+    border-radius: 6px;
+    background: var(--bg-listas);
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+}
+
+.selector-raiz button {
+    min-width: 3.2em;
+    line-height: 1.15;
+}
+
+.selector-raiz button .alt {
+    display: block;
+    font-size: 0.7em;
+    opacity: 0.7;
+}
+
+.selector-raiz button:hover { background: var(--hover-lista); }
+
+.selector-raiz button.activo {
+    border-color: var(--estribillo);
+    background: var(--estribillo);
+    color: var(--bg);
+    font-weight: bold;
+}
+
+.fila-tipo {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.fila-tipo select {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 600px;
+}
+
+/* En el diccionario la cabecera no se queda fija: ocuparía media pantalla */
+.pagina-diccionario #barra-fija {
+    position: static;
+}
+
+/* Resumen del acorde */
+.resumen {
+    margin: 1.2em 0 0.5em;
+    padding: 1em 1.2em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg-listas);
+}
+
+.resumen-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+}
+
+.resumen h2 {
+    margin: 0;
+    font-size: 2em;
+}
+
+.resumen p {
+    margin: 0.4em 0 0;
+}
+
+.formula {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.nota-formula {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 2.6em;
+    padding: 3px 6px;
+    border: 1px solid var(--linea-clara);
+    border-radius: 6px;
+    background: var(--bg);
+    font-size: 0.9em;
+}
+
+.nota-formula b {
+    color: var(--estribillo);
+}
+
+.nota-formula.raiz b {
+    color: var(--acorde-gr);
+}
+
+.btn-escuchar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0 0 0 3px;
+    border: none;
+    border-radius: 50%;
+    background: var(--estribillo);
+    color: var(--bg);
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.btn-escuchar:hover { transform: scale(1.08); }
+.btn-escuchar:active { transform: scale(0.95); }
+
+.btn-escuchar.pequeno {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+    flex: 0 0 auto;
+}
+
+.mensaje {
+    min-height: 0;
+    margin: 0.4em 0;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+/* Grupos de posiciones */
+.grupo-posiciones {
+    margin: 1em 0;
+}
+
+.grupo-posiciones summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.grupo-posiciones summary::-webkit-details-marker { display: none; }
+
+.grupo-posiciones summary h3 {
+    display: inline-block;
+    margin: 0.3em 0;
+}
+
+.grupo-posiciones summary h3::before {
+    content: "▸ ";
+    opacity: 0.6;
+}
+
+.grupo-posiciones[open] summary h3::before {
+    content: "▾ ";
+}
+
+.cuenta {
+    padding: 0 0.5em;
+    border-radius: 10px;
+    background: var(--bg-listas);
+    font-size: 0.75em;
+    font-weight: normal;
+}
+
+.explica {
+    margin: 0 0 0.6em;
+    font-size: 0.9em;
+    opacity: 0.75;
+}
+
+.rejilla-acordes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+}
+
+.subgrupo-inversion {
+    margin: 0.4em 0 1em 1.2em;
+}
+
+.subgrupo-inversion summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.subgrupo-inversion summary::-webkit-details-marker { display: none; }
+
+.subgrupo-inversion summary h4 {
+    display: inline-block;
+    margin: 0.3em 0 0.5em;
+}
+
+.subgrupo-inversion summary h4::before { content: "▸ "; opacity: 0.6; }
+.subgrupo-inversion[open] summary h4::before { content: "▾ "; }
+
+.explica-corta {
+    margin-left: 0.4em;
+    font-size: 0.85em;
+    font-weight: normal;
+    opacity: 0.7;
+}
+
+.tarjeta-acorde {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0.7em 0.5em 0.5em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg-listas);
+}
+
+.tarjeta-acorde .diagrama {
+    width: 150px;
+    max-width: 100%;
+}
+
+.tarjeta-acorde figcaption {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: auto;
+    font-size: 0.8em;
+    line-height: 1.25;
+}
+
+.aviso {
+    color: var(--acorde-gr);
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .rejilla-acordes {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+
+    .tarjeta-acorde .diagrama {
+        width: 125px;
+    }
+
+    .subgrupo-inversion {
+        margin-left: 0.4em;
+    }
+
+    .resumen h2 {
+        font-size: 1.5em;
+    }
+}
+
+.aprox {
+    opacity: 0.6;
+    cursor: help;
+}
+
+.etiqueta-pos {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.etiqueta-pos .linea1 {
+    font-size: 1.1em;
+}
+
+.etiqueta-pos .linea2 {
+    opacity: 0.75;
+}

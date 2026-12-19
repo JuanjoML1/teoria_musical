@@ -1,0 +1,282 @@
+/* =====================================================
+   portada.css
+   Lo propio del portal de teoría. Los archivos colores.css,
+   estilo.css y estilo-texto.css son copia de los cancioneros
+   y conviene no tocarlos para poder sincronizarlos.
+   ===================================================== */
+
+/* ---------- Colores propios del portal ---------- */
+:root {
+    --nivel-b: #2e7d32;   /* básico   (B) */
+    --nivel-m: #b26a00;   /* medio    (M) */
+    --nivel-a: #b00020;   /* avanzado (A) */
+    --tarjeta-borde: var(--linea-clara);
+}
+
+body.dark {
+    --nivel-b: #66cc66;
+    --nivel-m: #e0a040;
+    --nivel-a: #ff6b7f;
+}
+
+/* -----------------------------------------------------
+   Cabecera
+   ----------------------------------------------------- */
+#barra-fija h1 {
+    margin: 0 0 0.2em;
+}
+
+.subtitulo {
+    margin: 0 0 0.8em;
+    opacity: 0.75;
+}
+
+#barra-fija #buscador-container {
+    margin-bottom: 0;
+}
+
+/* -----------------------------------------------------
+   Presentación: la progresión de ejemplo
+   ----------------------------------------------------- */
+.presentacion {
+    margin: 1.5em 0 0.5em;
+    padding: 1.2em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg-listas);
+}
+
+.presentacion h2 {
+    margin: 0 0 0.3em;
+    font-size: 1.3em;
+}
+
+.presentacion p {
+    margin: 0.3em 0;
+}
+
+.ayuda-botones {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.ayuda-botones kbd {
+    display: inline-block;
+    min-width: 1.4em;
+    padding: 0 0.3em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 4px;
+    background: var(--bg);
+    font-family: system-ui, sans-serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+#progresion-pop {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5em;
+    margin: 1em 0 0.3em;
+}
+
+.acorde {
+    margin: 0;
+    text-align: center;
+}
+
+.acorde figcaption {
+    font-size: 1.05em;
+}
+
+.acorde small {
+    opacity: 0.7;
+}
+
+.cifra-en {
+    opacity: 0.6;
+}
+
+/* Diagrama SVG (los colores salen de colores.css) */
+.diagrama {
+    display: block;
+    width: 130px;
+    height: auto;
+    margin: 0 auto 0.3em;
+    overflow: visible;
+}
+
+.diagrama .cejuela { fill: var(--texto); }
+.diagrama .traste  { stroke: var(--linea-clara); stroke-width: 1.5; }
+.diagrama .cuerda  { stroke: var(--texto); stroke-width: 1.2; opacity: 0.7; }
+.diagrama .cejilla { fill: var(--estribillo); opacity: 0.85; }
+
+.diagrama .punto { fill: var(--estribillo); }
+.diagrama .punto.raiz { fill: var(--acorde-gr); }
+
+.diagrama .aire {
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 1.5;
+}
+.diagrama .aire.raiz { stroke: var(--acorde-gr); stroke-width: 2.2; }
+
+.diagrama text {
+    font-family: Arial, sans-serif;
+    text-anchor: middle;
+}
+.diagrama .etiqueta { fill: #fff; font-size: 11px; font-weight: bold; }
+.diagrama .etiqueta-aire { fill: var(--texto); font-size: 10px; }
+.diagrama .marca { fill: var(--texto); font-size: 15px; opacity: 0.7; }
+
+body.dark .diagrama .etiqueta { fill: #121212; }
+
+/* -----------------------------------------------------
+   Bloques de contenido (Toca, Entiende, ...)
+   Con nivel Aprendiz, "Entiende" pasa delante de "Toca".
+   ----------------------------------------------------- */
+#contenido {
+    display: flex;
+    flex-direction: column;
+}
+
+#bloque-toca      { order: 1; }
+#bloque-entiende  { order: 2; }
+#bloque-instrumentos { order: 3; }
+#bloque-herramientas { order: 4; }
+#bloque-rutas     { order: 5; }
+
+body.nivel-aprendiz #bloque-entiende { order: 0; }
+
+.bloque h2 {
+    margin: 1.2em 0 0.2em;
+}
+
+.bloque > p {
+    margin: 0 0 0.8em;
+    opacity: 0.8;
+}
+
+/* -----------------------------------------------------
+   Tarjetas
+   ----------------------------------------------------- */
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+}
+
+.tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    padding: 0.9em 1em;
+    border: 1px solid var(--tarjeta-borde);
+    border-radius: 8px;
+    background-color: var(--bg-listas);
+    color: var(--texto);
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+a.tarjeta[href]:hover {
+    background-color: var(--hover-lista);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--sombra);
+}
+
+.tarjeta .icono {
+    font-size: 1.6em;
+    line-height: 1;
+}
+
+.tarjeta strong {
+    font-size: 1.05em;
+}
+
+.tarjeta .desc {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Páginas aún sin hacer: tarjeta sin enlace */
+.tarjeta.pronto {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.tarjeta.pronto::after {
+    content: "Próximamente";
+    position: absolute;
+    top: 0.6em;
+    right: 0.7em;
+    font-size: 0.7em;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Etiquetas de nivel (B) (M) (A) */
+.niveles {
+    display: flex;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 0.3em;
+}
+
+.nivel {
+    padding: 0 0.45em;
+    border: 1.5px solid currentColor;
+    border-radius: 10px;
+    font-size: 0.75em;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.nivel.b { color: var(--nivel-b); }
+.nivel.m { color: var(--nivel-m); }
+.nivel.a { color: var(--nivel-a); }
+
+/* Leyenda de niveles */
+.leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8em;
+    align-items: center;
+    font-size: 0.9em;
+}
+
+#sin-resultados {
+    margin: 2em 0;
+    text-align: center;
+    opacity: 0.7;
+}
+
+/* -----------------------------------------------------
+   Pie
+   ----------------------------------------------------- */
+footer {
+    margin-top: 3em;
+    padding-top: 1em;
+    border-top: 1px solid var(--linea-clara);
+    font-size: 0.85em;
+    text-align: center;
+    opacity: 0.7;
+}
+
+/* -----------------------------------------------------
+   Móvil (≤ 768 px): mismo corte que los cancioneros
+   ----------------------------------------------------- */
+@media (max-width: 768px) {
+    body {
+        padding-top: calc(var(--alto-botonera) + 10px);
+    }
+
+    .diagrama {
+        width: 100px;
+    }
+
+    #progresion-pop {
+        gap: 0.8em;
+    }
+}

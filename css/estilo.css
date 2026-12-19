@@ -1,0 +1,401 @@
+/* =====================================================
+   estilo.css
+   Maquetación: barras, botones, menús y controles.
+   Común a los dos cancioneros. Colores en colores.css;
+   texto, listas y canciones en estilo-texto.css.
+   ===================================================== */
+
+:root {
+    /* Altura real de #barra-fija (la ajusta barra_lateral.js) */
+    --barra-h: 200px;
+    /* Altura de la botonera cuando va arriba (móvil) */
+    --alto-botonera: 61px;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--texto);
+}
+
+/* Ocultar un elemento. Lleva !important porque reglas más específicas
+   como "#lateral-controles button { display: flex }" la anulaban y los
+   botones con class="oculto" seguían viéndose. */
+.oculto {
+    display: none !important;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--linea-clara);
+    margin: 10px 0;
+}
+
+/* -----------------------------------------------------
+   Botonera (#barra-superior)
+   En PC es una columna fija a la izquierda; en móvil
+   (≤ 768 px) es una fila fija arriba (ver más abajo).
+   ----------------------------------------------------- */
+#barra-superior {
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* por encima de #barra-fija y de los menús (1000) */
+    z-index: 2000;
+    background: transparent;
+}
+
+#lateral-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+}
+
+#lateral-controles button {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg-listas);
+    color: var(--texto);
+}
+
+/* Botones con letra en vez de emoji (G/U) */
+#lateral-controles .btn-letra {
+    font-weight: bold;
+    font-family: system-ui, sans-serif;
+}
+
+/* Pantallas bajas (móvil en horizontal): botones algo menores */
+@media (max-height: 500px) {
+    #lateral-controles button {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+}
+
+/* -----------------------------------------------------
+   Cabecera del índice (#barra-fija) y buscador
+   ----------------------------------------------------- */
+#barra-fija {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 10px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--linea-clara);
+}
+
+/* acerca.html: cabecera normal, sin quedarse fija */
+#barra-fija.no-sticky {
+    position: static;
+}
+
+#buscador-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#filtro,
+#buscador {
+    box-sizing: border-box;
+    height: 2.2em;
+    font-size: 1em;
+    border: 0;
+    background: var(--bg);
+    color: var(--texto);
+}
+
+/* Selector de ancho fijo; el cuadro de texto ocupa el resto */
+#filtro {
+    flex: 0 0 100px;
+    padding: 0 0.3em;
+}
+
+#buscador {
+    flex: 1;
+    padding: 0 0.5em;
+}
+
+/* -----------------------------------------------------
+   Títulos de sección del índice y anclas
+   ----------------------------------------------------- */
+
+/* Al saltar a una sección, que no quede tapada por la cabecera */
+h2,
+h3 {
+    scroll-margin-top: calc(var(--barra-h) + 12px);
+}
+
+.ancla-seccion {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    scroll-margin-top: var(--barra-h);
+}
+
+#taiz_esp,
+#taiz_org {
+    scroll-margin-top: calc(var(--barra-h) + 36px);
+}
+
+/* H2 de sección siempre visible al hacer scroll (solo en el índice:
+   en acerca/crear_hoja los h2 están dentro de otros elementos) */
+body > h2 {
+    position: sticky;
+    /* solapa 2px con la cabecera para que no se cuele texto entre ambas;
+       el padding-top extra compensa y el texto queda en el mismo sitio */
+    top: calc(var(--barra-h) - 2px);
+    z-index: 900;
+    margin: 0;
+    padding: 12px 0 8px;
+    background: var(--bg);
+}
+
+/* -----------------------------------------------------
+   Menús laterales (☰ secciones, ⚙️ herramientas)
+   ----------------------------------------------------- */
+#secciones-lateral,
+#tools-lateral {
+    position: fixed;
+    top: 0;
+    /* ocultos fuera de la pantalla hasta que se abren */
+    left: -360px;
+    z-index: 1000;
+    box-sizing: border-box;
+    width: 350px;
+    height: 100vh;
+    height: 100dvh;
+    padding: 20px 20px 10px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--bg-lateral);
+    box-shadow: 2px 0 5px var(--sombra);
+    transition: left 0.3s ease;
+}
+
+#secciones-lateral.abierto,
+#tools-lateral.abierto {
+    left: 0;
+}
+
+#secciones-lateral .btn-indice,
+#tools-lateral .btn-indice {
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* -----------------------------------------------------
+   Fondo y hover comunes: listas, menús y controles
+   ----------------------------------------------------- */
+.lista a,
+#secciones-lateral .btn-indice,
+#tools-lateral .btn-indice,
+#back-button,
+#controls-container button {
+    background-color: var(--bg-listas);
+    color: var(--texto);
+    transition: background-color 0.2s;
+}
+
+.lista a:hover,
+#secciones-lateral .btn-indice:hover,
+#tools-lateral .btn-indice:hover,
+#back-button:hover,
+#controls-container button:hover {
+    background-color: var(--hover-lista);
+}
+
+/* -----------------------------------------------------
+   Canción: cabecera y controles (Volver, − + Reset, Do → C)
+   ----------------------------------------------------- */
+.cancion-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--linea-clara);
+}
+
+span.antiguo::before {
+    content: "(";
+}
+
+span.antiguo::after {
+    content: ")";
+}
+
+/* Aviso de transposición por instrumento (lo añade transponer.js) */
+.aviso-instrumento {
+    margin-left: 0.6em;
+    font-size: 0.85em;
+    font-style: italic;
+    opacity: 0.75;
+}
+
+#main-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+#controls-container {
+    display: flex;
+    gap: 2px;
+}
+
+#back-button,
+#controls-container button {
+    padding: 8px 11px;
+    font-size: clamp(13px, 1.2vw, 18px);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* -----------------------------------------------------
+   Botón de YouTube
+   ----------------------------------------------------- */
+.youtube {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.youtube-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 46px;
+    height: 46px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: #c4302b;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+/* Triángulo de "play" */
+.youtube-button::before {
+    content: "";
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 14px solid white;
+}
+
+.youtube-button:hover {
+    background: #e53935;
+    transform: translateY(-2px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+
+.youtube-button:active {
+    transform: scale(.95);
+}
+
+/* -----------------------------------------------------
+   crear_hoja.html (<body class="pagina-hoja">)
+   ----------------------------------------------------- */
+.song-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.song-row input {
+    flex: 1;
+    padding: 6px;
+}
+
+/* Botones de la página (no afecta a la botonera, que tiene más prioridad) */
+.pagina-hoja button {
+    padding: 6px 12px;
+}
+
+.controls {
+    margin: 20px 0;
+}
+
+.controls label + label {
+    margin-left: 20px;
+}
+
+/* -----------------------------------------------------
+   Móvil y tablet en vertical (≤ 768 px): botonera en fila arriba
+   (mismo corte que el texto en una columna, en estilo-texto.css)
+   ----------------------------------------------------- */
+@media (max-width: 768px) {
+
+    #barra-superior {
+        right: 0;
+        box-sizing: border-box;
+        height: var(--alto-botonera);
+        border-bottom: 1px solid var(--linea-clara);
+        background: var(--bg);
+    }
+
+    #lateral-controles {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    /* La cabecera del índice queda fija justo debajo de la botonera */
+    #barra-fija {
+        top: var(--alto-botonera);
+    }
+
+    body > h2 {
+        top: calc(var(--barra-h) - 44px);
+        padding: 56px 0 8px;
+    }
+
+    #secciones-lateral,
+    #tools-lateral {
+        top: var(--alto-botonera);
+        height: calc(100vh - var(--alto-botonera));
+        height: calc(100dvh - var(--alto-botonera));
+        padding: 12px 20px 20px;
+    }
+
+    .ancla-seccion {
+        scroll-margin-top: calc(var(--barra-h) - 44px);
+    }
+
+    #taiz_esp,
+    #taiz_org {
+        scroll-margin-top: calc(var(--barra-h) + 48px);
+    }
+}
