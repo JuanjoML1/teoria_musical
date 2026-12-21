@@ -23,14 +23,14 @@ function cuerdaPulsada(ctx, frecuencia, duracion = 2.2, brillo = 0.996) {
     return buffer;
 }
 
-// notasMidi: lista de números MIDI, de grave a agudo
-function tocarNotas(notasMidi, separacion = 0.035) {
+// notasMidi: lista de números MIDI, de grave a agudo; volumen: 1 normal (más para un acento)
+function tocarNotas(notasMidi, separacion = 0.035, volumen = 1) {
     try {
         contextoAudio = contextoAudio || new (window.AudioContext || window.webkitAudioContext)();
         if (contextoAudio.state === "suspended") contextoAudio.resume();
         const ahora = contextoAudio.currentTime + 0.02;
         const salida = contextoAudio.createGain();
-        salida.gain.value = 0.9 / Math.sqrt(Math.max(1, notasMidi.length));
+        salida.gain.value = volumen * 0.9 / Math.sqrt(Math.max(1, notasMidi.length));
         salida.connect(contextoAudio.destination);
         notasMidi.forEach((m, i) => {
             const f = 440 * Math.pow(2, (m - 69) / 12);

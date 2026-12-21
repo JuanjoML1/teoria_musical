@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Entiende los ritmos II · Teoría musical</title>
+        <meta name="description" content="Subdivisión, tiempos fuertes y débiles, síncopas, contratiempos, tresillos, compases compuestos, swing, anacrusa y frases.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Toda la teoría</a></p>
+            <h1>Entiende los ritmos II</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Lo que hay detrás de los rasgueos.</p>
+            <p>En <a href="ritmos-1.html">Entiende los ritmos I</a> vimos cuánto dura cada nota y qué es un compás. Aquí
+                vamos un paso más allá: cómo se parte cada tiempo, por qué unos golpes pesan más que otros, qué es una
+                síncopa, de dónde salen el 6/8 y el swing, y cómo saber dónde estás dentro de una canción. Es la teoría de
+                lo que tocas en <a href="../instrumento/ritmos-2.html">Ritmos II</a>.</p>
+            <p class="aviso-nivel">Los ejemplos están en partitura y suenan: dale al ▶ de cada uno. Todos se tocan en una
+                sola nota, porque aquí lo que importa es el ritmo. Si quieres oírlos con más calma, el
+                <a href="../herramientas/metronomo.html">metrónomo</a> tiene casi todo lo que sale aquí.
+            </p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="subdivision">
+            <h2 data-corto="Pulso y subdivisión">Pulso y subdivisión <span class="nivel b">B</span></h2>
+            <p>El <b>pulso</b> es lo que marcas con el pie: los tiempos. Lo que hay entre pie y pie es la
+                <b>subdivisión</b>, es decir, en cuántos trozos partes cada tiempo. Y aquí está la clave de casi todo lo que
+                viene después, porque solo hay dos grandes formas de partir un tiempo:
+            </p>
+            <ul>
+                <li><b>En dos</b> (o en cuatro, que es partir en dos otra vez): «1 y 2 y», «1 e y a». Es la
+                    <b>subdivisión binaria</b>. La de casi todo el pop y el rock, y la de todo lo que tocamos en Ritmos I y
+                    II.
+                </li>
+                <li><b>En tres</b>: «1 y a 2 y a». Es la <b>subdivisión ternaria</b>. La del 6/8, el blues lento, el swing
+                    y muchísimas canciones de misa.</li>
+            </ul>
+            <p>Escucha el mismo pulso de tres maneras: solo los tiempos, partidos en dos y partidos en tres. El pie no
+                cambia; cambia lo que pasa dentro.</p>
+            <div class="partitura" data-tab="no">
+                <pre class="abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=70
+K:C
+B2 B2 B2 B2 | BB BB BB BB | (3BBB (3BBB (3BBB (3BBB |]
+</pre>
+            </div>
+            <p>En el <a href="../herramientas/metronomo.html">metrónomo</a> lo puedes oír con «Corcheas» y con
+                «Tresillos», en Subdivisión. Prueba a cambiar de uno a otro sin pararlo.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="fuertes">
+            <h2 data-corto="Fuertes y débiles">Tiempos fuertes y débiles <span class="nivel b">B</span></h2>
+            <p>No todos los tiempos pesan lo mismo. En un compás de cuatro por cuatro, el 1 es el que más pesa (por eso los
+                acordes cambian ahí), el 3 pesa un poco menos y el 2 y el 4 son los <b>débiles</b>:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-fuertes">
+                    <thead>
+                        <tr>
+                            <th>Tiempo</th>
+                            <th>1</th>
+                            <th>2</th>
+                            <th>3</th>
+                            <th>4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>4/4</td>
+                            <td><b>fuerte</b></td>
+                            <td>débil</td>
+                            <td>semifuerte</td>
+                            <td>débil</td>
+                        </tr>
+                        <tr>
+                            <td>3/4</td>
+                            <td><b>fuerte</b></td>
+                            <td>débil</td>
+                            <td>débil</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Y dentro de cada tiempo pasa lo mismo: el número pesa más que la «y». Si partes en cuatro, el número pesa
+                más que la «y», y la «y» más que la «e» y la «a».</p>
+            <p>¿Y esto para qué sirve? Pues para entender por qué algunos ritmos «se mueven» y otros no. Mira el rock o el
+                pop: la batería toca la caja (el golpe seco) en el 2 y en el 4, justo en los débiles. Es lo que se llama
+                <b>backbeat</b>, y es exactamente donde pusimos el <a href="../instrumento/ritmos-2.html#apagado">golpe
+                    apagado</a> en Ritmos II. Darle fuerza a lo que «no debería» tenerla es lo que hace que el ritmo empuje.
+                Por eso cuando la gente da palmas en el 1 y el 3 suena a patio de colegio, y, si las da en el
+                2 y el 4, a música normal.
+            </p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="sincopa">
+            <h2 data-corto="Síncopa y contratiempo">Síncopa y contratiempo <span class="nivel b">B</span></h2>
+            <p>Dos palabras que se confunden mucho, y que se parecen pero no son lo mismo. Las dos van de tocar en una
+                parte débil; la diferencia es qué pasa después.</p>
+            <ul>
+                <li>Un <b>contratiempo</b> es una nota en la parte débil (la «y») con un <b>silencio</b> en la parte fuerte
+                    de antes. Suena el «y», y en el número no suena nada. Es el ritmo del reggae y del ska, por
+                    ejemplo:</li>
+            </ul>
+            <div class="partitura" data-tab="no">
+                <pre class="abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=80
+K:C
+zB zB zB zB | zB zB zB zB |]
+</pre>
+            </div>
+            <ul>
+                <li>Una <b>síncopa</b> es una nota en la parte débil que <b>se alarga</b> hasta la parte fuerte siguiente
+                    (y se la come). No hay silencio: la nota de la «y» sigue sonando cuando llega el tiempo. La más típica
+                    es corchea, negra, corchea:</li>
+            </ul>
+            <div class="partitura" data-tab="no">
+                <pre class="abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=80
+K:C
+B B2 B B B2 B | B B2 B B B2 B |]
+</pre>
+            </div>
+            <p>Cuando la síncopa cruza la mitad del compás o la barra de compás, en lugar de escribir una nota larga se
+                escriben dos más cortas unidas con una ligadura. Por ejemplo, así se escribe EL RITMO de
+                <a href="../instrumento/ritmos-1.html#cuatro">Ritmos I</a>: la nota de la «y» del 2 está ligada a la del 3, y
+                por eso en el 3 la mano baja sin tocar.
+            </p>
+            <div class="partitura" data-tab="no">
+                <pre class="abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=80
+K:C
+B2 B B- B B B B | B2 B B- B B B B |]
+</pre>
+            </div>
+            <details class="saber-mas">
+                <summary>Para saber más: la anticipación <span class="nivel b">B</span></summary>
+                <p>Cuando la síncopa está justo antes de la barra de compás y el acorde nuevo entra en ella, se llama
+                    <b>anticipación</b>: el acorde llega medio tiempo antes de lo que le toca. Es la que tienes en
+                    <a href="../instrumento/ritmos-2.html#sincopas">Ritmos II</a>. Se escribe con una ligadura que cruza la
+                    barra de compás, y el cifrado del acorde nuevo se pone encima de esa última nota.
+                </p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="tresillos">
+            <h2 data-corto="Tresillos">Tresillos <span class="nivel b">B</span></h2>
+            <p>Hasta ahora todas las figuras se partían en dos: una negra son dos corcheas, una corchea son dos
+                semicorcheas. Pero ¿y si quiero meter <b>tres notas iguales en un tiempo</b>? Con las figuras normales no
+                se puede (prueba: no hay ninguna figura que dure un tercio de negra). Para eso está el <b>tresillo</b>:
+                tres notas que duran lo mismo que dos.</p>
+            <p>El más común es el tresillo de corcheas: tres corcheas en el tiempo de una negra. Se escribe como tres
+                corcheas con un 3 encima, y se cuenta «1 y a» (o «tri-o-le», o «ta-ka-ta», como prefieras):</p>
+            <div class="partitura" data-tab="no">
+                <pre class="abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=70
+K:C
+BB BB (3BBB (3BBB | B2 (3BBB B2 (3BBB |]
+</pre>
+            </div>
+            <p>Escucha cómo en el primer compás se pasa de dos golpes por tiempo a tres sin que el pie cambie. Si al
+                principio te parece que «se acelera», es normal: no se acelera nada, solo caben más notas.</p>
+            <details class="saber-mas">
+                <summary>Para saber más: otros grupos raros <span class="nivel m">M</span></summary>
+                <p>Igual que hay tresillos, hay <b>dosillos</b> (dos notas en el tiempo de tres, que se usan en compases
+                    de 6/8), <b>cuatrillos</b>, <b>quintillos</b> (cinco en el tiempo de cuatro), <b>seisillos</b>… Se
+                    llaman <b>grupos de valoración especial</b>, y se escriben siempre igual: las notas con el número
+                    encima. Los quintillos y seisillos los tienes en el metrónomo, por si quieres sufrir un poco.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="compuestos">
+            <h2 data-corto="Compases compuestos">Compases compuestos: el 6/8 y el 12/8 <span class="nivel m">M</span></h2>
+            <p>Si una canción tiene subdivisión ternaria todo el rato, escribirla llena de tresillos es un rollo. Para eso
+                están los <b>compases compuestos</b>: compases en los que cada pulso es una <b>negra con puntillo</b>, que
+                se parte de forma natural en tres corcheas. Sin tresillos.</p>
+            <ul>
+                <li><b>Compases simples</b> (2/4, 3/4, 4/4): el pulso es una negra y se parte en dos corcheas.</li>
+                <li><b>Compases compuestos</b> (6/8, 9/8, 12/8): el pulso es una negra con puntillo y se parte en tres
+                    corcheas.</li>
+            </ul>
+            <p>El truco para saber cuántos pulsos tiene un compás compuesto: <b>divide el número de arriba entre
+                    tres</b>. El 6/8 tiene dos pulsos, el 9/8 tiene tres y el 12/8, cuatro.</p>
+            <div class="partitura" data-tab="no">
+                <pre class="abc">
+X:1
+M:6/8
+L:1/8
+Q:3/8=50
+K:C
+BBB BBB | B3 B3 | BBB BBB | B3 B3 |]
+</pre>
+            </div>
+            <p>Y aquí viene lo bonito: un <b>12/8</b> suena exactamente igual que un 4/4 lleno de tresillos. Son cuatro
+                pulsos, cada uno partido en tres. Se elige uno u otro solo por comodidad al escribir. Escucha los dos:
+                primero el 12/8, luego el 4/4 con tresillos.</p>
+            <div class="partitura" data-tab="no">
+                <pre class="abc">
+X:1
+M:12/8
+L:1/8
+Q:3/8=60
+K:C
+BBB BBB BBB BBB |]
+</pre>
+            </div>
+            <div class="partitura" data-tab="no">
+                <pre class="abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=60
+K:C
+(3BBB (3BBB (3BBB (3BBB |]
+</pre>
+            </div>
+            <p>Esto aclara también lo del 3/4 y el 6/8 de <a href="../instrumento/ritmos-1.html#en-tres">Ritmos I</a>. Los
+                dos tienen seis corcheas, pero en el 3/4 manda el 3 (tres pulsos partidos en dos) y en el 6/8 manda el 2 (dos
+                pulsos partidos en tres). El 3/4 es un compás simple y el 6/8, compuesto.</p>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿y el 5/8 y el 7/8? <span class="nivel m">M</span></summary>
+                <p>Son los <b>compases de amalgama</b> (o irregulares): mezclan grupos de dos y de tres corcheas. Un 7/8
+                    puede ser 2+2+3 o 3+2+2, por ejemplo. Suenan «cojos», y se usan mucho en la música de los Balcanes, en el
+                    rock progresivo y en algunas músicas tradicionales españolas (el zortziko vasco va en 5/8). En el
+                    metrónomo puedes montarlos y elegir cómo se agrupan pulsando los círculos.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="swing">
+            <h2 data-corto="Swing">El swing <span class="nivel m">M</span></h2>
+            <p>Esto es un pequeño engaño. En el jazz, el blues y mucha música pop, las corcheas se escriben como siempre,
+                pero <b>no se tocan iguales</b>: la primera dura más y la segunda menos. Suena como un tresillo con las dos
+                primeras notas unidas: «taaa-ta, taaa-ta». Eso es el <b>swing</b> (y si va con semicorcheas o en rock, se
+                suele llamar <b>shuffle</b>).</p>
+            <p>Escucha primero las corcheas «rectas» y luego con swing:</p>
+            <div class="partitura" data-tab="no">
+                <pre class="abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=90
+K:C
+BB BB BB BB | (3:2:2B2B (3:2:2B2B (3:2:2B2B (3:2:2B2B |]
+</pre>
+            </div>
+            <p>En la partitura no se escribe todo con tresillos (otra vez: sería un rollo), sino que al principio se pone
+                una indicación que dice «dos corcheas = tresillo de negra y corchea», o simplemente la palabra
+                <i>Swing</i>. Y a partir de ahí, todas las corcheas se tocan así.
+            </p>
+            <p>El swing no es un todo o nada: se puede tocar «poco swingueado» o «muy swingueado». En el
+                <a href="../herramientas/metronomo.html">metrónomo</a>, con la subdivisión en corcheas, tienes un control de
+                swing que va desde recto hasta tresillo. Ve subiéndolo poco a poco y escucha cómo cambia.
+            </p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="anacrusa">
+            <h2 data-corto="Anacrusa">Anacrusa: cuando la canción empieza antes del 1 <span class="nivel m">M</span></h2>
+            <p>Muchas melodías no empiezan en el 1, sino un poco antes. Esas notas de antes del primer 1 se llaman
+                <b>anacrusa</b>. El ejemplo de manual: «Cumpleaños feliz». Cántalo dando palmas en el 1 de cada compás: la
+                palma cae en «-ños», no en «Cum-». El «Cum-ple-» es la anacrusa.
+            </p>
+            <div class="partitura">
+                <pre class="abc">
+X:1
+M:3/4
+L:1/8
+Q:1/4=100
+K:G
+D>D | E2 D2 G2 | F4 D>D | E2 D2 A2 | G4 |]
+</pre>
+            </div>
+            <p>En la partitura se nota porque el primer compás está incompleto (aquí, solo tiene un tiempo). Y para que
+                las cuentas cuadren, el último compás también suele estar incompleto: le falta justo lo que tenía la
+                anacrusa.</p>
+            <p>¿Y esto qué tiene que ver con tocar? Mucho: <b>el primer acorde entra en el 1, no en la anacrusa</b>. Si
+                acompañas a alguien que canta, deja que empiece, y entra con el acorde cuando llegue el primer tiempo
+                fuerte. Si empiezas a rasguear en «Cum-», vas a ir desplazado toda la canción.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="frases">
+            <h2 data-corto="Frases">Frases: de cuatro en cuatro <span class="nivel b">B</span></h2>
+            <p>Igual que los tiempos se agrupan en compases, los compases se agrupan en <b>frases</b>. Y casi siempre van
+                de cuatro en cuatro: frases de 4 compases, que se juntan en bloques de 8 o de 16. Una estrofa típica tiene 8
+                o 16 compases, y un estribillo, otros 8 o 16.</p>
+            <p>Esto es muy útil para no perderse. En lugar de contar «1 2 3 4, 1 2 3 4…» sin fin, cuenta así:</p>
+            <p class="cuenta-frase">«<b>1</b> 2 3 4, <b>2</b> 2 3 4, <b>3</b> 2 3 4, <b>4</b> 2 3 4»</p>
+            <p>El primer número de cada compás te dice en qué compás de la frase estás. Cuando llegas al «4 2 3 4», sabes
+                que la frase se acaba y que, muy probablemente, viene algo: un cambio de acorde importante, un redoble de la
+                batería, el estribillo… Es lo que hacen los músicos para entrar todos a la vez sin mirarse.</p>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿y si una frase no es de cuatro? <span class="nivel m">M</span></summary>
+                <p>Pasa, y cuando pasa se nota: un compás «de más» o «de menos» al final de una frase llama la atención, y
+                    a veces se hace a propósito para sorprender. También hay estilos que van con otros números: el blues de
+                    toda la vida tiene frases de 12 compases (tres frases de cuatro, eso sí). Lo importante es que, cuando
+                    sacas una canción, cuentes los compases de cada parte: te ahorra muchos sustos.</p>
+            </details>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="../instrumento/ritmos-2.html" class="anterior">← Ritmos II</a>
+            <a href="index.html" class="siguiente">Toda la teoría →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Entiende los ritmos II · diciembre de 2026.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/vendor/abcjs-basic-min.js"></script>
+        <script src="../js/partitura.js"></script>
+    </body>
+
+</html>

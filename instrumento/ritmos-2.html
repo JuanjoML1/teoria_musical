@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Ritmos II · Teoría musical</title>
+        <meta name="description" content="Semicorcheas, síncopas, golpes apagados y bajo-rasgueo para guitarra, ukelele y guitarlele, con reproductor.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <h1>Ritmos II</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Ya te sabes EL RITMO. Ahora vamos a darle vidilla.</p>
+            <p>En <a href="ritmos-1.html">Ritmos I</a> la mano bajaba en cada tiempo y subía en cada «y», y a veces pasaba
+                sin tocar. Aquí vamos a meter cuatro cosas nuevas: golpes el doble de rápidos (semicorcheas), golpes a
+                destiempo (síncopas), golpes que no suenan a nota (el golpe apagado) y golpes de una sola cuerda (el
+                bajo). Con eso ya puedes tocar casi cualquier canción.</p>
+            <p class="aviso-nivel">Como siempre: elige tu instrumento con el botón <b>G</b>/<b>U</b>/<b>L</b>, dale al ▶ y toca
+                a la vez. Empieza despacio. Despacio de verdad.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="semicorcheas">
+            <h2 data-corto="Semicorcheas">Semicorcheas: la mano, el doble de rápido <span class="nivel b">B</span></h2>
+            <p>Hasta ahora, cada tiempo lo partíamos en dos: abajo en el número, arriba en la «y». Ahora lo vamos a partir en
+                <b>cuatro</b>. Se cuenta así: «<b>1</b> e y a, <b>2</b> e y a, <b>3</b> e y a, <b>4</b> e y a».</p>
+            <p>El pulso no cambia: el pie sigue marcando los mismos cuatro tiempos. Lo que cambia es la mano, que ahora va
+                el doble de rápido: <b>abajo en el número y en la «y»</b>, <b>arriba en la «e» y en la «a»</b>. Abajo,
+                arriba, abajo, arriba, sin parar. La regla de siempre sigue valiendo: <b>la mano no para nunca</b>.</p>
+            <p>Empieza así, a un tempo lento (de verdad, bájalo si no te sale):</p>
+            <div class="rasgueo" data-semis data-patron="DUDUDUDUDUDUDUDU" data-tempo="50"></div>
+            <p>Si te cuesta saber dónde estás, marca un poco más fuerte el golpe de cada tiempo (la flecha con el
+                <b>&gt;</b> encima es un <b>acento</b>: ese golpe, más fuerte):</p>
+            <div class="rasgueo" data-semis data-patron=">DUDU>DUDU>DUDU>DUDU" data-tempo="50"></div>
+
+            <h3>Mezclando corcheas y semicorcheas</h3>
+            <p>Ahora viene lo bueno. Como en Ritmos I, nos vamos a saltar golpes, pero la mano sigue a doble velocidad.
+                Si en cada tiempo no tocas en la «e» (la mano sube, pero sin tocar), te queda una corchea y dos
+                semicorcheas: «<b>1</b> · y a». Es un ritmo como de galope:</p>
+            <div class="rasgueo" data-semis data-patron="DoDUDoDUDoDUDoDU" data-tempo="55"></div>
+            <p>Y si te saltas la «a», al revés: dos semicorcheas y una corchea, «<b>1</b> e y ·»:</p>
+            <div class="rasgueo" data-semis data-patron="DUDoDUDoDUDoDUDo" data-tempo="55"></div>
+
+            <h3>EL RITMO, en semicorcheas</h3>
+            <p>¿Te acuerdas de <a href="ritmos-1.html#cuatro">EL RITMO</a>? Pues mete los ocho golpes en dos tiempos en
+                lugar de en cuatro, y tienes uno de los ritmos más usados del pop. Mismos movimientos, la mano el doble de
+                rápida:</p>
+            <div class="rasgueo" data-semis data-patron="DoDUxUDUDoDUxUDU" data-tempo="55"></div>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿cómo se escriben? <span class="nivel b">B</span></summary>
+                <p>Una semicorchea dura la mitad que una corchea, y una corchea, la mitad que una negra. Así que en un
+                    tiempo de negra caben dos corcheas o cuatro semicorcheas. En la partitura, las corcheas van unidas con
+                    una barra y las semicorcheas con dos. Lo tienes con calma en <a
+                        href="../entiende/ritmos-1.html#figuras">Entiende los ritmos I</a>.</p>
+                <p>Lo de contar «1 e y a» es una costumbre (hay quien cuenta «1 ta ka ta», o «ta-ka-ta-ka»). Da igual cómo lo
+                    digas: lo importante es que el número caiga siempre con el pie.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="sincopas">
+            <h2 data-corto="Síncopas">Síncopas: tocar a contratiempo <span class="nivel b">B</span></h2>
+            <p>Una <b>síncopa</b> es un golpe que cae en una parte débil (una «y») y que se alarga por encima de la parte
+                fuerte que viene después. Es decir: tocas en la «y» y <b>no tocas en el tiempo</b> siguiente. Se nota como
+                un tropiezo, un empujoncito. Y es lo que hace que el ritmo «se mueva».</p>
+            <p>Lo mejor: que ya lo estás haciendo. En EL RITMO, el golpe hacia arriba de la «y» del 2 suena, y en el 3 la
+                mano baja sin tocar: eso es una síncopa. Escúchalo con ese golpe acentuado:</p>
+            <div class="rasgueo" data-patron="DoD>UxUDU" data-tempo="70"></div>
+            <p>Y aquí, dos síncopas seguidas: suena la «y» del 1 y la «y» del 2, y no suenan ni el 2 ni el 3.</p>
+            <div class="rasgueo" data-patron="DUxUxUDU" data-tempo="70"></div>
+
+            <h3>Anticipar el cambio de acorde</h3>
+            <p>Esta es de las que más se usan en pop y rock, y en cuanto la oigas la vas a reconocer en todas partes. En
+                lugar de cambiar de acorde en el 1, como hacíamos hasta ahora, <b>el acorde nuevo entra medio tiempo
+                antes</b>: en el último golpe hacia arriba del compás anterior. Es como si el cambio llegara con prisa.</p>
+            <p>Fíjate en las rayitas de colores debajo de los números: el último golpe de cada compás ya es del acorde
+                siguiente.</p>
+            <div class="rasgueo" data-cambio data-anticipa data-patron="DoDUxUDU" data-tempo="70"></div>
+            <p>Truco: los dedos de la izquierda se van al acorde nuevo justo después del 4. Ese último golpe hacia arriba,
+                si las cuerdas al aire suenan un poco mientras cambias, ni se nota (y si se nota, mola).</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="apagado">
+            <h2 data-corto="El golpe apagado">El golpe apagado: el «chas» <span class="nivel m">M</span></h2>
+            <p>Hasta ahora todos los golpes sonaban a acorde. El <b>golpe apagado</b> (en inglés, <i>chuck</i>) no suena a
+                notas: suena a «chas», como la caja de una batería. En los diagramas es la flecha con una cruz.</p>
+            <p>Hay dos maneras de hacerlo, y te sirven las dos:</p>
+            <ul>
+                <li><b>Con la mano derecha:</b> al bajar, apoyas el canto de la mano (la parte de la palma que está junto al
+                    meñique) sobre las cuerdas a la vez que las golpeas. Las cuerdas se tapan y solo suena el golpe.</li>
+                <li><b>Con la mano izquierda:</b> justo en ese golpe aflojas los dedos (sin despegarlos de las cuerdas, solo
+                    dejando de apretar). Es más fácil con acordes con cejilla, y en ese caso suena muy limpio.</li>
+            </ul>
+            <p>Lo más típico es ponerlo en el 2 y en el 4, justo donde la batería toca la caja:</p>
+            <div class="rasgueo" data-patron="DoCoDoCo" data-tempo="80"></div>
+            <p>Ahora, rellenando con golpes hacia arriba:</p>
+            <div class="rasgueo" data-patron="DUCUDUCU" data-tempo="75"></div>
+            <p>Y EL RITMO, con el 2 y el 4 apagados. Prueba a alternar este con el normal en la misma canción:</p>
+            <div class="rasgueo" data-patron="DoCUxUCU" data-tempo="75"></div>
+
+            <h3>Con semicorcheas</h3>
+            <p>El golpe apagado en el 2 y en el 4 con la mano a doble velocidad es la base de muchísimo funk y pop. Que no
+                te asuste: es la mezcla de corchea y dos semicorcheas de antes, con el «chas» en su sitio.</p>
+            <div class="rasgueo" data-semis data-patron="DoDUCoDUDoDUCoDU" data-tempo="55"></div>
+            <p data-solo="ukelele">En el ukelele, el golpe apagado es casi obligatorio: con él, cualquier rasgueo suena
+                enseguida a ukelele «de verdad».</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="bajo">
+            <h2 data-corto="Bajo y rasgueo">Bajo y rasgueo <span class="nivel m">M</span></h2>
+            <p>Otra forma de darle movimiento: en lugar de rasguear todas las cuerdas en el tiempo, tocas <b>solo la nota
+                más grave del acorde</b>, el <b>bajo</b>, y luego rasgueas el resto. En los diagramas, el bajo es el círculo
+                con la B.</p>
+            <p>El bajo es casi siempre la tónica, la nota que da nombre al acorde.
+                <span data-solo="guitarra">En la guitarra: en Mi, Mim, Sol y Fa, la 6ª cuerda; en La, Lam, Do y Si7, la 5ª;
+                    en Re y Rem, la 4ª.</span>
+                <span data-solo="guitarlele">En el guitarlele: en La, Lam, Do y Sib, la 6ª cuerda; en Re, Rem, Fa y Mi7, la
+                    5ª; en Sol y Solm, la 4ª.</span>
+                <span data-solo="ukelele">En el ukelele hay truco: como la 4ª cuerda es un Sol agudo, la nota más grave
+                    del acorde no siempre es la tónica, y el bajo no suena muy grave. Funciona igual, pero luce más en
+                    guitarra y guitarlele.</span>
+            </p>
+            <p>Para que el bajo «camine», no se repite siempre la misma nota: se alterna entre dos. En los diagramas los
+                distinguimos así:</p>
+            <div class="leyenda-bajos">
+                <p><svg viewBox="0 0 40 36" class="flecha" aria-hidden="true"><circle cx="20" cy="18" r="12" class="golpe bajo"/><text x="20" y="23" class="letra-bajo">B</text></svg>
+                    <span><b>Bajo</b> (círculo relleno): la <b>fundamental</b> del acorde, la nota que le da nombre. En Do,
+                        el Do; en Sol, el Sol.</span></p>
+                <p><svg viewBox="0 0 40 36" class="flecha" aria-hidden="true"><circle cx="20" cy="18" r="12" class="bajo-alterno"/><text x="20" y="23" class="letra-bajo">B</text></svg>
+                    <span><b>Bajo alterno</b> (círculo hueco): otra nota del acorde, en la cuerda de al lado. Suele ser la
+                        <b>tercera</b> o la <b>quinta</b>, según el acorde.</span></p>
+            </div>
+            <p>Empieza con el bajo en el 1 y el alterno en el 3, y el rasgueo en el 2 y en el 4:</p>
+            <div class="rasgueo" data-patron="BoDoboDo" data-tempo="80"></div>
+            <p>Con golpes hacia arriba entre medias:</p>
+            <div class="rasgueo" data-patron="BoDUboDU" data-tempo="75"></div>
+
+            <h3>Vals (2)</h3>
+            <p>Y en tres por cuatro, el vals de toda la vida: bajo en el 1, rasgueo en el 2 y en el 3. «Bum, chas,
+                chas». Primero con el mismo bajo:</p>
+            <div class="rasgueo" data-compas="3" data-patron="BoDoDo" data-tempo="90"></div>
+            <p>Y alternando el bajo en cada compás, que es como de verdad suena bonito:</p>
+            <div class="rasgueo" data-compas="3" data-patron="BoDoDoboDoDo" data-tempo="90"></div>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿y no puedo hacer el bajo con el pulgar? <span class="nivel m">M</span></summary>
+                <p>Claro. Si tocas sin púa, lo cómodo es el bajo con el pulgar y el rasgueo con el resto de dedos (o con
+                    el índice, hacia abajo y hacia arriba). Con púa, el bajo es un golpe hacia abajo de una sola cuerda:
+                    apunta bien y no te pases a la de al lado. En los dos casos, al principio cuesta acertar con la cuerda
+                    sin mirar. Se acaba sacando.</p>
+            </details>
+            <p class="enlace-herramienta"><a href="../practica/ritmos.html">🥁 Practica estos ritmos</a></p>
+            <p>¿Y ahora qué? En <a href="../entiende/ritmos-2.html">Entiende los ritmos II</a> te cuento qué hay detrás de
+                todo esto: los tresillos, el swing, los contratiempos y por qué el 6/8 se balancea. Y en Ritmos III
+                juntaremos todo en estilos: rumba, pop, rock, reggae, bossa…</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="ritmos-1.html" class="anterior">← Ritmos I</a>
+            <a href="../entiende/ritmos-2.html" class="siguiente">Entiende los ritmos II →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Ritmos II · diciembre de 2026.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/rasgueos.js"></script>
+    </body>
+
+</html>

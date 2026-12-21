@@ -1205,6 +1205,9 @@ body.instrumento-ukelele .cambios-ahora .diagrama {
 .acorde-2 .rasgueo-etiqueta { background: var(--acorde-ag); }
 .acorde-1 .rasgueo-celda span { box-shadow: inset 0 -4px 0 var(--estribillo); }
 .acorde-2 .rasgueo-celda span { box-shadow: inset 0 -4px 0 var(--acorde-ag); }
+/* Anticipación: el último golpe del compás ya lleva el color del acorde siguiente */
+.acorde-1 .rasgueo-celda.anticipada span { box-shadow: inset 0 -4px 0 var(--acorde-ag); }
+.acorde-2 .rasgueo-celda.anticipada span { box-shadow: inset 0 -4px 0 var(--estribillo); }
 
 .rasgueo-celda {
     display: flex;
@@ -2271,3 +2274,203 @@ body.instrumento-ukelele .secuencia-acorde .diagrama-sonoro { width: 80%; }
     .met-pulso[data-nivel="acento"] .met-circulo { width: 46px; height: 46px; }
     .met-ajustes { grid-template-columns: 1fr; }
 }
+
+/* -----------------------------------------------------
+   Identificador de acordes (herramientas/identificador.html)
+   ----------------------------------------------------- */
+.identificador {
+    max-width: 860px;
+    margin: 1.5em auto 1em;
+}
+
+.identificador [hidden] { display: none !important; }
+
+.id-modos { margin-bottom: 0.8em; }
+
+.id-mastil-caja {
+    overflow-x: auto;
+    padding: 0.4em 0.2em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 10px;
+    background: var(--bg-listas);
+}
+
+.id-mastil { min-width: 640px; }
+.id-svg { display: block; width: 100%; height: auto; user-select: none; }
+
+.id-cejuela { fill: var(--texto); opacity: 0.8; }
+.id-traste { stroke: var(--linea-clara); stroke-width: 2; }
+.id-cuerda { stroke: var(--texto); opacity: 0.6; }
+.id-incrust { fill: var(--linea-clara); opacity: 0.7; }
+.id-num { font-size: 11px; text-anchor: middle; fill: var(--texto); opacity: 0.55; }
+.id-zona { fill: transparent; cursor: pointer; }
+.id-zona:hover { fill: var(--hover-lista); opacity: 0.6; }
+.id-muda { font-size: 18px; text-anchor: middle; fill: var(--texto); opacity: 0.45; pointer-events: none; }
+
+.id-punto { pointer-events: none; }
+.id-punto circle { fill: var(--estribillo); }
+.id-punto.aire circle { fill: var(--bg); stroke: var(--estribillo); stroke-width: 2; }
+.id-punto.raiz circle { fill: var(--acorde-gr); }
+.id-punto.aire.raiz circle { fill: var(--bg); stroke: var(--acorde-gr); }
+.id-punto.bajo circle { stroke: var(--texto); stroke-width: 2.5; }
+.id-punto text { font-size: 11px; font-weight: bold; text-anchor: middle; fill: var(--bg); }
+.id-punto text.larga { font-size: 9px; }
+.id-punto.aire text { fill: var(--texto); }
+
+.id-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0.7em 0 0.3em;
+}
+
+.id-escrito {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.id-trastes {
+    width: 9.5em;
+    padding: 0.35em 0.5em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--texto);
+    font-family: monospace;
+    font-size: 1em;
+}
+
+.id-boton {
+    padding: 0.4em 0.8em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+}
+
+.id-boton:hover { background: var(--hover-lista); }
+
+.id-pista {
+    margin: 0.4em 0;
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.id-notas,
+.id-bajos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.id-notas .met-chip { min-width: 3.2em; font-size: 1em; }
+
+.id-fila-bajo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0.8em;
+}
+
+.id-resultado {
+    margin-top: 1em;
+    padding: 0.8em 1em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 10px;
+}
+
+.id-vacio,
+.id-intervalo { margin: 0.3em 0; }
+
+.id-lista {
+    margin: 0.3em 0;
+    padding: 0;
+    list-style: none;
+}
+
+.id-item {
+    display: grid;
+    grid-template-columns: minmax(7em, auto) 1fr auto;
+    align-items: center;
+    gap: 0.4em 1em;
+    padding: 0.5em 0.3em;
+    border-bottom: 1px solid var(--linea-clara);
+}
+
+.id-item:last-child { border-bottom: none; }
+
+.id-elegir {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.2em 0.5em;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: none;
+    color: var(--texto);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.id-elegir:hover { background: var(--hover-lista); }
+.id-item.elegido .id-elegir { border-color: var(--estribillo); }
+
+.id-nombre { font-size: 1.15em; font-weight: bold; }
+.id-item:first-child .id-nombre { font-size: 1.6em; color: var(--estribillo); }
+.id-ingles { font-size: 0.85em; opacity: 0.6; }
+.id-detalle { font-size: 0.92em; }
+.id-grados { font-family: monospace; }
+.id-faltan { opacity: 0.65; font-size: 0.9em; }
+.id-dicc { font-size: 1.3em; text-decoration: none; }
+
+.ayuda-identificador {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .id-item { grid-template-columns: 1fr auto; }
+    .id-detalle { grid-column: 1 / -1; grid-row: 2; padding-left: 0.5em; }
+}
+
+/* Ritmos II: golpe apagado, bajo, acentos y semicorcheas */
+.flecha .apagado { fill: var(--texto); }
+.flecha .cruz { stroke: var(--bg); stroke-width: 3.5; stroke-linecap: round; }
+.rasgueo-celda.activa .flecha .apagado { fill: var(--estribillo); }
+.flecha .bajo { fill: var(--texto); }
+.flecha .bajo-alterno { fill: var(--bg); stroke: var(--texto); stroke-width: 2.5; }
+.flecha .letra-bajo { font-size: 14px; font-weight: bold; text-anchor: middle; fill: var(--bg); }
+.flecha .bajo-alterno + .letra-bajo { fill: var(--texto); }
+.rasgueo-celda.activa .flecha .bajo-alterno { stroke: var(--estribillo); }
+.rasgueo-celda .acento {
+    height: 1em;
+    font-size: 0.85em;
+    line-height: 1;
+    color: var(--acorde-gr);
+}
+.rasgueo-celda.semi span { font-size: 0.78em; }
+.rasgueo-celda.semi.y:not(.medio) span { opacity: 0.5; }
+
+.tarjeta-ritmo.ancha { grid-column: span 2; }
+
+/* Leyenda de los bajos (Ritmos II) */
+.leyenda-bajos {
+    margin: 0.6em 0 1em;
+    padding: 0.4em 0.9em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg-listas);
+}
+.leyenda-bajos p {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin: 0.35em 0;
+}
+.leyenda-bajos .flecha { flex: none; width: 34px; height: auto; }

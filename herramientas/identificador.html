@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Identificador de acordes · Teoría musical</title>
+        <meta name="description" content="Pisa unas notas en el mástil de la guitarra, el ukelele o el guitarlele y te dice qué acorde es.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido pagina-herramienta">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Herramientas</p>
+            <h1>Identificador de acordes</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <div class="identificador"></div>
+
+        <section class="apartado ayuda-identificador">
+            <h3>Cómo se usa</h3>
+            <ul>
+                <li>Elige el instrumento con el botón <b>G</b>/<b>U</b>/<b>L</b>.</li>
+                <li><b>En el mástil:</b> pisa las notas como si tocaras el acorde. Al empezar, todas las cuerdas están
+                    mudas (×): pulsa a la izquierda para dejarlas al aire. También puedes escribir la posición, de la
+                    cuerda más grave a la 1ª: <code>320003</code> es un Sol y <code>x32010</code> un Do. Si un traste
+                    tiene dos cifras, va entre paréntesis: <code>x(10)(12)(12)xx</code>. Con espacios también vale.</li>
+                <li><b>Por notas:</b> si ya sabes qué notas son (de una partitura, por ejemplo), márcalas y di cuál va
+                    en el bajo.</li>
+                <li>Con <b>Grados</b>, cada nota del mástil se cambia por su función en el acorde elegido (1, 3, b7…).</li>
+                <li><b>En el ukelele</b> no se mira qué nota va en el bajo: como la 4ª cuerda es un Sol agudo, casi
+                    todos los acordes saldrían invertidos (el Sol de 0 2 3 2 tiene un Re como nota más grave), y nadie
+                    los llama así.</li>
+            </ul>
+            <h3>¿Por qué me da varios nombres?</h3>
+            <p>Porque las mismas notas pueden tener más de un nombre. Do, Mi, Sol y La son un <b>Do6</b> o un
+                <b>Lam7</b> con Do en el bajo: qué nombre es el bueno lo decide la canción (qué acorde viene antes,
+                qué hace el bajo…). El identificador pone primero el que tiene en el bajo su tónica y el que necesita
+                menos explicaciones, pero el resto también puede valer. Lo cuento con calma en
+                <a href="../entiende/acordes/index.html">Formación de acordes</a>.</p>
+            <p>Si falta la quinta, no pasa nada: en la guitarra se quita muchas veces. Si falta la tercera, el acorde
+                ya es otro (un power chord o un sus).</p>
+        </section>
+
+        <footer>
+            Teoría musical · Juanjo Moreno
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/identificador.js"></script>
+    </body>
+
+</html>

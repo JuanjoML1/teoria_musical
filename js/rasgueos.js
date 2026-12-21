@@ -15,11 +15,19 @@
      x  abajo sin tocar (la mano pasa por encima)
      o  arriba sin tocar
      ·  nada (la mano no se mueve)
+     C  golpe apagado (abajo, con la palma o soltando la izquierda: «chas»)
+     B  bajo: solo la nota más grave del acorde
+     b  bajo alterno: la cuerda siguiente a la del bajo
+     >  delante de un golpe, acentuado (más fuerte): ">D"
    Opcional:
      data-repetir="2"   cuántas veces se dibuja el patrón (por defecto,
                         hasta completar 2 compases)
      data-cambio        cambia de acorde en cada compás (dos acordes)
      data-tempo="70"    tempo inicial (negras por minuto)
+     data-semis         semicorcheas: cuatro golpes por tiempo (1 e y a),
+                        16 por compás de 4/4
+     data-anticipa      con data-cambio, el acorde nuevo entra en el último
+                        golpe del compás anterior (anticipación)
      data-editable      pulsando una flecha se cambia el golpe
      data-avanzado      botones para elegir los grupos de acordes
                         (abiertos, con cejilla, séptimas); los elegidos
@@ -39,12 +47,38 @@
 
 
     // Flecha en SVG. parte: "todo" | "graves" | "medias" | "agudas"
-    function flecha(golpe) {
+    function flecha(token) {
+        const golpe = token.slice(-1);
         const ns = "http://www.w3.org/2000/svg";
         const svg = document.createElementNS(ns, "svg");
         svg.setAttribute("viewBox", "0 0 40 36");
         svg.setAttribute("class", "flecha");
         if (golpe === "·") return svg;
+        if (golpe === "B" || golpe === "b") {
+            // bajo: una nota sola (un círculo, como una cabeza de nota)
+            const c = document.createElementNS(ns, "circle");
+            c.setAttribute("cx", 20); c.setAttribute("cy", 18); c.setAttribute("r", 12);
+            c.setAttribute("class", golpe === "B" ? "golpe bajo" : "bajo-alterno");
+            svg.appendChild(c);
+            const t = document.createElementNS(ns, "text");
+            t.setAttribute("x", 20); t.setAttribute("y", 23);
+            t.setAttribute("class", "letra-bajo");
+            t.textContent = "B";
+            svg.appendChild(t);
+            return svg;
+        }
+        if (golpe === "C") {
+            // golpe apagado: flecha hacia abajo con una cruz
+            const tri = document.createElementNS(ns, "polygon");
+            tri.setAttribute("points", "3,3 37,3 20,33");
+            tri.setAttribute("class", "golpe apagado");
+            svg.appendChild(tri);
+            const cruz = document.createElementNS(ns, "path");
+            cruz.setAttribute("d", "M12,6 L28,22 M28,6 L12,22");
+            cruz.setAttribute("class", "cruz");
+            svg.appendChild(cruz);
+            return svg;
+        }
         const arriba = golpe === "U" || golpe === "o";
         const fantasma = golpe === "x" || golpe === "o";
         const tri = document.createElementNS(ns, "polygon");
@@ -75,6 +109,12 @@
         const pos = posicionAbierta(entrada);
         const afin = INSTRUMENTOS[instrumento].afinacion;
         let notas = pos.trastes.map((t, c) => t < 0 ? null : afin[c] + t).filter(n => n !== null);
+        if (golpe === "B" || golpe === "b") {
+            const orden = [...notas].sort((a, b) => a - b);
+            if (golpe === "B") return [orden[0]];
+            // bajo alterno: la siguiente nota por encima del bajo (la cuerda de al lado)
+            return [orden.find(n => n % 12 !== orden[0] % 12) ?? orden[0]];
+        }
         const n = notas.length;
         const tercio = Math.max(2, Math.ceil(n / 2));
         if (golpe === "G") notas = notas.slice(0, tercio);
@@ -82,6 +122,40 @@
         if (golpe === "M") notas = notas.slice(Math.max(0, Math.floor(n / 2) - 1), Math.floor(n / 2) + 1);
         if (golpe === "U") notas = notas.slice(Math.floor(n / 3)).reverse();   // hacia arriba: de agudo a grave
         return notas;
+    }
+
+    // Golpe apagado: un «chas» de cuerdas tapadas (ruido corto y un golpe sordo)
+    let ruidoApagado = null;
+    function apagado(volumen) {
+        const ctx = contextoAudio;
+        if (!ruidoApagado) {
+            ruidoApagado = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.12), ctx.sampleRate);
+            const d = ruidoApagado.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        const t = ctx.currentTime + 0.005;
+        const src = ctx.createBufferSource();
+        src.buffer = ruidoApagado;
+        const filtro = ctx.createBiquadFilter();
+        filtro.type = "bandpass";
+        filtro.frequency.value = 1800;
+        filtro.Q.value = 0.7;
+        const vol = ctx.createGain();
+        vol.gain.setValueAtTime(0.0001, t);
+        vol.gain.exponentialRampToValueAtTime(0.5 * volumen, t + 0.004);
+        vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+        src.connect(filtro).connect(vol).connect(ctx.destination);
+        src.start(t);
+        const osc = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        osc.frequency.setValueAtTime(180, t);
+        osc.frequency.exponentialRampToValueAtTime(70, t + 0.06);
+        g2.gain.setValueAtTime(0.0001, t);
+        g2.gain.exponentialRampToValueAtTime(0.35 * volumen, t + 0.003);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+        osc.connect(g2).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.09);
     }
 
     function clic(cuando, fuerte) {
@@ -98,15 +172,22 @@
     }
 
     function crear(caja) {
-        const patronBase = caja.dataset.patron.replace(/\s/g, "");
+        // Cada golpe es una letra, con un «>» delante si va acentuado
+        const patronBase = caja.dataset.patron.replace(/\s/g, "").match(/>?[DUGMAxoCBb·]/g) || [];
         const compuesto = caja.dataset.compas === "6/8";       // 6/8: dos pulsos de tres corcheas
+        const semis = !compuesto && caja.hasAttribute("data-semis");   // cuatro golpes por tiempo
         const tiempos = compuesto ? 2 : (Number(caja.dataset.compas) || 4);
-        const porCompas = compuesto ? 6 : tiempos * 2;          // corcheas por compás
-        const NUMEROS = Array.from({ length: porCompas }, (_, k) => compuesto ? String(k + 1) : (k % 2 ? "&" : String(k / 2 + 1)));
-        const esFuerte = k => compuesto ? k % 3 === 0 : k % 2 === 0;   // dónde va el pulso
+        const porPulso = compuesto ? 3 : (semis ? 4 : 2);
+        const porCompas = tiempos * porPulso;                   // golpes por compás
+        const NUMEROS = Array.from({ length: porCompas }, (_, k) => compuesto ? String(k + 1)
+            : semis ? (k % 4 ? ["", "e", "y", "a"][k % 4] : String(k / 4 + 1))
+            : (k % 2 ? "&" : String(k / 2 + 1)));
+        const esFuerte = k => k % porPulso === 0;               // dónde va el pulso
         const compasesBase = Math.ceil(patronBase.length / porCompas);
         const repetir = Number(caja.dataset.repetir) || Math.max(1, Math.ceil(2 / compasesBase));
-        const patron = [...patronBase.repeat(repetir)];
+        const patron = Array.from({ length: repetir }, () => patronBase).flat();
+        const hayAcentos = patron.some(g => g.length > 1);
+        const anticipa = caja.hasAttribute("data-anticipa");
         const cambio = caja.hasAttribute("data-cambio");
         const editable = caja.hasAttribute("data-editable");
         const avanzado = caja.hasAttribute("data-avanzado");
@@ -154,7 +235,15 @@
                 rejilla.appendChild(bloque);
             }
             const celda = document.createElement("div");
-            celda.className = "rasgueo-celda" + (esFuerte(i % porCompas) ? "" : " y");
+            celda.className = "rasgueo-celda" + (esFuerte(i % porCompas) ? "" : " y") +
+                (semis && i % 4 === 2 ? " medio" : "") + (semis ? " semi" : "") +
+                (cambio && anticipa && i % porCompas === porCompas - 1 ? " anticipada" : "");   // ya es del acorde siguiente
+            if (hayAcentos) {
+                const ac = document.createElement("b");
+                ac.className = "acento";
+                ac.textContent = patron[i].length > 1 ? ">" : "";
+                celda.appendChild(ac);
+            }
             celda.appendChild(flecha(patron[i]));
             if (editable) {
                 celda.classList.add("editable");
@@ -205,19 +294,23 @@
 
         function programar() {
             const ctx = contextoAudio;
-            const porCorchea = (compuesto ? 20 : 30) / Number(tempo.value);   // 6/8: el pulso dura tres corcheas
+            const porCorchea = (compuesto ? 20 : (semis ? 15 : 30)) / Number(tempo.value);   // 6/8: el pulso dura tres corcheas
             while (proximo < ctx.currentTime + 0.12) {
                 const p = paso % patron.length;
                 const cuando = proximo;
                 if (metronomo.checked && esFuerte(p % porCompas)) clic(cuando, p % porCompas === 0);
-                const golpe = patron[p];
-                const compas = Math.floor(paso / porCompas);
+                const token = patron[p], golpe = token.slice(-1);
+                const volumen = token.length > 1 ? 1.35 : (hayAcentos ? 0.75 : 1);
+                // con anticipación, el último golpe del compás ya es del acorde siguiente
+                const compas = Math.floor(paso / porCompas) + (anticipa && paso % porCompas === porCompas - 1 ? 1 : 0);
                 const entrada = acordesDe(instrumento).find(e => e.acorde === selects[cambio ? compas % 2 : 0].value);
                 const retraso = Math.max(0, (cuando - ctx.currentTime) * 1000);
                 setTimeout(() => {
                     if (!enMarcha) return;
                     celdas.forEach((c, k) => c.classList.toggle("activa", k === p));
-                    if ("DUGMA".includes(golpe)) tocarNotas(notasGolpe(golpe, entrada, instrumento), golpe === "D" || golpe === "U" ? 0.012 : 0.02);
+                    if ("DUGMA".includes(golpe)) tocarNotas(notasGolpe(golpe, entrada, instrumento), golpe === "D" || golpe === "U" ? (semis ? 0.008 : 0.012) : 0.02, volumen);
+                    else if (golpe === "B" || golpe === "b") tocarNotas(notasGolpe(golpe, entrada, instrumento), 0, volumen * 1.3);
+                    else if (golpe === "C") apagado(volumen);
                 }, retraso);
                 paso++;
                 proximo += porCorchea;
