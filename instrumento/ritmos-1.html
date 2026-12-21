@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Ritmos I · Teoría musical</title>
+        <meta name="description" content="Los primeros rasgueos para guitarra, ukelele y guitarlele, con un reproductor para practicarlos.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <h1>Ritmos I</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Ya sabes poner unos cuantos acordes. Ahora, a darles ritmo.</p>
+            <p>Aquí tienes los primeros rasgueos. Cada uno tiene su reproductor: dale al ▶, elige el acorde y el tempo, y
+                toca a la vez. Si quieres entender qué es eso del tempo, los tiempos y el compás de cuatro por cuatro,
+                échale un ojo a <a href="../entiende/ritmos-1.html">Entiende los ritmos I</a>.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b> y <b>guitarlele</b>: elige el tuyo con
+                el botón <b>G</b>/<b>U</b>/<b>L</b> y los acordes de los reproductores cambian solos.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="ritmos">
+            <h2 data-corto="Ritmos: lo más básico">Ritmos: lo más básico <span class="nivel b">B</span></h2>
+            <p>La mayoría de la música está en <a href="../entiende/ritmos-1.html#compas">compás de cuatro por cuatro</a>:
+                un compás de cuatro tiempos. Vamos a empezar
+                por lo más sencillo: con un mismo acorde todo el rato, vamos a tocar <b>una vez ese acorde en cada
+                tiempo</b>, tocando las cuerdas hacia abajo todo el rato, desde la cuerda de arriba hasta la de abajo.
+                Algo así (activa el metrónomo, que para eso está):</p>
+            <div class="rasgueo" data-patron="D·D·D·D·" data-tempo="60"></div>
+            <p>Ahora mismo tu objetivo es no fallar en los tiempos. Nada más que los tiempos. No existe nada más. Cada
+                tiempo, un acorde. Sólo eso.</p>
+            <p>Vamos con el segundo paso: ahora vamos a intercalar golpes <b>hacia arriba</b> también. En medio de cada
+                tiempo (en la «y», el «&amp;») vamos a tocar hacia arriba. Los cuatro tiempos siguen durando lo mismo, pero
+                ahora en cada uno de ellos vamos a tocar dos veces el acorde (una hacia abajo y otra hacia arriba):</p>
+            <div class="rasgueo" data-patron="DUDUDUDU" data-tempo="60"></div>
+
+            <h3>Cambios de acorde</h3>
+            <p>Por primera vez, vamos a practicar cambios de acorde con ritmo. Cuando cambies de acorde, hazlo en un
+                <b>tiempo 1</b>. Coge dos acordes fáciles (por ejemplo,
+                <span data-solo="guitarra">Mi y La</span><span data-solo="guitarlele">La y Re</span><span
+                data-solo="ukelele">Do y Fa</span>) e intenta tocar los cuatro tiempos (ocho golpes) de cada acorde sin
+                perder el ritmo. Si ves que estos dos acordes te salen fácil, coge otros dos. Sonará mejor o peor, pero tu
+                objetivo es conseguir no tener que parar cuando cambies de acorde.</p>
+            <div class="rasgueo" data-patron="DUDUDUDU" data-cambio data-tempo="60"></div>
+            <p>Si te cuesta, practica antes el cambio solo, sin rasgueo, con el <a
+                href="acordes-abiertos-1.html#cambios">ejercicio de cambios de acorde</a>.</p>
+
+            <h3>Omitiendo tiempos del compás</h3>
+            <p>Venga. Vamos a complicarlo un pelín más. Ahora nos vamos a saltar algún golpe. La mano va a seguir
+                moviéndose igual, pero algunas veces va a tocar las cuerdas y otras va a pasar sin golpearlas. Las flechas
+                de línea discontinua roja son los golpes en los que la mano pasa sin tocar. Prueba esto de aquí:</p>
+            <div class="rasgueo" data-patron="DUxUDUxU" data-tempo="70"></div>
+            <p>Ahora, con sólo haber omitido dos golpes en cada compás de cuatro tiempos, esto ya tiene mucha mejor pinta.
+                Lo mismo de antes: prueba cambiando de acordes, e incluso omitiendo otros golpes. Te dejo otra idea
+                más:</p>
+            <div class="rasgueo" data-patron="DoDUxUDU" data-tempo="70"></div>
+            <p>Este último es <b>EL RITMO</b>. Sí, con mayúsculas. Si sólo existiera un ritmo que pudieras tocar, sería
+                este. En serio. No tienes ni idea de cuánto lo vas a usar.</p>
+
+            <h3>Dos ritmos más</h3>
+            <p>Uno en cuatro por cuatro, que se salta el «y» del 1 y el 2 entero:</p>
+            <div class="rasgueo" data-patron="DoxUDUDU" data-tempo="70"></div>
+            <p>Y otro en tres por cuatro: un compás de <b>tres tiempos</b> en lugar de cuatro. Se cuenta «1 y 2 y 3 y», y es
+                el típico ritmo de vals:</p>
+            <div class="rasgueo" data-patron="DoDUDU" data-compas="3" data-tempo="80"></div>
+            <p class="enlace-herramienta"><a href="../practica/ritmos.html">🥁 Practica estos ritmos</a></p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="sincopas">
+            <h2 data-corto="Síncopas">Síncopas <span class="nivel b">B</span></h2>
+            <!-- PENDIENTE: apartado de síncopas (Juanjo) -->
+            <p class="aviso-nivel">Este apartado está en construcción. ¡Muy pronto!</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="acordes-abiertos-1.html" class="anterior">← Acordes abiertos I</a>
+            <a href="cejilla-1.html" class="siguiente">Acordes con cejilla I →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Ritmos I · basado en «Guitarra Rítmica I – Acordes básicos» v1.2, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/rasgueos.js"></script>
+    </body>
+
+</html>

@@ -147,10 +147,12 @@ body.dark .diagrama .etiqueta { fill: #121212; }
 }
 
 #bloque-toca      { order: 1; }
-#bloque-entiende  { order: 2; }
-#bloque-instrumentos { order: 3; }
-#bloque-herramientas { order: 4; }
-#bloque-rutas     { order: 5; }
+#bloque-practica  { order: 2; }   /* siempre justo debajo de Toca */
+#bloque-entiende  { order: 3; }
+#bloque-historia  { order: 4; }   /* siempre debajo de Toca y Entiende */
+#bloque-instrumentos { order: 5; }
+#bloque-herramientas { order: 6; }
+#bloque-rutas     { order: 7; }
 
 body.nivel-aprendiz #bloque-entiende { order: 0; }
 
@@ -565,4 +567,28 @@ footer {
 
 .etiqueta-pos .linea2 {
     opacity: 0.75;
+}
+
+/* Subapartado dentro de un bloque de la portada (p. ej., los Extras de Entiende) */
+.bloque .sub-bloque {
+    margin: 1.6em 0 0.3em;
+    font-size: 1.05em;
+}
+
+/* Enlaces del texto en modo oscuro: el azul oscuro por defecto apenas se ve */
+body.dark a:not(.tarjeta):not(.btn-indice):not(.anterior):not(.siguiente) { color: var(--estribillo); }
+body.dark a:not(.tarjeta):not(.btn-indice):not(.anterior):not(.siguiente):visited { color: #b89cff; }
+
+/* Tarjeta que lleva a una página con más contenido (p. ej., «Toda la teoría») */
+.tarjeta-destacada {
+    border: 2px solid var(--estribillo);
+}
+
+.tarjeta-destacada strong { color: var(--estribillo); }
+
+/* Las tarjetas son enlaces, pero no se pintan como enlaces (también dentro de las páginas de contenido) */
+a.tarjeta,
+a.tarjeta:visited {
+    color: inherit;
+    text-decoration: none;
 }

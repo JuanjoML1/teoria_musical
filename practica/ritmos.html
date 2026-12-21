@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Practica los ritmos · Teoría musical</title>
+        <meta name="description" content="Reproductor para practicar rasgueos: elige un ritmo y tócalo con el acorde y el tempo que quieras.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Practica</p>
+            <h1>Practica los ritmos</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Elige un ritmo, dale al ▶ y toca a la vez.</p>
+            <p>Puedes cambiar el acorde y el tempo, y cambiar de acorde en cada compás. Con los botones de «Acordes
+                de» eliges qué acordes salen en la lista: abiertos, con cejilla o de séptima. Los ritmos están explicados en
+                <a href="../instrumento/ritmos-1.html">Ritmos I</a>.</p>
+        </div>
+
+        <section class="apartado" id="practica">
+            <h2 data-corto="Ritmos">Ritmos</h2>
+            <div class="elegir-ritmo" role="group" aria-label="Ritmo">
+                <button type="button" data-patron="D·D·D·D·">Uno por tiempo</button>
+                <button type="button" data-patron="DUDUDUDU">Abajo y arriba</button>
+                <button type="button" data-patron="DUxUDUxU">Saltando dos</button>
+                <button type="button" data-patron="DoDUxUDU" class="activo">EL RITMO</button>
+                <button type="button" data-patron="G·D·G·D·">Graves y todas</button>
+                <button type="button" data-patron="G·M·A·AUG·M·A·A·">Graves, medias y agudas</button>
+                <button type="button" data-patron="DoxUDUDU">Saltando el 2</button>
+                <button type="button" data-patron="DoDUDU" data-compas="3">Vals (3/4)</button>
+            </div>
+            <p class="elegir-cambio"><label><input type="checkbox" class="con-cambio"> Cambiar de acorde en cada compás</label></p>
+            <div class="rasgueo" id="ritmo-practica" data-patron="DoDUxUDU" data-avanzado data-tempo="70"></div>
+            <p class="nota-tabla">Las flechas de línea discontinua roja son golpes en los que la mano pasa sin tocar. En las
+                flechas, la parte de arriba son las cuerdas graves y la punta, las agudas.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación">
+            <a href="../index.html" class="anterior">← Portada</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/rasgueos.js"></script>
+        <script>
+            // Elegir ritmo y cambio de acorde: se reconstruye el reproductor
+            document.addEventListener("DOMContentLoaded", () => {
+                const caja = document.getElementById("ritmo-practica");
+                const botones = document.querySelectorAll(".elegir-ritmo button");
+                const cambio = document.querySelector(".con-cambio");
+                function rehacer() {
+                    caja.toggleAttribute("data-cambio", cambio.checked);
+                    crearRasgueo(caja);
+                }
+                botones.forEach(b => b.addEventListener("click", () => {
+                    botones.forEach(x => x.classList.toggle("activo", x === b));
+                    caja.dataset.patron = b.dataset.patron;
+                    if (b.dataset.compas) caja.dataset.compas = b.dataset.compas;
+                    else delete caja.dataset.compas;
+                    rehacer();
+                }));
+                // Al marcar el cambio de acorde se conserva el ritmo elegido
+                cambio.addEventListener("change", () => {
+                    caja.dataset.patron = patronRasgueo(caja);
+                    caja.dataset.repetir = 1;
+                    rehacer();
+                    delete caja.dataset.repetir;
+                });
+            });
+        </script>
+    </body>
+
+</html>

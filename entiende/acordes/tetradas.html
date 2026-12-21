@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tétradas · Teoría musical</title>
+        <meta name="description" content="Las tétradas: acordes de séptima mayor y menor, disminuidos, semidisminuidos, séptima con quinta bemol y acordes de sexta.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Formación de acordes</a></p>
+            <h1>Tétradas</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Séptimas mayores y menores.</p>
+            <p>Ya conocemos las tríadas, que se forman apilando dos intervalos de tercera, ya sean mayores o menores. Las
+                tétradas siguen el mismo patrón: si apilamos otra tercera más sobre la quinta del acorde llegamos a la
+                <b>séptima</b>, y tenemos un acorde de cuatro notas: ¡una tétrada! Y lo mejor es que tampoco son acordes tan
+                raros: ¿quién no ha oído hablar nunca de los «acordes de séptima»? ¡Pues son tétradas!</p>
+            <p>Como pasaba con las terceras, la séptima puede ser mayor o menor. Si está un semitono por debajo de la
+                tónica (vale, en realidad la séptima está 11 semitonos por encima, pero es más fácil contar «hacia abajo»),
+                es una <b>séptima mayor</b>, mientras que si está un tono por debajo (o 10 semitonos por encima) es una
+                <b>séptima menor</b>.</p>
+            <p class="aviso-nivel">Cada tipo de acorde tiene su ficha: sus grados, sus notas, cómo suena y cómo se toca en
+                tu instrumento (botón <b>G</b>/<b>U</b>/<b>L</b>). Elige sobre qué nota quieres construirlos y qué nivel
+                quieres ver.</p>
+        </div>
+
+        <div class="selector-raiz"></div>
+        <div class="filtro-nivel"></div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="septima-menor">
+            <h2 data-corto="Séptima menor">Acordes con séptima menor: dominantes, m7 y otros <span class="nivel b">B</span></h2>
+            <p>Los acordes mayores de séptima menor son, de largo, las tétradas que más se utilizan. Como su nombre indica,
+                resultan de colocar un intervalo de séptima menor (un tono por debajo de la tónica) sobre la tónica del
+                acorde. Si seguimos el razonamiento de las terceras, se forman con una tercera menor sobre la quinta justa
+                del acorde. ¡Por cierto, hay casos en la guitarra en los que no se toca la quinta del acorde, pero sí su
+                séptima!</p>
+            <p>Los acordes mayores con séptima menor se llaman también <b>acordes de dominante</b>, y son importantísimos.
+                En cuanto a los intervalos que contienen, tienen un tritono (tres tonos) entre la tercera y la séptima, que
+                es un intervalo súuuuuuper inestable.</p>
+            <div class="ficha-acorde" data-id="7"></div>
+            <p>Pero… ¿el acorde sobre el que se coloca la séptima? ¿Es mayor o menor? ¿Existen aumentados y disminuidos
+                con séptima? ¡Pues nos vale todo! Se puede aplicar a cualquiera de las tríadas que hemos visto. Sólo con
+                añadir un «7» al nombre del acorde, ya tenemos nuestra séptima menor. Podemos encontrarnos acordes 7, m7,
+                º7 o aug7, e incluso 7sus2 y 7sus4.</p>
+            <div class="ficha-acorde" data-id="m7"></div>
+            <div class="ficha-acorde" data-id="7sus4"></div>
+            <div class="ficha-acorde" data-id="aug7"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="septima-mayor">
+            <h2 data-corto="Séptima mayor">Acordes con séptima mayor <span class="nivel m">M</span></h2>
+            <p>Estas tétradas se utilizan mucho menos. Se ven más sobre acordes mayores, y les dan un sonido muy típico de
+                bossanova, o de jazz. Al igual que los acordes anteriores, se construyen siguiendo el nombre: añadiendo la
+                séptima mayor sobre la tónica del acorde, o lo que es lo mismo, añadiendo la nota que está un semitono por
+                debajo de la tónica. Para distinguirlo de la séptima menor, se añade «maj7», «+7» o «M7». Yo prefiero la
+                primera notación, porque es la menos ambigua de las tres: DoM7 puede ser Do7, o Domaj7, según quien lo
+                escriba…</p>
+            <div class="ficha-acorde" data-id="maj7"></div>
+            <p>Y lo mismo: existen acordes maj7 y mmaj7 (menores con séptima mayor). Los aumentados y disminuidos no se
+                utilizan demasiado con séptima mayor, pero existen.</p>
+            <div class="ficha-acorde" data-id="mmaj7"></div>
+            <div class="ficha-acorde" data-id="augmaj7"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="disminuidos" data-nivel="M">
+            <h2 data-corto="Disminuidos">Tétradas disminuidas: semidisminuido y disminuido séptima <span class="nivel m">M</span></h2>
+            <p>Si extendemos las tríadas disminuidas (que tenían tercera menor y quinta disminuida) llegamos a dos nuevos
+                acordes: el semidisminuido (o menor siete bemol cinco) y el disminuido séptima (o séptima disminuida).</p>
+            <p>El <b>disminuido séptima</b> (que muchas veces se llama disminuido, sin más) se forma con una tercera menor
+                sobre la quinta disminuida, es decir, una séptima disminuida sobre la tónica, y se indica con «º7».</p>
+            <div class="ficha-acorde" data-id="dim7"></div>
+            <p>El <b>semidisminuido</b> se consigue apilando una tercera mayor sobre la quinta disminuida, es decir, con una
+                séptima menor sobre la tónica. Te dejo su símbolo: ø (el «o» del disminuido, tachado: semi-disminuido), o si
+                no también puedes escribirlo como m7b5 (menor siete bemol cinco, o menor séptima quinta bemol).</p>
+            <div class="ficha-acorde" data-id="m7b5"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="otros" data-nivel="A">
+            <h2 data-corto="Otras tétradas">Otros acordes tétrada <span class="nivel a">A</span></h2>
+            <p>Además de las tétradas que acabamos de ver, también se pueden extender algunas de las tríadas avanzadas que
+                vimos antes, o incluso formar otras tétradas que no sigan las reglas convencionales.</p>
+
+            <h3>Acorde de séptima con quinta bemol</h3>
+            <p>Si tomamos la tríada mayor con quinta bemol que vimos antes, y la extendemos con una séptima menor, llegamos
+                al acorde de séptima con quinta bemol, aunque se utiliza muy poquito. Del mismo modo, hay también acordes
+                maj7(b5), o m7(b5), aunque estos últimos ya los conoces, ¿no?</p>
+            <div class="ficha-acorde" data-id="7b5"></div>
+
+            <h3>Acordes de sexta mayor y menor</h3>
+            <p>Se trata de tétradas «diferentes», puesto que se forman a partir de una tríada mayor o menor a la que se le
+                añade la sexta (mayor o menor) sobre la tónica del acorde, en lugar de la séptima. Tenemos entonces acordes
+                mayores de sexta y acordes menores de sexta (que, si no se dice nada, son de sexta mayor), y acordes
+                mayores y menores de sexta menor.</p>
+            <div class="ficha-acorde" data-id="6"></div>
+            <div class="ficha-acorde" data-id="m6"></div>
+            <div class="ficha-acorde" data-id="b6"></div>
+            <div class="ficha-acorde" data-id="mb6"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="resumen">
+            <h2 data-corto="Resumen">Resumen de las tétradas</h2>
+            <div class="resumen-acordes" data-capitulo="tetradas"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="triadas.html" class="anterior">← Tríadas</a>
+            <a href="bajo.html" class="siguiente">Acordes con bajo →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Basado en «Teoría – Formación de acordes» v2.0, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../datos/acordes-guitarra.js"></script>
+        <script src="../../datos/formacion-acordes.js"></script>
+        <script src="../../js/motor-acordes.js"></script>
+        <script src="../../js/diagrama.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/fichas-acordes.js"></script>
+    </body>
+
+</html>

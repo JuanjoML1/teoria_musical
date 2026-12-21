@@ -103,8 +103,21 @@ const TIPOS = {
     "9(b5)":       { i: [0, 4, 6, 10, 2], nombre: "novena con quinta disminuida" },
     "7(b9/13)":    { i: [0, 4, 7, 10, 1, 9], nombre: "séptima con novena menor y trecena" },
     "7(#5/9)":     { i: [0, 4, 8, 10, 2], nombre: "séptima con quinta aumentada y novena" },
-    "7(#11)":      { i: [0, 4, 7, 10, 6], nombre: "séptima con oncena aumentada" }
+    "7(#11)":      { i: [0, 4, 7, 10, 6], nombre: "séptima con oncena aumentada" },
+    // Tríadas de los modos y otras (Formación de acordes)
+    "(lyd)":       { i: [0, 6, 7], nombre: "tríada lidia" },
+    "(phr)":       { i: [0, 1, 7], nombre: "tríada frigia" },
+    "(loc)":       { i: [0, 1, 6], nombre: "tríada locria" },
+    "(b5)":        { i: [0, 4, 6], nombre: "mayor con quinta bemol" },
+    "(b6)":        { i: [0, 4, 7, 8], nombre: "mayor con sexta menor" },
+    "m(b6)":       { i: [0, 3, 7, 8], nombre: "menor con sexta menor" },
+    "3":           { i: [0, 4], nombre: "tercera mayor" },
+    "m3":          { i: [0, 3], nombre: "tercera menor" },
+    "m11":         { i: [0, 3, 7, 10, 2, 5], nombre: "menor oncena" }
 };
+
+// Cómo se escriben algunos tipos al mostrarlos (el nombre interno no cambia)
+const VISTA_TIPO = { "dim": "º", "aug": "+", "dim7": "º7", "m7b5": "ø" };
 
 // Formas alternativas de escribir el mismo tipo
 const ALIAS_TIPO = {
@@ -118,7 +131,8 @@ const ALIAS_TIPO = {
     "sus": "sus4", "7sus": "7sus4", "6/9": "6add9", "69": "6add9",
     "(add9)": "add9", "2": "add9", "m(add9)": "madd9", "madd2": "madd9",
     "aug7": "7(#5)", "7+": "7(#5)", "7b5": "7(b5)", "7#5": "7(#5)", "7b9": "7(b9)", "7#9": "7(#9)",
-    "7#11": "7(#11)", "maj7#11": "maj7(#11)", "m6": "m6"
+    "7#11": "7(#11)", "maj7#11": "maj7(#11)", "m6": "m6",
+    "∅": "m7b5", "augmaj7": "maj7(#5)", "+maj7": "maj7(#5)", "b5": "(b5)", "lyd": "(lyd)", "phr": "(phr)", "loc": "(loc)"
 };
 
 // Nombre del intervalo dentro de un acorde concreto (b3, 5, b7, 9, #11...)
@@ -134,7 +148,7 @@ function nombreIntervalo(semitonos, tipo) {
         case 3: return f.includes(4) ? "#9" : "b3";
         case 4: return "3";
         case 5: return tieneSeptima && tieneTercera ? "11" : "4";
-        case 6: return f.includes(7) ? "#11" : "b5";
+        case 6: return f.includes(7) ? (tieneSeptima || tieneTercera ? "#11" : "#4") : "b5";
         case 7: return "5";
         case 8: return f.includes(7) ? (tieneSeptima ? "b13" : "b6") : "#5";
         case 9: return tipo === "dim7" ? "bb7" : (tieneSeptima && (f.includes(2) || tipo.includes("13")) ? "13" : "6");
@@ -184,13 +198,14 @@ function leerCifradoCon(expresion, texto) {
     const bajo = m[4] ? leerNota(m[4], m[5]) : null;
     const notacion = /^[A-G]$/i.test(m[1]) && m[1].length === 1 ? "ingles" : "latino";
     const bemol = /[b♭]/.test(m[2]) ? true : (/[#♯]/.test(m[2]) ? false : null);
-    return { raiz, tipo, bajo: bajo === raiz ? null : bajo, notacion, bemol };
+    const bajoBemol = m[5] ? (/[b♭]/.test(m[5]) ? true : (/[#♯]/.test(m[5]) ? false : null)) : null;
+    return { raiz, tipo, bajo: bajo === raiz ? null : bajo, notacion, bemol, bajoBemol };
 }
 
 function escribirCifrado(acorde, notacion = "latino") {
     const r = nombreNota(acorde.raiz, notacion, acorde.bemol ?? null);
-    const b = acorde.bajo !== null && acorde.bajo !== undefined ? "/" + nombreNota(acorde.bajo, notacion) : "";
-    return r + acorde.tipo + b;
+    const b = acorde.bajo !== null && acorde.bajo !== undefined ? "/" + nombreNota(acorde.bajo, notacion, acorde.bajoBemol ?? null) : "";
+    return r + (VISTA_TIPO[acorde.tipo] ?? acorde.tipo) + b;
 }
 
 /* -----------------------------------------------------
@@ -506,7 +521,10 @@ function generarPosiciones(acorde, afinacion, maximo = 6) {
     const muchas = afinacion.length > 4;   // en guitarra se pueden apagar cuerdas graves
     const f = TIPOS[acorde.tipo].i;
     const permitidas = new Set(f.map(i => (acorde.raiz + i) % 12));
+    const conBajo = acorde.bajo !== null && acorde.bajo !== undefined;
+    if (conBajo) permitidas.add(acorde.bajo);
     const esenciales = notasEsenciales(acorde.tipo).map(i => (acorde.raiz + i) % 12);
+    if (conBajo && !esenciales.includes(acorde.bajo)) esenciales.push(acorde.bajo);
     const n = afinacion.length;
     const res = [];
     for (let inicio = 0; inicio <= 10; inicio++) {
@@ -515,7 +533,7 @@ function generarPosiciones(acorde, afinacion, maximo = 6) {
             if (muchas) o.push(-1);
             if (inicio <= 1) o.push(0);
             for (let t = Math.max(1, inicio); t < inicio + 4 && t <= TRASTE_MAXIMO; t++) o.push(t);
-            return o.filter(t => permitidas.has((a + t) % 12));
+            return o.filter(t => t < 0 || permitidas.has((a + t) % 12));   // apagar la cuerda siempre vale
         });
         if (opciones.some(o => o.length === 0)) continue;
         const actual = new Array(n);
@@ -528,8 +546,8 @@ function generarPosiciones(acorde, afinacion, maximo = 6) {
                     // solo se apagan cuerdas graves, suenan al menos 4 y el bajo es la tónica
                     const primera = actual.findIndex(t => t >= 0);
                     if (actual.slice(primera).some(t => t < 0) || suenan.length < 4) return;
-                    if (ns[0] !== acorde.raiz) return;
-                }
+                    if (ns[0] !== (conBajo ? acorde.bajo : acorde.raiz)) return;
+                } else if (conBajo && Math.min(...suenan) % 12 !== acorde.bajo) return;   // ukelele: la nota más grave
                 const pis = actual.filter(t => t > 0);
                 if (muchas && pis.length > 4 && new Set(pis).size === pis.length) return;
                 if (pis.length && Math.max(...pis) - Math.min(...pis) > 3) return;
@@ -596,7 +614,9 @@ function posiciones(acorde, instrumento = "guitarra") {
     // Acorde con bajo: primero las posiciones que ya tienen ese bajo
     if (acorde.bajo !== null && acorde.bajo !== undefined) {
         const con = lista.filter(p => bajoDe(p.trastes, inst.afinacion) === acorde.bajo);
-        lista = con.length ? con : lista.map(p => ({ ...p, faltaBajo: true }));
+        const vistas = new Set(con.map(p => p.trastes.join(",")));
+        const generadas = generarPosiciones(acorde, inst.afinacion).filter(p => !vistas.has(p.trastes.join(",")));
+        lista = con.length || generadas.length ? [...con, ...generadas] : lista.map(p => ({ ...p, faltaBajo: true }));
     }
 
     // Orden: acordes con nombre propio primero, luego por posición en el mástil
@@ -610,6 +630,12 @@ function posiciones(acorde, instrumento = "guitarra") {
 
     const ORDEN = { principal: 0, cejilla: 1, movil: 2, triada: 3, inversion: 4, calculada: 5 };
     const grupo = p => ORDEN[p.grupo] ?? 1;
+    // Con bajo: primero las posturas más cómodas (más cerca de la cejuela)
+    if (acorde.bajo !== null && acorde.bajo !== undefined && !lista.some(p => p.faltaBajo)) {
+        const alto = p => Math.max(0, ...p.trastes);
+        return lista.sort((a, b) => (a.fijo && !b.fijo ? -1 : b.fijo && !a.fijo ? 1 : 0)
+            || alto(a) - alto(b) || minTraste(a.trastes) - minTraste(b.trastes));
+    }
     return lista.sort((a, b) => grupo(a) - grupo(b)
         || (a.fijo && b.fijo ? a.orden - b.orden : minTraste(a.trastes) - minTraste(b.trastes))
         || (a.formaAbierta ?? 0) - (b.formaAbierta ?? 0));

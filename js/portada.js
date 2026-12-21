@@ -1,57 +1,12 @@
 // =====================================================
 // portada.js
-// 1. Los cuatro acordes del pop, dibujados con el motor:
-//    cambian con el instrumento (G/U/L) y el nivel (🎸/📖).
-// 2. Buscador que filtra las tarjetas de la portada.
-// Requiere preferencias.js, datos/acordes-guitarra.js,
-// motor-acordes.js y diagrama.js.
+// Buscador que filtra las tarjetas de la portada. Si lo que
+// se escribe es un acorde, Enter lleva al diccionario.
+// Requiere datos/acordes-guitarra.js y motor-acordes.js.
 // =====================================================
 
 /* =====================================================
-   1. PROGRESIÓN DE EJEMPLO
-   ===================================================== */
-function pintarProgresion() {
-    const caja = document.getElementById("progresion-pop");
-    if (!caja) return;
-    const instrumento = preferenciaActual("instrumento");
-    const nivel = preferenciaActual("nivel");
-
-    caja.replaceChildren();
-    for (const cifrado of ["C", "Am", "F", "G"]) {
-        const acorde = leerCifrado(cifrado);
-        const pos = posiciones(acorde, instrumento)[0];
-        if (!pos) continue;
-
-        const fig = document.createElement("a");
-        fig.className = "acorde";
-        fig.href = "acordes.html#" + encodeURIComponent(cifrado);
-        fig.title = "Ver todas las posiciones";
-        fig.appendChild(dibujarDiagrama(pos, {
-            instrumento, raiz: acorde.raiz, tipo: acorde.tipo,
-            modo: nivel === "aprendiz" ? "intervalos" : "dedos"
-        }));
-        const pie = document.createElement("span");
-        pie.className = "pie-acorde";
-        pie.innerHTML = `<strong>${escribirCifrado(acorde, "latino")}</strong> <span class="cifra-en">${escribirCifrado(acorde, "ingles")}</span>` +
-            (pos.formaGuitarra ? `<br><small>forma de ${pos.formaGuitarra.lat} (${pos.formaGuitarra.en})</small>` : "");
-        fig.appendChild(pie);
-        caja.appendChild(fig);
-    }
-
-    const textos = {
-        guitarra: "en guitarra",
-        ukelele: "en ukelele",
-        guitarlele: "en guitarlele: las formas de la guitarra suenan una cuarta más agudas"
-    };
-    document.getElementById("progresion-instrumento").textContent = textos[instrumento];
-    document.getElementById("progresion-modo").textContent =
-        nivel === "aprendiz" ? "Ves los intervalos de cada nota (1, 3, 5)." : "Ves qué dedo pisa cada nota.";
-}
-
-document.addEventListener("preferencia", pintarProgresion);
-
-/* =====================================================
-   2. BUSCADOR DE LA PORTADA
+   BUSCADOR DE LA PORTADA
    ===================================================== */
 function normalizar(texto) {
     return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");

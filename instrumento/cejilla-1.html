@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes con cejilla I · Teoría musical</title>
+        <meta name="description" content="Qué es una cejilla y los primeros acordes con cejilla en guitarra, ukelele y guitarlele.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <h1>Acordes con cejilla I</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Venga, ahora vamos a hacer trampa.</p>
+            <p data-solo="guitarra">¿Sabes tocar un Fa mayor? ¿No? Pero sí un Mi, que está medio tono por debajo,
+                ¿verdad? (Si esto te suena a chino, repasa <a href="lo-basico.html#distancias">las distancias entre
+                notas</a>). Pues para tocar un Fa vamos a tocar un Mi con todas las cuerdas medio tono (un traste) más
+                agudas. ¡Así de fácil!</p>
+            <p data-solo="guitarlele ukelele">¿Sabes tocar un Sib? ¿No? Pero sí un La, que está medio tono por debajo,
+                ¿verdad? (Si esto te suena a chino, repasa <a href="lo-basico.html#distancias">las distancias entre
+                notas</a>). Pues para tocar un Sib vamos a tocar un La con todas las cuerdas medio tono (un traste) más
+                agudas. ¡Así de fácil!</p>
+            <p>Aquí sólo vamos a ver unos cuantos acordes con cejilla. En concreto,
+                <span data-solo="guitarra">Fa y Si</span><span data-solo="guitarlele">Sib y Mi</span><span
+                data-solo="ukelele">Sib y Si</span>, tanto mayores como menores. Con eso debería bastar por ahora.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b> y <b>guitarlele</b>: elige el tuyo con
+                el botón <b>G</b>/<b>U</b>/<b>L</b> y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="cejilla">
+            <h2 data-corto="¿Qué es una cejilla?">¿Qué es una cejilla? <span class="nivel b">B</span></h2>
+            <p>¿Una filita de pelillos encima del ojillo? ¡No! Una cejilla consiste en <b>pisar todas las cuerdas con un
+                solo dedo</b> (el índice) en un traste concreto. Así:</p>
+            <img class="foto-centrada" src="../img/fotos/cejilla.jpg" alt="Foto de una mano haciendo una cejilla con el dedo índice" width="480" height="360" loading="lazy">
+            <p>Y un aviso desde ya: <b>NO TE VA A SALIR LA PRIMERA VEZ QUE LO INTENTES</b>. Bueno, ni la segunda tampoco.
+                Ni la decimocuarta. Va a costar. Pero un día, sin saber cómo ni por qué, sonará. Y serás feliz.</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="acordes">
+            <h2 data-corto="Los acordes">Los acordes <span class="nivel b">B</span></h2>
+            <div data-solo="guitarra">
+                <p>En fin, a lo que iba. Para tocar estos acordes vamos a pensar un pelín. Si queremos un <b>Fa mayor</b>,
+                    que está medio tono (un traste) por encima de Mi, tendremos que tocar un <b>«Micej1»</b>, es decir,
+                    un Mi con cejilla en el primer traste.</p>
+                <p>¿Y el acorde de <b>Si mayor</b>? Busca el acorde más cercano por debajo: La mayor. ¿Qué distancia hay
+                    entre ellos? Me vale que me digas un tono, dos semitonos o dos trastes: es lo mismo. Lo importante es
+                    que veas que Si mayor es La mayor con cejilla en el segundo traste: <b>Lacej2</b>. Mucho cuidado con
+                    este: como La tiene «vacío» el traste uno, al ponerle cejilla tenemos que dejar libre ese espacio
+                    también. ¡Estira los dedos!</p>
+            </div>
+            <div data-solo="guitarlele">
+                <p>En fin, a lo que iba. Para tocar estos acordes vamos a pensar un pelín. Si queremos un <b>Sib</b>, que
+                    está medio tono (un traste) por encima de La, tendremos que tocar un <b>«Lacej1»</b>, es decir, un La
+                    con cejilla en el primer traste.</p>
+                <p>¿Y el acorde de <b>Mi mayor</b>? Busca el acorde más cercano por debajo: Re mayor. ¿Qué distancia hay
+                    entre ellos? Me vale que me digas un tono, dos semitonos o dos trastes: es lo mismo. Lo importante es
+                    que veas que Mi mayor es Re mayor con cejilla en el segundo traste: <b>Recej2</b>. Mucho cuidado con
+                    este: como Re tiene «vacío» el traste uno, al ponerle cejilla tenemos que dejar libre ese espacio
+                    también. ¡Estira los dedos!</p>
+            </div>
+            <div data-solo="ukelele">
+                <p>En fin, a lo que iba. Para tocar estos acordes vamos a pensar un pelín. Si queremos un <b>Sib</b>, que
+                    está medio tono (un traste) por encima de La, tendremos que tocar un <b>«Lacej1»</b>, es decir, un La
+                    con cejilla en el primer traste.</p>
+                <p>¿Y el acorde de <b>Si mayor</b>? Busca el acorde más cercano por debajo: otra vez La mayor. ¿Qué
+                    distancia hay entre ellos? Me vale que me digas un tono, dos semitonos o dos trastes: es lo mismo. Lo
+                    importante es que veas que Si mayor es La mayor con cejilla en el segundo traste: <b>Lacej2</b>.</p>
+            </div>
+
+            <div class="juego-acordes" data-juego="cejilla1" data-grupo="mayores"></div>
+
+            <p>¿Y si son menores? ¡Pues en lugar de tocar un
+                <span data-solo="guitarra">Mi o un La</span><span data-solo="guitarlele">La o un Re</span><span
+                data-solo="ukelele">La</span> mayor tras la cejilla, lo tocamos menor!</p>
+
+            <div class="juego-acordes" data-juego="cejilla1" data-grupo="menores"></div>
+
+            <p>Cuando ya te salgan, pásate por <a href="cejilla-2.html">Acordes con cejilla II</a>: con estas mismas
+                formas vas a poder tocar cualquier acorde mayor o menor.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="ritmos-1.html" class="anterior">← Ritmos I</a>
+            <a href="dominante-1.html" class="siguiente">Acordes de dominante I →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Acordes con cejilla I · basado en «Guitarra Rítmica I – Acordes básicos» v1.2, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+    </body>
+
+</html>

@@ -27,13 +27,30 @@
             <h1>Diccionario de acordes</h1>
             <div id="buscador-container">
                 <input type="text" id="buscador" autocomplete="off" spellcheck="false"
-                    placeholder="Escribe un acorde: Lam7, Re/Fa#, Sol#m7b5, Cmaj9...">
+                    placeholder="Escribe un acorde: Lam7, Re/Fa#, Sol#ø, Cmaj9...">
             </div>
             <div id="selector-raiz" class="selector-raiz" role="group" aria-label="Tónica"></div>
             <div class="fila-tipo">
                 <label for="selector-tipo">Tipo:</label>
                 <select id="selector-tipo"></select>
             </div>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
         </div>
 
         <section id="resumen" class="resumen oculto" aria-live="polite">

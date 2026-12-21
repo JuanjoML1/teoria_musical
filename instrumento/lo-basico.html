@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Lo básico de tu instrumento · Teoría musical</title>
+        <meta name="description" content="Lo básico para empezar con la guitarra, el ukelele o el guitarlele: cifrado, afinar, el mástil, los acordes y las tablaturas.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <h1>Lo básico de tu instrumento</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Eso que tienes en las manos es <span data-solo="guitarra">una guitarra</span><span data-solo="ukelele">un ukelele</span><span data-solo="guitarlele">un guitarlele</span>. Y suena. Vamos a intentar que por lo menos suene bien.</p>
+            <p><span data-solo="guitarra">La guitarra es maravillosa</span><span data-solo="ukelele">El ukelele es maravilloso</span><span data-solo="guitarlele">El guitarlele es maravilloso</span>, pero necesita su tiempo. Es difícil de dominar, aunque es mucho más sencillo
+                tocar un par de canciones y defenderse. Aquí tienes lo básico para empezar: cómo vamos a llamar a las
+                notas, cómo afinar, las partes del instrumento… ¿Te animas a aprender?</p>
+            <p class="aviso-nivel">Los apartados llevan su nivel: <span class="nivel b">B</span> básico,
+                <span class="nivel m">M</span> medio. Lo que pone <em>Para saber más</em> se despliega solo en el nivel
+                <em>Aprendiz</em> (botón 📖); en nivel <em>Usuario</em> (🎸) puedes abrirlo cuando quieras.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b> y <b>guitarlele</b>: elige el tuyo con
+                el botón <b>G</b>/<b>U</b>/<b>L</b> y las partes propias de cada instrumento cambian solas.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="cifrado">
+            <h2>Cifrado <span class="nivel b">B</span></h2>
+            <p>Para referirse a las notas existen muchos cifrados distintos. El cifrado latino es el más corriente, al
+                menos en español, francés e italiano, pero no está de más conocer también el inglés, porque hay muchas
+                tablaturas (partituras de guitarra) escritas así. Las notas son las mismas: solo cambia el nombre.</p>
+
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado">
+                    <thead>
+                        <tr><th>Latino</th><th>Inglés</th><th>Alemán</th><th>Francés</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Do</td><td>C</td><td>C</td><td>Ut / Do</td></tr>
+                        <tr><td>Re</td><td>D</td><td>D</td><td>Re</td></tr>
+                        <tr><td>Mi</td><td>E</td><td>E</td><td>Mi</td></tr>
+                        <tr><td>Fa</td><td>F</td><td>F</td><td>Fa</td></tr>
+                        <tr><td>Sol</td><td>G</td><td>G</td><td>Sol</td></tr>
+                        <tr><td>La</td><td>A</td><td>A</td><td>La</td></tr>
+                        <tr class="destacada"><td>Sib</td><td>Bb</td><td>B</td><td>Sib</td></tr>
+                        <tr class="destacada"><td>Si</td><td>B</td><td>H</td><td>Si</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="nota-tabla">Ojo con el alemán: su B es nuestro Sib, y nuestro Si es su H.</p>
+
+            <p>Por cierto, en español el acorde de Do menor se lee <em>Do menor</em>, aunque se escriba Cm. No leáis
+                «cé menor», por favor. Cada vez que lo haces Beethoven mata un gatito. Y a nadie le gusta que mueran
+                gatitos, ¿verdad?</p>
+
+            <h3>Nota, acorde, escala y tonalidad</h3>
+            <p>Cuando hablamos de La podemos estar refiriéndonos a la nota La, a un acorde de La, a una escala de La o a
+                la tonalidad de La. Son cuatro cosas muy distintas, ¡y si las tienes claras todo será mucho más fácil! Te
+                dejo una mini definición (mía, y por lo tanto posiblemente incorrecta) de cada una:</p>
+            <ul class="definiciones">
+                <li><b>Nota:</b> un único sonido. Es lo que suena cuando pisas una cuerda en un traste de la guitarra, o
+                    una tecla en un piano. Varias notas que suenan una detrás de otra forman una <em>melodía</em>.</li>
+                <li><b>Acorde:</b> un conjunto de tres o más notas que suenan a la vez. Si suenan solo dos… en teoría no
+                    es un acorde, pero a veces también lo llamaremos así.</li>
+                <li><b>Escala:</b> un conjunto de notas con un sonido característico. Son las notas disponibles en un
+                    momento dado: de ellas puedes tocar todas o solo tres. Cuando una melodía nos suena árabe o china,
+                    estamos oyendo las notas de una escala con esa sonoridad. La escala mayor, por ejemplo, tiene siete
+                    notas con las que construir acordes y melodías.</li>
+                <li><b>Tonalidad:</b> el «territorio» en el que se mueve una canción: sus notas y acordes «de casa». Si
+                    una canción está en Sol, gira alrededor de Sol y sus acordes son los de Sol.</li>
+            </ul>
+
+            <details class="saber-mas">
+                <summary>Para saber más: las dos tonalidades <span class="nivel m">M</span></summary>
+                <p>Hay dos conceptos que se llaman «tonalidad»:</p>
+                <ul>
+                    <li>La tonalidad como <b>sistema tonal</b>: un conjunto de reglas del juego de la música. Estar en
+                        una tonalidad implica fijarse menos en las notas concretas y más en la relación entre los acordes.
+                        Muchas veces una tonalidad abarca varias escalas: en una tonalidad menor podemos construir acordes
+                        con las escalas menor natural, menor armónica y menor melódica, e incluso meter algo de pentatónica
+                        menor. Todo ese conjunto de escalas y acordes forma la tonalidad.</li>
+                    <li>La tonalidad como <b>armadura</b> de una partitura: los sostenidos y bemoles que hay al principio
+                        de cada pentagrama, es decir, las notas que podemos usar «sin hacer cosas raras».</li>
+                </ul>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="distancias">
+            <h2 data-corto="Tonos y alteraciones">Tonos, semitonos y alteraciones <span class="nivel b">B</span></h2>
+            <p>La distancia entre notas se mide en tonos. Entre cada nota natural y la siguiente hay siempre un tono
+                entero, <b>salvo entre Mi y Fa y entre Si y Do</b>, donde solo hay medio tono (un semitono). Un truco:
+                las notas que terminan en «i» (Mi y Si) solo tienen medio tono por encima. ¡Y recuerda que un tono son
+                dos semitonos!</p>
+
+            <div class="piano" data-octava="4"></div>
+            <p class="pie-figura">Pulsa las teclas para oírlas. ¿Y en los huecos qué hay? Marca la casilla y lo verás.</p>
+
+            <h3>Alteraciones</h3>
+            <p>En los huecos están las notas alteradas, como Do# o Mib. Las alteraciones modifican el sonido de una nota:</p>
+            <ul>
+                <li><b>Sostenido (#):</b> sube la nota medio tono. Un Re# es un Re medio tono más alto.</li>
+                <li><b>Bemol (b):</b> baja la nota medio tono. Un Solb es un Sol medio tono más bajo.</li>
+            </ul>
+            <p>Una misma nota alterada se puede escribir de varias formas: La# y Sib, o Do# y Reb, son la misma tecla.
+                Se llaman <b>notas enarmónicas</b>. Con todas ellas, entre Do y el siguiente Do hay doce semitonos.</p>
+
+            <details class="saber-mas">
+                <summary>Para saber más: dobles alteraciones <span class="nivel m">M</span></summary>
+                <p>Hay otras dos alteraciones que se usan mucho menos: el <b>doble bemol</b> (𝄫, o bb), que baja la nota
+                    dos semitonos, y el <b>doble sostenido</b> (𝄪, o ##), que la sube otros dos. Un Do𝄪 suena exactamente
+                    igual que un Re, y un Sol𝄫 igual que un Fa. Y también existen el Mi# (que suena como Fa) o el Dob
+                    (que suena como Si).</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="afinar">
+            <h2>Afinar tu instrumento <span class="nivel b">B</span></h2>
+            <p>Cogemos <span data-solo="guitarra">la guitarra</span><span data-solo="ukelele">el ukelele</span><span data-solo="guitarlele">el guitarlele</span> y nos sentamos. Tenemos en la cabeza los acordes que queremos, pero al tocarlos… ¡ay!
+                ¡Suena fatal! ¿Por qué? Porque no está afinada. Tenemos dos opciones: tocar como está, o dedicar un rato a
+                afinarla.</p>
+            <p>«Uf… ¿dedicar un rato? Total, tampoco suena tan mal.» ¡Pues no! ¡Nunca! Es súper importante afinar bien
+                para que el oído se acostumbre a cómo suena (a cómo <em>debería</em> sonar) tu instrumento.</p>
+
+            <h3>Las cuerdas</h3>
+            <div data-solo="guitarra">
+                <p>Las cuerdas de la guitarra son estas notas, de grave (la más gorda, la de arriba) a agudo (el alambre
+                    finito de abajo):</p>
+                <p class="cuerdas-grande">Mi – La – Re – Sol – Si – Mi</p>
+                <p>O como dirían los ingleses:</p>
+                <p class="cuerdas-grande en">E – A – D – G – B – E</p>
+                <p>Esto deberías aprendértelo YA. Apúntalo en una hoja, coge muchos pósits y empapela tu cuarto. Las
+                    cuerdas se numeran al revés: la 1ª es la más aguda (Mi) y la 6ª la más grave (también Mi).</p>
+            </div>
+            <div data-solo="ukelele">
+                <p>Las cuerdas del ukelele son estas notas, de la de arriba (4ª) a la de abajo (1ª):</p>
+                <p class="cuerdas-grande">Sol – Do – Mi – La</p>
+                <p>O como dirían los ingleses:</p>
+                <p class="cuerdas-grande en">G – C – E – A</p>
+                <p>Esto deberías aprendértelo YA. Apúntalo en una hoja, coge muchos pósits y empapela tu cuarto. Ojo: la
+                    4ª cuerda (Sol) no es la más grave, sino que está afinada más aguda que la 3ª (Do).</p>
+            </div>
+            <div data-solo="guitarlele">
+                <p>Las cuerdas del guitarlele son estas notas, de grave (la más gorda, la de arriba) a agudo (la más
+                    fina, la de abajo):</p>
+                <p class="cuerdas-grande">La – Re – Sol – Do – Mi – La</p>
+                <p>O como dirían los ingleses:</p>
+                <p class="cuerdas-grande en">A – D – G – C – E – A</p>
+                <p>Esto deberías aprendértelo YA. Apúntalo en una hoja, coge muchos pósits y empapela tu cuarto. Las cuerdas se
+                    numeran al revés: la 1ª es la más aguda (La) y la 6ª la más grave (también La).</p>
+            </div>
+
+            <h3>Con afinador</h3>
+            <p>«¿Pero el afinador no era el señor que me despierta por las mañanas tocando la flauta?» ¡No, animal! ¡Ese
+                es el afilador! (Y la flauta se llama <em>chiflo</em>, por cierto.)</p>
+            <p>Un afinador es un cacharrito con un micrófono que «escucha» tu instrumento y te dice cómo de afinada está.
+                No hace falta que te compres uno: hay apps para todo, y en este portal tienes uno que funciona con el
+                micrófono del móvil, para guitarra, ukelele y guitarlele.</p>
+
+            <p class="enlace-herramienta"><a href="../herramientas/afinador.html">🎤 Abrir el afinador</a></p>
+
+            <p>Verás la nota en inglés (por eso hay que sabérselas también así), y una lucecita: si está baja, si está
+                bien o si está alta. Eso se corrige con la clavija. Y ahora, atento, una regla básica:</p>
+            <p class="regla">La clavija que tienes que girar es la de la cuerda que estás afinando.</p>
+            <p>Parece evidente, pero créeme: pasa más veces de las que debería. Y se te queda una cara de tonto…</p>
+            <p>¿Hacia qué lado se gira? Hacia el correcto. 😉 Depende de cómo estén montadas las cuerdas y del lado del
+                clavijero: en las guitarras con tres clavijas a cada lado, las de un lado giran al revés que las del otro.
+                Gira un poco, escucha y mira el afinador: si la nota sube, vas bien.</p>
+            <p>¡Un último consejo! Afina siempre <b>tensando</b>, no aflojando. Si la cuerda está baja, apriétala. Si está
+                alta, aflójala de más y vuelve a subirla. Así se desafina menos (o incluso mientras tocas…).</p>
+
+            <h3>Afinar de oído</h3>
+            <p>Afinar «con cacharrito» no siempre es posible: no hay afinador a mano, o el que hay lo tiene tu compi, que
+                lleva media hora y no parece que acabe… O simplemente quieres demostrarle al mundo cómo molas. Aunque no
+                te lo creas, a la larga afinarás así más veces y más rápido que con afinador.</p>
+
+            <details class="saber-mas">
+                <summary>Para saber más: oído absoluto y oído relativo <span class="nivel m">M</span></summary>
+                <p>Quitando unas pocas personas, el común de los mortales no podemos identificar notas sueltas (eso se
+                    llama <b>oído absoluto</b>), sino las distancias entre notas (<b>oído relativo</b>).</p>
+                <p>Imagínate que te digo por teléfono que pintes un círculo azul. Para concretar, azul claro. Es más: azul
+                    aguamarina. Ni así es fácil que tu azul aguamarina y el mío sean el mismo. Con las notas pasa igual: las
+                    notas son «colores que suenan».</p>
+                <p>Por eso, si tú afinas de oído en tu casa y yo en la mía, las dos guitarras estarán afinadas, pero juntas
+                    sonarán, muy posiblemente, a rayos: mantenemos las distancias entre las cuerdas, pero no tenemos la
+                    misma referencia. Por eso es tan habitual pedirle a un compi que ya ha afinado que «te dé» una nota.</p>
+            </details>
+
+            <div data-solo="guitarra guitarlele">
+                <p>¡A afinar! Cogemos como referencia la <b>6ª cuerda</b>. Si hay un compañero cerca, la afinamos como
+                    él; si no, no pasa nada: esa cuerda es sagrada para nosotros.</p>
+                <ol>
+                    <li>Pisando una cuerda en el <b>quinto traste</b> tenemos el sonido que debe tener la siguiente al aire.</li>
+                    <li>Esto vale para todas <b>excepto la 3ª</b>: la 3ª se pisa en el <b>cuarto traste</b> para obtener el
+                        sonido de la 2ª al aire.</li>
+                    <li>Para comprobarlo, la 1ª y la 6ª son la misma nota (<span data-solo="guitarra">Mi</span><span data-solo="guitarlele">La</span>): una mucho más grave y otra mucho más aguda.</li>
+                </ol>
+            </div>
+            <div data-solo="ukelele">
+                <p>¡A afinar! Cogemos como referencia la <b>3ª cuerda</b> (Do). Si hay un compañero cerca, la afinamos
+                    como él; si no, no pasa nada: esa cuerda es sagrada para nosotros.</p>
+                <ol>
+                    <li>La 3ª pisada en el <b>cuarto traste</b> suena como la 2ª al aire (Mi).</li>
+                    <li>La 2ª pisada en el <b>quinto traste</b> suena como la 1ª al aire (La).</li>
+                    <li>La 4ª (Sol, la aguda) pisada en el <b>segundo traste</b> suena como la 1ª al aire (La).</li>
+                </ol>
+            </div>
+
+            <div class="afinar-oido"></div>
+            <p class="pie-figura">Pulsa cada pareja para oír las dos notas que tienen que sonar igual.</p>
+
+            <p>Cuando lo tengas, toca un acorde que conozcas, y si suena bien (o por lo menos no suena desagradable…)
+                …¡misión cumplida!</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="mastil">
+            <h2>Lo básico del mástil <span class="nivel b">B</span></h2>
+            <p>Una noticia un poquito amarga: deberías saberte qué nota suena en cada traste de cada cuerda. ¡Qué
+                locura! Pues sí. Vamos a priorizar: sabe al menos
+                <span data-solo="guitarra">las dos cuerdas más graves, la <b>6ª</b> (Mi) y la <b>5ª</b> (La)</span><span
+                data-solo="guitarlele">las dos cuerdas más graves, la <b>6ª</b> (La) y la <b>5ª</b> (Re)</span><span
+                data-solo="ukelele">la <b>3ª</b> (Do), la <b>2ª</b> (Mi) y la <b>1ª</b> (La)</span>.</p>
+            <!-- PENDIENTE (ukelele): explicación de por qué el bajo del ukelele es la 3ª y no la 4ª (Juanjo) -->
+            <p>¿Por qué esas? Porque son las que hacen de <b>bajo</b>: casi todos los acordes tienen su nota principal,
+                la que les da nombre, en <span data-solo="guitarra guitarlele">la 6ª o en la 5ª</span><span
+                data-solo="ukelele">la 3ª o en la 2ª</span>. Si sabes qué nota suena ahí, sabes dónde está el acorde.
+                <span data-solo="guitarra guitarlele">Y de regalo te sabes también la 1ª: es la misma nota que la 6ª,
+                recuerda.</span></p>
+            <p>Más adelante, con los acordes con cejilla, verás por qué esto es tan útil. De momento, créeme.</p>
+
+            <div class="mastil-graves" data-acordes="no"
+                data-verdes="6:0,1,3,5 5:0,2,3,5"
+                data-naranjas="6:7,8,10 5:1,7,8,10"
+                data-verdes-guitarlele="6:0,2,3,5 5:0,2,3,5"
+                data-naranjas-guitarlele="6:1,7,8,10 5:7,9,10"
+                data-verdes-ukelele="3:0,2 2:0,1,3 1:0,2,3"
+                data-naranjas-ukelele="3:4,5,7 2:5,7 1:5,7"></div>
+
+            <p>Empieza por los verdes, que te vas a hartar de tocarlos, y luego los
+                naranjas. Los que no están marcados también aparecen, pero menos. Cuando te los sepas, dale a <b>Practicar</b>.</p>
+
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="acordes">
+            <h2>Lo básico de los acordes <span class="nivel b">B</span></h2>
+            <h3>¿Qué es un acorde?</h3>
+            <p>Un acorde es un conjunto de tres o más notas tocadas a la vez.
+                <span data-solo="guitarra guitarlele">«¿No hay seis cuerdas? ¿Y un acorde son tres notas? Algo no me
+                cuadra…» Pues sí: seis cuerdas para tres notas, porque hay notas repetidas (puede haber la misma nota en
+                más de una cuerda).</span><span data-solo="ukelele">En el ukelele, cuatro cuerdas para tres notas: siempre
+                hay alguna repetida (o una cuarta nota, como en los acordes de séptima).</span></p>
+            <p>Además, como guitarrista, no necesitas saber en principio qué notas son. Un pianista sí. Pero tú tienes
+                suerte: te libras. Lo que sí necesitas saber son <b>posiciones</b> en la guitarra.</p>
+
+            <h3>Cómo pisar</h3>
+            <ul>
+                <li>Pulsa las cuerdas con la <b>punta</b> de los dedos, ¡nada de apoyar las yemas! Si colocas los dedos
+                    perpendiculares al mástil no taparás otras cuerdas. Taparlas puede ser útil, pero cuando queramos.</li>
+                <li>Cuanto más cerca del traste (la barrita metálica) apoyes el dedo, mejor sonará, ¡pero nada de pulsar
+                    justo encima!</li>
+                <li>Apretar de más solo sirve para hacerte daño. Pulsa con la mínima presión que haga que suene bien.</li>
+            </ul>
+
+            <h3>¡Me duelen los dedos!</h3>
+            <p>Sí, lo sé. Y es normal. Hasta que tus dedos se acostumbren y te salga callo, no tocarás cómodo. Si empiezas
+                a hacer deporte de repente, tienes agujetas. Si empiezas a tocar la guitarra, te duelen los dedos. ¡Nada de
+                lo que preocuparse!</p>
+
+            <h3>Memoria muscular</h3>
+            <p>«Puf, qué difícil es poner un Sol. ¡Casi no me llegan los dedos!» ¿Has pensado alguna vez «qué difícil es
+                andar, cómo me cuesta mantener el equilibrio»? ¡No! Porque tu cuerpo ya sabe hacerlo. Con la guitarra pasa
+                lo mismo: llegará un punto en el que no tendrás que pensar cómo era un Rem o un Fa. Tu cuerpo, simplemente,
+                sabrá ponerlo. ¡Solo necesitas practicar!</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="escribir">
+            <h2 data-corto="Cómo se escribe un acorde">¿Cómo se escribe un acorde? <span class="nivel b">B</span></h2>
+            <p>Cuando aprendas un acorde verás tres formas de representar cómo se toca. Aquí tienes las tres para el
+                mismo acorde, <b>Re mayor</b> (D):</p>
+
+            <div class="tres-formas">
+                <figure>
+                    <div class="contenido-forma">
+                        <img data-solo="guitarra" src="../img/fotos/re-mayor.jpg" alt="Foto de una mano tocando el acorde de Re mayor en guitarra" width="480" height="360" loading="lazy">
+                        <img data-solo="guitarlele" src="../img/fotos/la-mayor.jpg" alt="Foto de una mano tocando el acorde de Re mayor en guitarlele" width="480" height="360" loading="lazy">
+                        <!-- PENDIENTE: foto del Re mayor en ukelele (img/fotos/re-mayor-ukelele.jpg) -->
+                        <div data-solo="ukelele" class="foto-pendiente">📷<br>Foto pendiente</div>
+                    </div>
+                    <figcaption>Foto</figcaption>
+                    <ul class="pros-contras">
+                        <li class="pro">Muestra cómo lo toca otra persona</li>
+                        <li class="contra">No se ve bien qué cuerdas se pisan</li>
+                    </ul>
+                </figure>
+                <figure>
+                    <div class="contenido-forma diagrama-ejemplo" data-acorde="Re"></div>
+                    <figcaption>Diagrama de puntos</figcaption>
+                    <ul class="pros-contras">
+                        <li class="pro">Es claro y preciso</li>
+                        <li class="contra">Puede que haya otra forma más cómoda para ti</li>
+                    </ul>
+                </figure>
+                <figure>
+                    <div class="contenido-forma numerica" data-numerica="Re"></div>
+                    <figcaption>Notación numérica</figcaption>
+                    <ul class="pros-contras">
+                        <li class="pro">Es concisa, fácil de escribir y ocupa poco</li>
+                        <li class="contra">Tienes que echarle imaginación</li>
+                    </ul>
+                </figure>
+            </div>
+
+            <p>Lo que más se usa son los <b>diagramas de puntos</b>. El mástil está de pie: las líneas verticales son las
+                cuerdas (la <span data-solo="guitarra guitarlele">6ª</span><span data-solo="ukelele">4ª</span> a la
+                izquierda) y las horizontales, los trastes. Mira el Re:</p>
+            <ul>
+                <li>Dentro de cada punto va el <b>dedo</b> con el que se pisa: 1 el índice, 2 el corazón, 3 el anular y
+                    4 el meñique.</li>
+                <li>Arriba, el círculo <b>○</b> marca una cuerda que se toca <b>al aire</b> (sin pisar nada) y la
+                    <b>×</b>, las que <b>no deben sonar</b>.</li>
+                <li>Los puntos rojos son la <b>tónica</b>, la nota que da nombre al acorde: aquí, Re.</li>
+            </ul>
+            <p>Al principio los diagramas llevan el número del dedo, pero más adelante desaparecerá o tendrá otra
+                información: en el nivel <em>Aprendiz</em> (📖) verás el intervalo de cada nota.</p>
+            <p>Los tienes todos en el <a href="../acordes.html">diccionario de acordes</a>.</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="tablaturas">
+            <h2 data-corto="Tablaturas">¿Qué son las tablaturas? <span class="nivel b">B</span></h2>
+            <p>¿Has visto tocar alguna vez a un profesional? La música la leen (sí, se lee, como el periódico) en
+                <b>partituras</b>: unos jeroglíficos de cinco líneas que, a los guitarristas, no nos ayudan demasiado a
+                saber dónde poner los dedos.</p>
+            <p>Como los guitarristas somos más chulos que un ocho, nos inventamos las «partituras para guitarra», que se
+                llaman <b>tablaturas</b>. Aquí tienes la misma melodía escrita de las dos formas: arriba la partitura y
+                debajo la tablatura. Y para que Beethoven nos perdone lo de los gatitos, es su <em>Himno de la
+                alegría</em>.</p>
+
+            <div class="partitura">
+                <pre class="abc">X:1
+T:Himno de la alegría
+C:L. van Beethoven
+M:4/4
+L:1/4
+Q:1/4=100
+K:C
+E E F G | G F E D | C C D E | E3/2 D/ D2 |
+E E F G | G F E D | C C D E | D3/2 C/ C2 |]</pre>
+            </div>
+
+            <p>En la tablatura cada línea es una cuerda: la de <b>arriba es la 1ª</b> y la de abajo la
+                <span data-solo="guitarra guitarlele">6ª</span><span data-solo="ukelele">4ª</span>, como si te asomaras
+                al mástil mientras tocas. El número es el traste que hay que pisar (0 = al
+                aire). Son súper útiles: cuando busques cualquier canción con un solo o una intro interesante te las vas a
+                encontrar. ¡Haceos amigos cuanto antes!</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="material">
+            <h2>Para saber más</h2>
+            <p>Todo lo que hay aquí se basa en mi experiencia y en acordes que yo toco «así». Si quieres investigar un poco
+                más, te dejo algunas fuentes:</p>
+            <ul>
+                <li><b>Turbo Manual</b> de <a href="http://www.rockandrollparamunones.com/" rel="noopener">Rock and Roll
+                    para Muñones</a>: de lo mejor que puedes encontrar en español sobre guitarra eléctrica. Una
+                    recopilación de los artículos de su web en formato libro. Una maravilla, y solo por el precio de unas
+                    botellucas de sidra.</li>
+                <li><a href="http://www.chachiguitar.com/" rel="noopener">Chachiguitar</a>: una web estupenda, con vídeos
+                    súper explicativos y cursos muy buenos sobre técnicas y estilos.</li>
+                <li><a href="http://elclubdelautodidacta.es/" rel="noopener">El club del autodidacta</a>: blog con mucha
+                    información sobre armonía (muy bien explicadita) entre otras cosas.</li>
+            </ul>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="../index.html" class="anterior">← Portada</a>
+            <a href="acordes-abiertos-1.html" class="siguiente">Acordes abiertos I: lo más básico →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Lo básico de tu instrumento · basado en «Guitarra: lo básico» v1.1 (septiembre 2023), pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/vendor/abcjs-basic-min.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/piano.js"></script>
+        <script src="../js/afinar-oido.js"></script>
+        <script src="../js/mastil-graves.js"></script>
+        <script src="../js/partitura.js"></script>
+        <script>
+            // Re mayor de ejemplo (diagrama y notación numérica) en el instrumento elegido
+            function pintarEjemplos() {
+                const instrumento = preferenciaActual("instrumento");
+                document.querySelectorAll(".diagrama-ejemplo, [data-numerica]").forEach(caja => {
+                    const acorde = leerCifrado(caja.dataset.acorde || caja.dataset.numerica);
+                    const pos = posiciones(acorde, instrumento)[0];
+                    caja.replaceChildren();
+                    if (!pos) return;
+                    if (caja.dataset.numerica) {
+                        caja.textContent = pos.trastes.map(t => t < 0 ? "x" : t).join(" ");
+                    } else {
+                        caja.appendChild(dibujarDiagrama(pos, { instrumento, raiz: acorde.raiz, tipo: acorde.tipo, modo: "dedos" }));
+                    }
+                });
+            }
+            document.addEventListener("DOMContentLoaded", pintarEjemplos);
+            document.addEventListener("preferencia", e => { if (e.detail.nombre === "instrumento") pintarEjemplos(); });
+        </script>
+    </body>
+
+</html>

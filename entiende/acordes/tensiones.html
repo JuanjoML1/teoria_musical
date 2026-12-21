@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tensiones · Teoría musical</title>
+        <meta name="description" content="Acordes extendidos: novenas, oncenas y trecenas naturales, alteradas y añadidas, y qué notas se pueden omitir.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Formación de acordes</a></p>
+            <h1>Tensiones</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Acordes extendidos.</p>
+            <p>Ya hemos visto que un acorde se forma, en general, a partir de cuatro notas (tónica, tercera, quinta y
+                séptima). Si agregamos otras notas, como la segunda, la cuarta y la sexta, estamos añadiendo
+                <b>tensiones</b> al acorde. Para distinguir entre las notas estructurales del acorde y las tensiones,
+                nombramos con los números del uno al siete al «armazón» del acorde (la tríada o la tétrada), y con
+                intervalos mayores que la octava (9, 11 o 13) a las tensiones. Si recordamos cómo se pasa de un intervalo
+                básico a uno extendido (únicamente había que sumar o restar siete), llegamos a que la segunda es la novena,
+                la cuarta es la oncena, y la sexta es la trecena del acorde.</p>
+            <p>Es decir, hay acordes de novena (que tienen la segunda nota: un acorde de Do con la nota Re añadida, por
+                ejemplo), pero no hay acordes de décima (porque la décima es 10 − 7 = 3, la tercera del acorde).</p>
+            <p class="aviso-nivel">Cada tipo de acorde tiene su ficha: sus grados, sus notas, cómo suena y cómo se toca en
+                tu instrumento (botón <b>G</b>/<b>U</b>/<b>L</b>). Elige sobre qué nota quieres construirlos y qué nivel
+                quieres ver.</p>
+        </div>
+
+        <div class="selector-raiz"></div>
+        <div class="filtro-nivel"></div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="tensiones">
+            <h2 data-corto="Las tensiones">Naturales y alteradas</h2>
+            <p>Si continuamos apilando terceras sobre un acorde de séptima (da igual si 7 o maj7), llegamos a tres posibles
+                tensiones para un acorde: 9, 11 y 13. Estas tensiones se llaman <b>naturales</b>, porque son las que salen
+                haciendo lo que sabemos hacer: apilar terceras. Sin embargo, como ocurría con las notas estructurales del
+                acorde, las tensiones también las podemos <b>alterar</b> con sostenidos y bemoles, y llegamos a tensiones
+                como la novena bemol, o la trecena aumentada:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-tensiones">
+                    <thead><tr><th>Tensión</th><th>Nombre</th><th>Intervalo</th><th>Semitonos</th></tr></thead>
+                    <tbody>
+                        <tr class="grupo-tabla"><th colspan="4">Naturales</th></tr>
+                        <tr><td>9</td><td>Novena</td><td>2ª mayor</td><td>2</td></tr>
+                        <tr><td>11</td><td>Oncena</td><td>4ª justa</td><td>5</td></tr>
+                        <tr><td>13</td><td>Trecena</td><td>6ª mayor</td><td>9</td></tr>
+                        <tr class="grupo-tabla"><th colspan="4">Alteradas</th></tr>
+                        <tr><td>b9</td><td>Novena bemol</td><td>2ª menor</td><td>1</td></tr>
+                        <tr><td>#9</td><td>Novena aumentada</td><td>2ª aumentada (= 3ª menor)</td><td>3</td></tr>
+                        <tr><td>b11</td><td>Oncena bemol</td><td>4ª disminuida (= 3ª mayor)</td><td>4</td></tr>
+                        <tr><td>#11</td><td>Oncena aumentada</td><td>4ª aumentada (= 5ª disminuida)</td><td>6</td></tr>
+                        <tr><td>b13</td><td>Trecena bemol</td><td>6ª menor (= 5ª aumentada)</td><td>8</td></tr>
+                        <tr><td>#13</td><td>Trecena aumentada</td><td>6ª aumentada (= 7ª menor)</td><td>10</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <details class="saber-mas">
+                <summary>Para saber más: tensiones que no lo son <span class="nivel a">A</span></summary>
+                <p>Si te fijas en la tabla, hay intervalos que no tienen mucho sentido si se tratan como tensiones. ¿Cómo
+                    llamamos a un acorde tríada que tiene la #13 añadida? ¿Doadd#13, por ejemplo? Pues no. Una tríada con la
+                    sexta aumentada es lo mismo que una tríada con séptima menor, es decir, un acorde de dominante: un
+                    Do7.</p>
+                <p>La tensión b11, por ejemplo, es una cuarta disminuida, pero es que es lo mismo que una tercera mayor. La
+                    única forma de que esta nota aparezca en un acorde como tensión es que no haya tercera mayor y se le
+                    añada la b11. Quedaría algo así como Dom7(b11). Pero este caso es más sencillo (y suena más parecido) a
+                    un acorde de dominante (con tercera mayor), en el que la tercera menor es una tensión, es decir, un
+                    Do7(#9).</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="anadidas" data-nivel="M">
+            <h2 data-corto="Tensiones añadidas">Tríadas con tensiones añadidas <span class="nivel m">M</span></h2>
+            <p>Los acordes con tensión añadida son una tríada mayor a la que le añadimos una nota «extraña» al acorde. Se
+                escriben con las letras <b>add</b> y la nota extendida (mayor que 7) correspondiente. Si es un add9
+                añadimos la novena, en un add11 añadimos la oncena y en un add13 la trecena (aunque los add13 ya los hemos
+                visto como acordes de sexta, tanto mayores como menores). También existen acordes add#11, por ejemplo, en
+                los que añadimos una oncena aumentada (una cuarta aumentada, o quinta bemol).</p>
+            <p>Se llaman acordes de novena, o de oncena o trecena añadidas, pero es importante poner lo de «añadida» para no
+                confundirlos con los siguientes.</p>
+            <div class="ficha-acorde" data-id="add9"></div>
+            <div class="ficha-acorde" data-id="add11"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="naturales" data-nivel="A">
+            <h2 data-corto="Dominantes naturales">Acordes de dominante con tensiones naturales <span class="nivel a">A</span></h2>
+            <p>Éstos son los más sencillos. A partir de un acorde de dominante (mayor con séptima menor) seguimos
+                superponiendo terceras (novena, oncena o trecena) pero manteniendo la séptima menor del acorde, que le da el
+                «sabor» a dominante.</p>
+            <p>Se suelen llamar directamente con la tensión («Do novena», por ejemplo), o como «séptima» o «dominante» y la
+                tensión («Do séptima novena» o «Do novena dominante»). Se cifran como Do9 o Do7(9).</p>
+            <p>En algunos libros clásicos se lee que un acorde con tensiones naturales lleva siempre todas las anteriores,
+                es decir, que un acorde oncena lleva necesariamente la novena. Esto en la guitarra no siempre pasa (porque
+                no dan para más las cuerdas), así que tómalo como quieras.</p>
+            <div class="ficha-acorde" data-id="9"></div>
+            <div class="ficha-acorde" data-id="11"></div>
+            <div class="ficha-acorde" data-id="13"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="alteradas" data-nivel="A">
+            <h2 data-corto="Dominantes alteradas">Acordes de dominante con tensiones alteradas <span class="nivel a">A</span></h2>
+            <p>Cuando nos enfrentemos a escalas un poquito más avanzadas (como las del modo menor, por ejemplo), algunos
+                acordes de dominante aparecen con tensiones alteradas. Escribir estos acordes de forma que no resulten
+                confusos puede ser un lío. Lo más cómodo (al menos para mí) es esto:</p>
+            <ol>
+                <li>Escribir el acorde hasta la última tensión natural que tenga.</li>
+                <li>Añadir entre paréntesis la primera tensión alterada que tenga.</li>
+                <li>Añadir al paréntesis las tensiones (naturales o alteradas) que estén por encima.</li>
+            </ol>
+            <p>Es decir, un acorde 7(#9) tendrá la tétrada mayor con séptima menor más la novena aumentada. Uno que sea
+                7(b9/13) tendrá la tétrada mayor con séptima menor más la novena bemol y la trecena.</p>
+            <div class="ficha-acorde" data-id="7b9"></div>
+            <div class="ficha-acorde" data-id="7s9"></div>
+            <div class="ficha-acorde" data-id="7b9-13"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="tetradas-tension" data-nivel="A">
+            <h2 data-corto="Tétradas con tensiones">Tétradas con tensiones <span class="nivel a">A</span></h2>
+            <p>Son muy parecidos a los de dominante, pero se construyen sobre los otros dos acordes de séptima más
+                utilizados: el acorde mayor de séptima mayor y el acorde menor de séptima menor. El acorde menor de séptima
+                mayor apenas se tensiona (bastante tenso es ya él solito).</p>
+            <p>Estos acordes se nombran como «mayor» o «menor» seguido de la última tensión que se añada. Se escriben como
+                maj9, maj11 o maj13 los mayores, y m9, m11 o m13 los menores. Un m11 tendrá la tríada menor, la séptima
+                menor, la novena y la oncena. Un maj9, la tríada mayor, la séptima mayor y la novena.</p>
+            <div class="ficha-acorde" data-id="maj9"></div>
+            <div class="ficha-acorde" data-id="m9"></div>
+            <div class="ficha-acorde" data-id="m11"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="omitir">
+            <h2 data-corto="Notas que se pueden omitir">Notas que se pueden omitir</h2>
+            <p>Como los músicos tenemos un número limitado de dedos, y algunos instrumentos (como la guitarra) tienen un
+                número finito de cuerdas, no podemos tocar todas las notas que quisiéramos a la vez. Por ejemplo, un Sol13
+                tiene todas las notas naturales (las siete), y en la guitarra sólo podemos tocar seis a la vez. ¿Cómo lo
+                solucionamos? Omitiendo notas:</p>
+            <ul>
+                <li>La <b>tónica</b> es la nota en la que se apoya el acorde. No debemos quitarla, a menos que haya otro
+                    instrumento (como un bajo) que la toque.</li>
+                <li>La <b>tercera</b> aporta el carácter de «mayor» o «menor», por lo que es muy importante. Imposible
+                    omitirla.</li>
+                <li>La <b>quinta</b>, si es natural, no aporta nada, y puede no aparecer. Si es aumentada o bemol sí da
+                    carácter al acorde y debe sonar.</li>
+                <li>La <b>séptima</b> sí aporta. Aparece siempre.</li>
+                <li>Las <b>tensiones naturales</b> se pueden omitir salvo la última que aparezca.</li>
+                <li>Las «notas raras» o las <b>tensiones alteradas</b> no se pueden omitir.</li>
+            </ul>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="resumen">
+            <h2 data-corto="Resumen">Resumen de los acordes con tensiones</h2>
+            <div class="resumen-acordes" data-capitulo="tensiones"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="bajo.html" class="anterior">← Acordes con bajo</a>
+            <a href="index.html" class="siguiente">Formación de acordes →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Basado en «Teoría – Formación de acordes» v2.0, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../datos/acordes-guitarra.js"></script>
+        <script src="../../datos/formacion-acordes.js"></script>
+        <script src="../../js/motor-acordes.js"></script>
+        <script src="../../js/diagrama.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/fichas-acordes.js"></script>
+    </body>
+
+</html>

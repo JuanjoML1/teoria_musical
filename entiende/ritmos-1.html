@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Entiende los ritmos I · Teoría musical</title>
+        <meta name="description" content="Figuras musicales, puntillos y ligaduras, tempo y compás: la teoría para entender los ritmos.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Toda la teoría</a></p>
+            <h1>Entiende los ritmos I</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Un poco de teoría para entendernos.</p>
+            <p>Cuánto dura cada nota, qué es el tempo y qué es un compás. Con esto vas a entender por qué los ritmos de
+                <a href="../instrumento/ritmos-1.html">Ritmos I</a> se cuentan «1 y 2 y 3 y 4 y», y vas a poder leer el
+                ritmo de una partitura.</p>
+            <p class="aviso-nivel">Los apartados llevan su nivel: <span class="nivel b">B</span> básico,
+                <span class="nivel m">M</span> medio. Los recuadros «Para saber más» se abren solos en nivel
+                <em>Aprendiz</em> (botón 📖); en nivel <em>Usuario</em> (🎸) puedes abrirlos cuando quieras.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="figuras">
+            <h2 data-corto="Figuras musicales">Figuras musicales <span class="nivel b">B</span></h2>
+            <p>La duración de las notas se «mide» según sea la nota que se escribe. Para facilitarlo, lo relacionaremos
+                todo con la duración de una <b>negra</b>, que tomaremos como base. A este «tiempo base» le llamaremos, sin
+                más, <b>un tiempo</b>:</p>
+
+            <div class="tabla-desliza">
+                <table class="tabla-figuras">
+                    <thead>
+                        <tr><th>Nombre</th><th>Figura</th><th>Silencio</th><th>Valor</th><th>Redondas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Redonda</td><td><img src="../img/ritmo/redonda.png" alt="Redonda"></td><td><img src="../img/ritmo/redonda-silencio.png" alt="Silencio de redonda"></td><td>4 negras (2 blancas)</td><td>1</td></tr>
+                        <tr><td>Blanca</td><td><img src="../img/ritmo/blanca.png" alt="Blanca"></td><td><img src="../img/ritmo/blanca-silencio.png" alt="Silencio de blanca"></td><td>2 negras</td><td>1/2</td></tr>
+                        <tr class="destacada"><td>Negra</td><td><img src="../img/ritmo/negra.png" alt="Negra"></td><td><img src="../img/ritmo/negra-silencio.png" alt="Silencio de negra"></td><td>1 negra (1 tiempo)</td><td>1/4</td></tr>
+                        <tr><td>Corchea</td><td><img src="../img/ritmo/corchea.png" alt="Corchea"></td><td><img src="../img/ritmo/corchea-silencio.png" alt="Silencio de corchea"></td><td>1/2 negra</td><td>1/8</td></tr>
+                        <tr><td>Semicorchea</td><td><img src="../img/ritmo/semicorchea.png" alt="Semicorchea"></td><td><img src="../img/ritmo/semicorchea-silencio.png" alt="Silencio de semicorchea"></td><td>1/4 negra (1/2 corchea)</td><td>1/16</td></tr>
+                        <tr><td>Fusa</td><td><img src="../img/ritmo/fusa.png" alt="Fusa"></td><td><img src="../img/ritmo/fusa-silencio.png" alt="Silencio de fusa"></td><td>1/8 negra (1/2 semicorchea)</td><td>1/32</td></tr>
+                        <tr><td>Semifusa</td><td><img src="../img/ritmo/semifusa.png" alt="Semifusa"></td><td><img src="../img/ritmo/semifusa-silencio.png" alt="Silencio de semifusa"></td><td>1/16 negra (1/2 fusa)</td><td>1/64</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="nota-tabla">La columna <b>Redondas</b> no es importante por ahora. Simplemente marca cuánto dura cada
+                nota respecto a una redonda. Ya la usaremos más adelante.</p>
+
+            <p>Además, como los músicos son tan especiales, existe el <b>puntillo</b>, que no tiene nada que ver con lo
+                que coge siempre el abuelo en las bodas por pasarse con el champán. El puntillo es el «cuarto y mitad» de
+                los músicos: la figura que lo lleva dura <b>su valor más la mitad de su valor</b>. Con una negra, por
+                ejemplo, se escribe así:</p>
+            <img class="img-partitura" src="../img/ritmo/negra-puntillo.png" alt="Negra con puntillo" width="100" height="100">
+
+            <details class="saber-mas">
+                <summary>Para saber más: ¡tiempo de puntillos! <span class="nivel b">B</span></summary>
+                <p>Vez y media el valor de la figura… ¡Vamos allá!</p>
+                <ul>
+                    <li>¿Cuánto dura una <b>blanca con puntillo</b>? Pues si una blanca dura dos tiempos, tiene que durar
+                        su valor (2) más la mitad de su valor (1), es decir, ¡tres tiempos!</li>
+                    <li>¿Y una <b>redonda con puntillo</b>? Pues una redonda (4), más la mitad (2): ¡seis tiempos!</li>
+                </ul>
+                <p>Y la pregunta es evidente: ¿por qué debería poner, por ejemplo, una blanca con puntillo, si puedo poner
+                    tres negras, o una blanca y una negra? Pues porque los seres humanos somos vagos por naturaleza. Bueno,
+                    y porque queda mucho más limpio y ayuda a leer la partitura, que también influye.</p>
+                <p>Además, los puntillos son acumulables, aunque no se usan casi. Una blanca con doble puntillo equivale
+                    a una «blanca» más «la mitad» más «la mitad de la mitad», es decir, 2 + 1 + 0,5 tiempos: 3,5 tiempos.
+                    Algunas equivalencias con blancas:</p>
+                <img class="img-partitura" src="../img/ritmo/puntillos.png" alt="Blanca con uno, dos y tres puntillos, y sus equivalencias con notas ligadas" width="391" height="326" loading="lazy">
+                <p>Por cierto, ¿y esa línea curva que hay bajo las notas? ¿Te has fijado? Se llama <b>ligadura</b>, y hace
+                    exactamente lo que dice su nombre: une (liga) las notas para que suenen juntas. En lugar de «atacar»
+                    las notas por separado, sólo se ataca la primera y se mantiene tanto como digan las notas ligadas. En
+                    el ejemplo de la blanca con doble puntillo, si no hubiera ligadura sonaría así: <em>taaaaaan, taaan,
+                    tan</em>. Como están ligadas, es una única nota laaaaaaarga: <em>taaaaaaaaaaaan</em>.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="tempo">
+            <h2 data-corto="Tempo">Tempo (velocidad) <span class="nivel b">B</span></h2>
+            <p>Lo único malo de este sistema es que todo es relativo. No existe una duración en segundos fija, sino que
+                todas dependen de las demás. Al principio de la partitura se indica cuánto vale una negra (u otra figura),
+                y esto se puede hacer de dos formas diferentes:</p>
+            <img class="img-partitura" src="../img/ritmo/tempo-andante.png" alt="Comienzo de una partitura con la indicación «Andante grazioso» y, entre paréntesis, corchea igual a 120" width="625" height="313" loading="lazy">
+            <p>Lo primero que pone es «Andante grazioso», o como diríamos en español del siglo XXI, «rapidito». Esta era
+                la forma que tenían los músicos de indicar la velocidad antes de la invención del metrónomo, hacia 1696.</p>
+            <p>La segunda forma, que está entre paréntesis, indica cuántas notas caben en un minuto. En el ejemplo, en un
+                minuto cabrán 120 corcheas, o lo que es lo mismo, una corchea durará 1/120 minutos, es decir, 0,5
+                segundos.</p>
+            <p>Esto conviene conocerlo, aunque no nos será de aplicación directa a la hora de tocar. Nos vendrá bien de
+                cara a explicar el punto siguiente. Eso sí: los reproductores de <a href="../instrumento/ritmos-1.html">Ritmos
+                I</a> te dejan elegir el tempo en negras por minuto, que es lo mismo que marca un metrónomo.</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="compas">
+            <h2 data-corto="Compás">Compás <span class="nivel b">B</span></h2>
+            <p>Las notas se agrupan en conjuntos de la misma duración que se llaman <b>compases</b>. Y lo más importante
+                de todo: ¿cuántas notas podemos poner?</p>
+            <p>Vamos a pensar en que una canción es como un armario inmenso lleno de cajones. Para poder escribir y leer
+                nuestro armario, vamos a pensar en que una partitura también lo es, pero lo importante es la canción: el
+                pentagrama es sólo un medio para poner en un papel lo que está sonando.</p>
+            <p>Bueno: volvamos a nuestros cajones. Para hacerlo sencillo, nuestro armario sólo puede estar formado por dos
+                tipos de cajones: grandes y pequeños. Y además, no se pueden mezclar: o tenemos un armario de cajones
+                grandes, o tenemos un armario de cajones pequeños.</p>
+            <ul>
+                <li>En nuestros <b>cajones grandes</b> entran exactamente <b>cuatro tiempos</b>, es decir, cuatro
+                    «unidades». Si escribimos negras, entrarán cuatro negras. Si escribimos blancas, dos. Y si nos da por
+                    poner redondas, ¡sólo podremos meter una!</li>
+                <li>Nuestros <b>cajones pequeños</b> tienen un hueco menos: sólo <b>tres</b>. En ellos pueden entrar tres
+                    negras, o una blanca y media (una blanca con puntillo, ¿recuerdas?), pero no entra ninguna
+                    redonda.</li>
+            </ul>
+            <p>Entonces tenemos dos tipos de armario: de tres y de cuatro tiempos por cajón.</p>
+
+            <h3>Cómo se escribe</h3>
+            <p>Cuando hablamos de «compás» nos referimos a dos cosas: primero, a cómo se divide el tiempo en nuestra
+                canción (qué tipo de «cajones» tiene), y segundo, a cada cajón, que también se llama compás. En la
+                partitura, se pintan separados por barras verticales, que se llaman <b>barras de compás</b>.</p>
+            <img class="img-partitura" src="../img/ritmo/barras-de-compas.png" alt="Dos compases separados por una barra de compás" width="497" height="220" loading="lazy">
+            <p>¿Te acuerdas de la columna <b>Redondas</b> que había en la tabla de las <a href="#figuras">figuras
+                musicales</a>? Sí, ve a verla, ¡corre! Pues nos va a servir para escribir el compás en una partitura. El
+                compás se escribe como dos números, uno encima de otro:</p>
+            <ul>
+                <li>El de <b>arriba</b> marca cuántas notas entran.</li>
+                <li>El de <b>abajo</b> nos dice a qué notas nos referimos, en fracciones de redonda (la columna aquella que
+                    no nos servía para nada, ¿la recuerdas?).</li>
+            </ul>
+            <p>El «número de abajo» que vamos a utilizar más es el 4. Si te fijas, en la tabla pone que una negra es ¼ de
+                redonda: si hay un cuatro abajo, estamos hablando de negras (lo habitual).</p>
+            <p>Cuando tengamos cajones de tres tiempos, y cada tiempo sea una negra, tendremos el compás de <b>tres por
+                cuatro</b> (un tres arriba y un cuatro abajo):</p>
+            <img class="img-partitura" src="../img/ritmo/compas-3-4.png" alt="Ritmo de batería en compás de tres por cuatro" width="541" height="242" loading="lazy">
+            <p>Si nuestros cajones son de cuatro tiempos, con negras, tendremos el compás de <b>cuatro por cuatro</b> (un
+                cuatro arriba y abajo):</p>
+            <img class="img-partitura" src="../img/ritmo/compas-4-4.png" alt="Ritmo de batería en compás de cuatro por cuatro, con negra igual a 80 a 160" width="601" height="173" loading="lazy">
+            <p>No nos hacen falta más compases, pero existen muchos más. Por ejemplo, con un ocho abajo (habla de cuántas
+                corcheas entran), pero no los vamos a utilizar.</p>
+
+            <details class="saber-mas">
+                <summary>Para saber más: compases con otros símbolos <span class="nivel b">B</span></summary>
+                <p>Algunos compases pueden escribirse con otros símbolos:</p>
+                <img class="img-partitura" src="../img/ritmo/compases.png" alt="Compases de 4/4, C, 2/2, C tachada, 2/4, 3/4 y 6/8" width="500" height="172" loading="lazy">
+                <p>Lo que parece una «C» quiere decir que es un compás de cuatro por cuatro, y la «C» tachada, uno de dos
+                    por dos.</p>
+            </details>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="../index.html" class="anterior">← Portada</a>
+            <a href="../instrumento/ritmos-1.html" class="siguiente">Ritmos I: a tocar →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Entiende los ritmos I · basado en «Guitarra Rítmica I – Acordes básicos» v1.2, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../js/pagina.js"></script>
+    </body>
+
+</html>

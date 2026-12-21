@@ -142,6 +142,7 @@ fijos: [
 { acorde: "Gm", trastes: "3 1 0 0 3 3", dedos: "1 2 - - 3 4" },
 
 // ===== Acordes con bajo · Inversiones =====
+{ acorde: "C/E", trastes: "0 3 2 0 1 0", dedos: "- 3 2 - 1 -" },
 { acorde: "C/G", trastes: "3 3 2 0 1 0", dedos: "3 4 2 - 1 -" },
 { acorde: "Dsus4/A", trastes: "5 5 5 0 3 x", dedos: "2 3 4 - 1 -" },
 { acorde: "D/F#", trastes: "2 0 0 2 3 x", dedos: "1 - - 2 3 -" },
@@ -167,7 +168,7 @@ fijos: [
 
 // ===== Acordes con bajo · Acordes con bajo alterado =====
 { acorde: "D/B", nota: "= Bm7", trastes: "x 2 0 2 3 2", dedos: "- 1 - 2 4 3" },
-{ acorde: "Dm/B", nota: "Bm7b5", trastes: "x 2 0 2 3 1", dedos: "- 2 - 3 4 1" },
+{ acorde: "Dm/B", nota: "Bø", trastes: "x 2 0 2 3 1", dedos: "- 2 - 3 4 1" },
 
 // ===== Acordes con cejilla III: Re =====
 { acorde: "Eb", nota: "Dcej1", trastes: "x 1 1 3 4 3", dedos: "- 1 1 2 4 3", cejilla: "1: 5-4" },

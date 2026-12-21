@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes de dos notas · Teoría musical</title>
+        <meta name="description" content="Los «casi acordes»: quintas o power chords, cuartas, terceras y sextas.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Formación de acordes</a></p>
+            <h1>Acordes de dos notas</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Los «casi acordes».</p>
+            <p>Vamos con los «acordes» más sencillos: las quintas. En realidad, no son acordes, porque un acorde se define
+                como un conjunto de tres o más notas, pero los metemos en el mismo saco a todos, y listo.</p>
+            <p class="aviso-nivel">Cada tipo de acorde tiene su ficha: sus grados, sus notas, cómo suena y cómo se toca en
+                tu instrumento (botón <b>G</b>/<b>U</b>/<b>L</b>). Elige sobre qué nota quieres construirlos y qué nivel
+                quieres ver.</p>
+        </div>
+
+        <div class="selector-raiz"></div>
+        <div class="filtro-nivel"></div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="quintas" data-nivel="B">
+            <h2 data-corto="Quintas">Acordes de quinta: power chords <span class="nivel b">B</span></h2>
+            <p>Los acordes de quinta únicamente tienen dos notas: <b>la tónica y la quinta</b>. Son «el esqueleto» de un
+                acorde, y se utilizan mucho cuando la guitarra está conectada a un amplificador con distorsión (en metal,
+                en blues…), para que suene «menos sucio».</p>
+            <p>Las quintas que más se utilizan son las de los acordes mayores y menores, que están formadas por la tónica y
+                la quinta justa (que está a 3,5 tonos, o 7 semitonos). Como estos acordes no tienen tercera, no existen
+                quintas menores ni mayores, simplemente quintas. Se indican normalmente con un «5» tras la tónica (por
+                ejemplo, Fa5, o F5), y en inglés se llaman <i>power chords</i>.</p>
+            <div class="ficha-acorde" data-id="quinta"></div>
+            <p>Sin embargo, se pueden tocar quintas aumentadas o disminuidas cuando una quinta sustituye a alguno de esos
+                acordes. En esos casos, la quinta está formada por 6 semitonos (disminuida) o por 8 semitonos
+                (aumentada).</p>
+            <div class="ficha-acorde" data-id="quinta-dim"></div>
+            <div class="ficha-acorde" data-id="quinta-aum"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="cuartas" data-nivel="M">
+            <h2 data-corto="Cuartas">Acordes de cuarta: power chords invertidos <span class="nivel m">M</span></h2>
+            <p>También se utilizan las cuartas justas como power chord, pero, en realidad, las cuartas justas son la
+                inversión de la quinta justa. Es decir, Do5 es una quinta formada por Do y Sol, mientras que Sol4 es una
+                cuarta formada por Sol y Do.</p>
+            <p>Las cuartas no se suelen escribir, porque son quintas en realidad. Nunca vas a ver escrito (salvo dos
+                líneas más arriba) un Sol4, porque además es confuso con los acordes suspendidos.</p>
+            <p>Así que, cuando las toques, piensa en ellas como una quinta «al revés»: Sol5 tocado como cuarta tiene el Re
+                en el bajo y el Sol encima.</p>
+            <div class="ficha-acorde" data-id="cuarta"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="terceras" data-nivel="A">
+            <h2 data-corto="Terceras y sextas">Terceras y sextas <span class="nivel a">A</span></h2>
+            <p>Igual que existen «acordes» que sólo tienen la tónica y la quinta, podemos también tocar únicamente la tónica
+                y la tercera. Esto tiene un pequeño problema: sí existen terceras mayores y menores, por lo que no son tan
+                sencillos como las quintas. Y, como pasaba con las quintas y las cuartas, existen acordes de sexta que no
+                son únicamente intervalos de sexta, así que estos «acordes» se suelen indicar con un «3». Do3 es una
+                tercera de Do mayor, es decir, Do y Mi, mientras que Lam3 es una tercera de La menor: La y Do.</p>
+            <div class="ficha-acorde" data-id="tercera"></div>
+            <div class="ficha-acorde" data-id="tercera-m"></div>
+            <p>Y si invertimos las terceras, salen las sextas: la tercera menor invertida es una <b>sexta mayor</b>, y la
+                tercera mayor invertida, una <b>sexta menor</b>. Igual que con la cuarta, el nombre sigue siendo el de la
+                nota de arriba: Sol(6ªM) son Sib y Sol, la tercera menor de Sol con el Sib en el bajo.</p>
+            <div class="ficha-acorde" data-id="sexta-mayor"></div>
+            <div class="ficha-acorde" data-id="sexta-menor"></div>
+            <p>Estos «acordes» se emplean como sustitutos de las quintas en muchas canciones, junto con cualquier otro
+                intervalo.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="index.html" class="anterior">← Formación de acordes</a>
+            <a href="triadas.html" class="siguiente">Tríadas →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Basado en «Teoría – Formación de acordes» v2.0, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../datos/acordes-guitarra.js"></script>
+        <script src="../../datos/formacion-acordes.js"></script>
+        <script src="../../js/motor-acordes.js"></script>
+        <script src="../../js/diagrama.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/fichas-acordes.js"></script>
+    </body>
+
+</html>

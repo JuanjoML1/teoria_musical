@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes con bajo · Teoría musical</title>
+        <meta name="description" content="Acordes con bajo: inversiones y acordes con el bajo en una nota extraña, con un explorador de inversiones.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Formación de acordes</a></p>
+            <h1>Acordes con bajo</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Acorde / nota.</p>
+            <p>Estos acordes se escriben con una barra «/», como X/Y (y casi siempre en inglés: C/G, o D/F#). Se trata del
+                acorde que está antes de la barra, pero con el <b>bajo</b> en la nota que está detrás. Es decir, se escriben
+                como acorde/nota. Pueden ser de dos tipos: inversiones, o acordes con el bajo en una nota que no pertenece
+                al acorde.</p>
+            <p class="aviso-nivel">Los ejemplos suenan y se dibujan en tu instrumento (botón <b>G</b>/<b>U</b>/<b>L</b>).</p>
+        </div>
+
+        <div class="selector-raiz"></div>
+        <div class="filtro-nivel"></div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="inversiones" data-nivel="M">
+            <h2 data-corto="Inversiones">Acordes invertidos, o inversiones <span class="nivel m">M</span></h2>
+            <p>En estos acordes, el bajo es una nota que pertenece al acorde. Las notas que componen un acorde pueden
+                tocarse en cualquier orden. En la guitarra, por ejemplo, hay seis cuerdas, y, como una tríada sólo tiene
+                tres notas, algunas se tienen que repetir. Lo que se cumple casi siempre es que la tónica (la nota que da
+                nombre al acorde) es la más grave.</p>
+            <p>Bueno, pues una inversión consiste en colocar un acorde de forma que la nota más grave (el bajo) sea otra
+                nota que no es la tónica. Según qué nota sea, hay distintas inversiones de un acorde. Las tríadas pueden
+                escribirse de tres maneras distintas (porque tienen tres notas), y las tétradas de cuatro diferentes
+                (porque tienen cuatro):</p>
+            <ul>
+                <li><b>Posición fundamental:</b> la tónica del acorde es el bajo.</li>
+                <li><b>Primera inversión:</b> la tercera aparece en el bajo.</li>
+                <li><b>Segunda inversión:</b> la quinta está en el bajo.</li>
+                <li><b>Tercera inversión</b> (sólo tétradas): la séptima es el bajo.</li>
+            </ul>
+            <p>Pruébalo: elige un acorde y qué nota quieres en el bajo.</p>
+            <div class="explorador-inversiones"></div>
+            <p>Dos ejemplos que se ven mucho en guitarra son Re/Fa# y Sol/Si. El primero es un Re mayor en el que se toca
+                la nota Fa# como nota más grave del acorde. El segundo, un Sol mayor en el que la nota más grave es un Si. En
+                ambos casos es la tercera del acorde, es decir, son acordes en primera inversión.</p>
+            <div class="secuencia-acordes" data-acordes="D/F# G/B"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="extrana" data-nivel="A">
+            <h2 data-corto="Bajo en nota extraña">Acordes con bajo en nota extraña <span class="nivel a">A</span></h2>
+            <p>Un acorde también puede tener en el bajo una nota que no pertenezca de forma natural al acorde. Lo más
+                habitual es que la «mezcla» que hagamos sea, en realidad, otro acorde, con un nombre mucho más feo, pero que
+                escrito como acorde con bajo nos facilita las cosas.</p>
+            <p>Como ejemplos, te dejo el acorde Re/Do# (que es, en realidad, un Remaj7 en tercera inversión), o la secuencia
+                Mim – Mim/Re# – Mim/Re – Mim/Do# – Lam, que se puede escribir también como Mim – Mimmaj7 (3ª inv.) – Mim7
+                (3ª inv.) – Do#m7b5 – Lam. Escucha cómo baja el bajo:</p>
+            <div class="secuencia-acordes" data-acordes="Em Em/D# Em/D Em/C# Am"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="tetradas.html" class="anterior">← Tétradas</a>
+            <a href="tensiones.html" class="siguiente">Tensiones →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Basado en «Teoría – Formación de acordes» v2.0, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../datos/acordes-guitarra.js"></script>
+        <script src="../../datos/formacion-acordes.js"></script>
+        <script src="../../js/motor-acordes.js"></script>
+        <script src="../../js/diagrama.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/fichas-acordes.js"></script>
+    </body>
+
+</html>

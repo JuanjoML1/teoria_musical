@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tríadas · Teoría musical</title>
+        <meta name="description" content="Las tríadas: mayor y menor, aumentada y disminuida, suspendidas y las tríadas lidia, frigia, locria y de quinta bemol, con su sonido y su diagrama.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Formación de acordes</a></p>
+            <h1>Tríadas</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Un acorde es el sonido simultáneo de tres o más notas.</p>
+            <p>Los acordes se nombran siempre a partir de la <b>tónica</b> (la nota más importante del acorde, la que le da
+                nombre). Según qué notas sean las demás, existen muchos tipos de acorde distintos, pero todos van a derivar
+                de una <b>tríada</b> (acorde de tres notas) sencilla.</p>
+            <p class="aviso-nivel">Cada tipo de acorde tiene su ficha: sus grados, sus notas, cómo suena y cómo se toca en
+                tu instrumento (botón <b>G</b>/<b>U</b>/<b>L</b>). Elige sobre qué nota quieres construirlos y qué nivel
+                quieres ver.</p>
+        </div>
+
+        <div class="selector-raiz"></div>
+        <div class="filtro-nivel"></div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="mayores-menores" data-nivel="B">
+            <h2 data-corto="Mayores y menores">Tríadas mayores y menores: los primeros acordes <span class="nivel b">B</span></h2>
+            <p>Son tan importantes que, en general, podemos tocar todos los acordes de una canción, por raros que sean,
+                como acordes mayores o menores; no nos hace falta casi ninguno más. Se pierden matices y no sonará tan
+                «bonito», pero sonará bien, que es lo importante.</p>
+            <p>Las tensiones de un acorde (séptimas, novenas, terceras modificadas y demás) se utilizan para dar color y
+                embellecer una secuencia armónica, es decir, puedes prescindir de ellas perfectamente y va a sonar bien.
+                Sin embargo, hay veces que tocar el acorde sin esas tensiones, u omitir el acorde, no suena bien, y no
+                queda otra que tocar «eso-horrible-que-tienes-delante». Si no te lo crees, no tienes más que buscar una
+                canción de algún cantautor como Tontxu, Ismael Serrano o Andrés Suárez y ver cuántos «acordes raros»
+                aparecen.</p>
+            <p>Volviendo a las tríadas, estos conjuntos de tres notas se forman <b>«apilando» intervalos de tercera</b>
+                (mayores o menores) uno sobre otro. Sólo existen cuatro tríadas así: mayor, menor, aumentada y
+                disminuida.</p>
+
+            <h3>Tríada mayor</h3>
+            <p>Partiendo de la tónica (nuestra «nota base»), ponemos una nota a <b>dos tonos</b> y luego otra a <b>tono y
+                medio</b> por encima de la última. El acorde de Do mayor tiene las notas Do, Mi y Sol. ¡Súper fácil! Y el
+                de La mayor, La, Do# y Mi. ¿Te has fijado en ese Do sostenido? (Le llamamos Do sostenido y no Re bemol
+                porque cada nota del acorde tiene que caer en su letra: La, Do, Mi). Tenemos que contar dos tonos y luego
+                tono y medio, sin importar en qué nota caigamos.</p>
+            <div class="ficha-acorde" data-id="mayor"></div>
+
+            <h3>Tríada menor</h3>
+            <p>Ya sabemos construir acordes mayores, ¿no? Dos tonos y luego tono y medio. Pues para un acorde menor es tan
+                fácil como hacerlo al revés: primero <b>tono y medio</b> y luego <b>dos tonos</b>. El acorde de Do menor
+                tiene Do, Mib y Sol, y La menor está formado por las notas La, Do y Mi.</p>
+            <div class="ficha-acorde" data-id="menor"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="aumentados-disminuidos" data-nivel="A">
+            <h2 data-corto="Aumentados y disminuidos">Acordes aumentados y disminuidos <span class="nivel a">A</span></h2>
+            <p>Ahora, en lugar de poner un intervalo grande y uno pequeño, como hacíamos con los acordes mayores y menores,
+                vamos a colocar dos grandes (de tercera mayor) o dos pequeños (de tercera menor). Fíjate que la quinta aquí
+                ya no va a ser una quinta justa, sino aumentada o disminuida, respectivamente.</p>
+
+            <h3>Tríada aumentada: acorde aumentado</h3>
+            <p>Partiendo de la tónica, apilamos <b>dos terceras mayores</b>, o sea, dos intervalos de dos tonos. La quinta
+                aquí es de ocho semitonos, es decir, quinta aumentada (por eso se llama así el acorde). Pocas veces se le
+                añaden notas a esta tríada para formar tétradas o acordes extendidos.</p>
+            <p>Se suele escribir de dos formas: «+» o «aug». Yo suelo escribir «+» cuando el acorde no tiene nada más
+                (Re+, con las notas Re, Fa#, La#), y «aug» cuando el acorde lleva algo más (por ejemplo, Solaugadd9, o
+                Miaugmaj7).</p>
+            <div class="ficha-acorde" data-id="aumentado"></div>
+
+            <h3>Tríada disminuida: acorde disminuido triádico</h3>
+            <p>Partiendo de la tónica, apilamos <b>dos terceras menores</b>, o sea, dos intervalos de tono y medio. Y la
+                quinta de seis semitonos que se forma se llama quinta disminuida (es más pequeña). ¡Como el acorde! Este,
+                en cambio, casi no se utiliza tal cual sino como base para formar tétradas, por lo que habrá que
+                especificar que estamos hablando de este acorde de sólo tres notas: disminuido triádico, o tríada
+                disminuida, o como queráis, pero que quede claro.</p>
+            <p>Su notación es «º»: un cero pequeñito en la parte de arriba después de la tónica. Por ejemplo, Faº tiene
+                las notas Fa, Lab, Dob. Ojo: el disminuido de séptima disminuida (una tétrada) se escribe «º7».</p>
+            <div class="ficha-acorde" data-id="disminuido"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="suspendidas" data-nivel="M">
+            <h2 data-corto="Suspendidas">Tríadas suspendidas <span class="nivel m">M</span></h2>
+            <p>¿Son las tríadas que no estudiaron suficiente? ¡No! Vamos a ver dos tríadas (puesto que son acordes de tres
+                notas) que no cumplen las reglas de las tríadas, es decir, no se forman apilando terceras. Se trata de los
+                acordes suspendidos: los sus2 y los sus4.</p>
+            <p>La idea tras estos acordes es <b>omitir la tercera</b> del acorde y sustituirla por una segunda (mayor) o
+                una cuarta (justa), según se indique. Una curiosidad importante es que estos acordes, al no tener tercera,
+                no son ni mayores ni menores. Son acordes muy ambiguos, pero que suenan preciosos.</p>
+
+            <h3>Acorde de segunda suspendida (sus2)</h3>
+            <p>Vamos a ver primero qué se mete en este saco, que no es poco. Entre todos los nombres que se le pueden dar,
+                están estos: de segunda suspendida, suspendido de segunda, de tercera disminuida, de segunda, de novena
+                añadida (que no es exactamente lo mismo, pero es casi equivalente en la guitarra). Normalmente se escriben
+                como sus2 o add9. ¿Te has fijado en que la tercera disminuida y la segunda mayor miden lo mismo? Por eso a
+                este acorde se le llama «de segunda» o «de tercera disminuida».</p>
+            <div class="ficha-acorde" data-id="sus2"></div>
+            <details class="saber-mas">
+                <summary>Para saber más: sus2 y add9 no son lo mismo <span class="nivel m">M</span></summary>
+                <p>En algunos instrumentos, algunas digitaciones (posturas) hacen difícil tocar sólo estas tres notas, y se
+                    toca también la tercera mayor (en lugar de omitirla), es decir, para Resus2 tocaríamos Re, Mi, Fa# y La.
+                    Este acorde, que se confunde mucho con Resus2 (porque suenan casi igual) se llama Readd9, o Re con
+                    novena añadida. La principal diferencia es que un Readd9 es un acorde mayor, mientras que un Resus2 no
+                    es ni mayor ni menor. De hecho, existen tanto Readd9 como Remadd9.</p>
+            </details>
+
+            <h3>Acorde de cuarta suspendida (sus4)</h3>
+            <p>Este acorde tiene muchos menos nombres: de cuarta suspendida, suspendido de cuarta, suspendido (a secas), o
+                de oncena añadida (hay gente para todo…). Normalmente se escriben como sus4 o add11. Lo mismo que antes:
+                deberías saber construirlo, pero por si acaso…</p>
+            <div class="ficha-acorde" data-id="sus4"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="resto" data-nivel="A">
+            <h2 data-corto="El resto de tríadas">El resto de las tríadas <span class="nivel a">A</span></h2>
+            <p>Aunque ya hemos visto las tríadas mayores, las menores, las aumentadas, las disminuidas y las suspendidas,
+                todavía se nos escapa alguna. Hay cuatro acordes más que son representativos de algunos modos musicales
+                (tranquilo, que si no sabes lo que son los modos lo descubrirás pronto).</p>
+            <p>Estas tríadas no cumplen «las reglas» de las tríadas normales (lo de apilar terceras, vamos), sino que
+                tienen la tónica, la quinta y la nota característica del modo. Suenan bastante disonantes, pero se utilizan
+                porque representan muy bien a ciertos modos. ¡Vamos con ellas!</p>
+
+            <h3>Tríada lidia</h3>
+            <p>Está formada por la tónica, la quinta justa y la cuarta aumentada. En el caso de un Do lidio, que se suele
+                escribir como Do(lyd), las notas que lo forman son Do, Fa# y Sol.</p>
+            <div class="ficha-acorde" data-id="lidia"></div>
+
+            <h3>Tríada frigia</h3>
+            <p>Está formada por la tónica, la quinta justa y la segunda menor. En el caso de un Do frigio, que se suele
+                escribir como Do(phr), las notas que lo forman son Do, Reb y Sol.</p>
+            <div class="ficha-acorde" data-id="frigia"></div>
+
+            <h3>Tríada locria</h3>
+            <p>Está formada por la tónica, la quinta disminuida (como la del modo locrio) y la segunda menor. En el caso de
+                un Do locrio, que se suele escribir como Do(loc), las notas que lo forman son Do, Reb y Solb.</p>
+            <div class="ficha-acorde" data-id="locria"></div>
+
+            <h3>Tríada mayor con quinta bemol</h3>
+            <p>Esta tríada no viene, como tal, de ningún modo de la escala mayor, pero aparece en modos de las escalas
+                menores armónica y melódica. Está formada por la tónica, la tercera mayor y la quinta disminuida. En el
+                caso de un Do mayor con quinta bemol, que se suele escribir como Do(b5), las notas que lo forman son Do, Mi
+                y Solb.</p>
+            <div class="ficha-acorde" data-id="mayor-b5"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="resumen">
+            <h2 data-corto="Resumen">Resumen de las tríadas</h2>
+            <p>Con estas diez tríadas hemos acabado. No hay ninguna más. Cualquier otra combinación es, en realidad, una
+                inversión de otra, o un acorde de tétrada con una nota omitida.</p>
+            <div class="resumen-acordes" data-capitulo="triadas"></div>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿y si invento otra tríada? <span class="nivel a">A</span></summary>
+                <p>Te pongo algún ejemplo. Si intentamos hacer un acorde menor con quinta aumentada (Lam#5), tendría las
+                    notas La, Do y Mi#, que podemos reescribir como La, Do y Fa, que es un Fa mayor en primera inversión. Si
+                    intentamos una tríada algo más loca, como Dosus2(b5), tendría las notas Do, Re y Solb, que son
+                    enarmónicos de Do, Re y Fa#, que es un Re7 en tercera inversión sin su quinta (Re, Fa#, La, Do).</p>
+                <p>En general, se asume que un acorde debe tener algo que «funcione» como tercera y algo como quinta. Si
+                    rompemos mucho las reglas, podemos llegar a algunas combinaciones que dan lugar a <i>clusters</i> de
+                    notas (notas sonando a la vez, sin una función, como Do-Re-Mi tocado a la vez), o a acordes cuartales
+                    (armonía que se basa en intervalos de cuarta, en lugar de en intervalos de tercera).</p>
+            </details>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="dos-notas.html" class="anterior">← Acordes de dos notas</a>
+            <a href="tetradas.html" class="siguiente">Tétradas →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Basado en «Teoría – Formación de acordes» v2.0, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../datos/acordes-guitarra.js"></script>
+        <script src="../../datos/formacion-acordes.js"></script>
+        <script src="../../js/motor-acordes.js"></script>
+        <script src="../../js/diagrama.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/fichas-acordes.js"></script>
+    </body>
+
+</html>

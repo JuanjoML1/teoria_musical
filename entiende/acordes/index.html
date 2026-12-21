@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Formación de acordes · Teoría musical</title>
+        <meta name="description" content="De qué están hechos los acordes: quintas, tríadas, tétradas, acordes con bajo y tensiones, con una chuleta de todos.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a></p>
+            <h1>Formación de acordes</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Notas, acordes y demás conceptos musicales.</p>
+            <p>Esto no está hecho para que lo leas todo seguido. Una vez cogí en mis manos un libro de gramática alemana
+                que no tenía los temas ordenados por nivel, sino que te indicaba cuándo estabas preparado para leer esa parte
+                del libro. Algo así le pasa a esto. En lugar de escribirlo ordenado por «lo que deberías aprender ahora»,
+                lo voy a hacer pensando en «cuando domines todo esto, espero que te valga para buscar rápidamente y
+                encontrar lo que quieras».</p>
+            <p>Así que sí, no vayas sección por sección profundizando en todo lo que te voy a contar, sino <b>picotea de un
+                    sitio y de otro</b> para ir avanzando poco a poco. Cada sección lleva una pequeña indicación de su nivel:
+                <span class="nivel b">B</span> básico, <span class="nivel m">M</span> medio o
+                <span class="nivel a">A</span> avanzado. Y en cada capítulo tienes botones para ver solo lo básico, hasta
+                el nivel medio, o todo.
+            </p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="capitulos">
+            <h2 data-corto="Capítulos">Capítulos</h2>
+            <div class="rejilla">
+                <a class="tarjeta" href="dos-notas.html">
+                    <span class="icono">E1.1</span>
+                    <strong>Acordes de dos notas</strong>
+                    <span class="desc">Quintas (power chords), cuartas, terceras y sextas.</span>
+                    <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta" href="triadas.html">
+                    <span class="icono">E1.2</span>
+                    <strong>Tríadas</strong>
+                    <span class="desc">Mayor y menor, aumentada y disminuida, suspendidas y las tríadas de los modos.</span>
+                    <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta" href="tetradas.html">
+                    <span class="icono">E1.3</span>
+                    <strong>Tétradas</strong>
+                    <span class="desc">Acordes de séptima (mayor y menor), disminuidos, séptima con quinta bemol y sextas.</span>
+                    <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta" href="bajo.html">
+                    <span class="icono">E1.4</span>
+                    <strong>Acordes con bajo</strong>
+                    <span class="desc">Inversiones y acordes con el bajo en una nota extraña.</span>
+                    <span class="niveles"><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta" href="tensiones.html">
+                    <span class="icono">E1.5</span>
+                    <strong>Tensiones</strong>
+                    <span class="desc">Novenas, oncenas y trecenas: naturales, alteradas y añadidas.</span>
+                    <span class="niveles"><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="chuleta">
+            <h2 data-corto="Chuleta">Chuleta: todos los acordes</h2>
+            <p>Todos los acordes del libro en una tabla. Pulsa ▶ para oírlo, elige sobre qué nota construirlos y busca
+                por nombre, cifrado o grado.</p>
+            <div class="selector-raiz"></div>
+            <div class="filtro-nivel"></div>
+            <div class="chuleta-acordes"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="../index.html" class="anterior">← Toda la teoría</a>
+            <a href="dos-notas.html" class="siguiente">Acordes de dos notas →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Basado en «Teoría – Formación de acordes» v2.0, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../datos/acordes-guitarra.js"></script>
+        <script src="../../datos/formacion-acordes.js"></script>
+        <script src="../../js/motor-acordes.js"></script>
+        <script src="../../js/diagrama.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/fichas-acordes.js"></script>
+    </body>
+
+</html>

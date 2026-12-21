@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes con cejilla II · Teoría musical</title>
+        <meta name="description" content="Cómo tocar cualquier acorde mayor o menor con cejilla en guitarra, ukelele y guitarlele, con una calculadora de cejillas.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <h1>Acordes con cejilla II</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Ojo, que vienen curvas.</p>
+            <p>Necesito que para este momento sepas dos cosas: contar hasta 12 y saber qué distancia hay entre las notas.
+                La primera es fácil (creo), pero… ¿y la segunda? Por si acaso, repaso rápido. Mi truco: <b>las notas que
+                acaban en «i» tienen sólo medio tono por encima de ellas</b>. Es decir, de Do a Re hay un tono. De Sol a La
+                hay un tono, pero de Mi a Fa sólo medio, y de Si a Do otro medio nada más.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b> y <b>guitarlele</b>: elige el tuyo con
+                el botón <b>G</b>/<b>U</b>/<b>L</b> y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="reglas">
+            <h2 data-corto="Cualquier acorde">Cualquier acorde con cejilla <span class="nivel b">B</span></h2>
+            <p>¿Y esto para qué? Para adentrarnos en el fantabuloso mundo de las cejillas. Cuando tengamos un acorde
+                CUALQUIERA podemos tocarlo como cejilla de
+                <span data-solo="guitarra">La o de Mi</span><span data-solo="guitarlele">Re o de La</span><span
+                data-solo="ukelele">La o de Sol</span>. Vamos a echar cuentas.</p>
+            <p>Por ejemplo, vamos a coger un acorde raro que nos puede aparecer: Sol#m, o G#m, que es lo mismo. ¿Cómo lo
+                tocamos? Reglas fáciles con el ejemplo:</p>
+            <div data-solo="guitarra">
+                <div class="tabla-desliza">
+                    <table class="reglas-cejilla">
+                        <thead><tr><th>Regla</th><th>Con Sol#m</th></tr></thead>
+                        <tbody>
+                            <tr><td>1. Busca el acorde (La o Mi) que está más cerca <b>por debajo</b>.</td><td>En este caso es Mi: el acorde será Mi con cejilla en algún traste.</td></tr>
+                            <tr><td>2. Si el acorde es mayor, quédate con ese acorde mayor, y si es menor… ¡sorpresa! ¡Quédate con el acorde menor!</td><td>Vale, esta es fácil. Sol#m es menor, por lo que nos quedamos con Mi menor.</td></tr>
+                            <tr><td>3. Cuenta los semitonos desde ese acorde hasta el que quieres tocar, y pon ahí la cejilla.</td><td>Fa, Fa#, Sol, Sol#: cuatro semitonos. Pues entonces será <b>Mimcej4</b>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div data-solo="guitarlele">
+                <div class="tabla-desliza">
+                    <table class="reglas-cejilla">
+                        <thead><tr><th>Regla</th><th>Con Sol#m</th></tr></thead>
+                        <tbody>
+                            <tr><td>1. Busca el acorde (Re o La) que está más cerca <b>por debajo</b>.</td><td>En este caso es Re: el acorde será Re con cejilla en algún traste.</td></tr>
+                            <tr><td>2. Si el acorde es mayor, quédate con ese acorde mayor, y si es menor… ¡sorpresa! ¡Quédate con el acorde menor!</td><td>Vale, esta es fácil. Sol#m es menor, por lo que nos quedamos con Re menor.</td></tr>
+                            <tr><td>3. Cuenta los semitonos desde ese acorde hasta el que quieres tocar, y pon ahí la cejilla.</td><td>Re#, Mi, Fa, Fa#, Sol, Sol#: seis semitonos. Pues entonces será <b>Remcej6</b>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div data-solo="ukelele">
+                <div class="tabla-desliza">
+                    <table class="reglas-cejilla">
+                        <thead><tr><th>Regla</th><th>Con Sol#m</th></tr></thead>
+                        <tbody>
+                            <tr><td>1. Busca el acorde (La o Sol) que está más cerca <b>por debajo</b>.</td><td>En este caso es Sol: el acorde será Sol con cejilla en algún traste.</td></tr>
+                            <tr><td>2. Si el acorde es mayor, quédate con ese acorde mayor, y si es menor… ¡sorpresa! ¡Quédate con el acorde menor!</td><td>Vale, esta es fácil. Sol#m es menor, por lo que nos quedamos con Sol menor.</td></tr>
+                            <tr><td>3. Cuenta los semitonos desde ese acorde hasta el que quieres tocar, y pon ahí la cejilla.</td><td>Sol#: un semitono. Pues entonces será <b>Solmcej1</b>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <p>Entonces, ¿qué debemos saber? Contar. Es más, deberías saber directamente qué traste corresponde a qué nota,
+                pero eso te saldrá a base de tocar mucho. Te dejo la chuleta según el traste (recuerda que en el traste 12
+                todo comienza de nuevo):</p>
+            <div data-solo="guitarra">
+                <div class="tabla-desliza">
+                    <table class="chuleta-trastes">
+                        <thead><tr><th>Traste</th><th>1</th><th>2</th><th>3</th><th>4</th><th class="marca">5</th><th>6</th><th class="marca">7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead>
+                        <tbody>
+                            <tr><th>La</th><td>Sib</td><td>Si</td><td>Do</td><td>Do#</td><td class="marca">Re</td><td>Re#</td><td class="marca">Mi</td><td>Fa</td><td>Fa#</td><td>Sol</td><td>Sol#</td></tr>
+                            <tr><th>Mi</th><td>Fa</td><td>Fa#</td><td>Sol</td><td>Sol#</td><td class="marca">La</td><td>Sib</td><td class="marca">Si</td><td>Do</td><td>Do#</td><td>Re</td><td>Re#</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div data-solo="guitarlele">
+                <div class="tabla-desliza">
+                    <table class="chuleta-trastes">
+                        <thead><tr><th>Traste</th><th>1</th><th>2</th><th>3</th><th>4</th><th class="marca">5</th><th>6</th><th class="marca">7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead>
+                        <tbody>
+                            <tr><th>Re</th><td>Re#</td><td>Mi</td><td>Fa</td><td>Fa#</td><td class="marca">Sol</td><td>Sol#</td><td class="marca">La</td><td>Sib</td><td>Si</td><td>Do</td><td>Do#</td></tr>
+                            <tr><th>La</th><td>Sib</td><td>Si</td><td>Do</td><td>Do#</td><td class="marca">Re</td><td>Re#</td><td class="marca">Mi</td><td>Fa</td><td>Fa#</td><td>Sol</td><td>Sol#</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div data-solo="ukelele">
+                <div class="tabla-desliza">
+                    <table class="chuleta-trastes">
+                        <thead><tr><th>Traste</th><th>1</th><th>2</th><th>3</th><th>4</th><th class="marca">5</th><th>6</th><th class="marca">7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead>
+                        <tbody>
+                            <tr><th>La</th><td>Sib</td><td>Si</td><td>Do</td><td>Do#</td><td class="marca">Re</td><td>Re#</td><td class="marca">Mi</td><td>Fa</td><td>Fa#</td><td>Sol</td><td>Sol#</td></tr>
+                            <tr><th>Sol</th><td>Sol#</td><td>La</td><td>Sib</td><td>Si</td><td class="marca">Do</td><td>Do#</td><td class="marca">Re</td><td>Re#</td><td>Mi</td><td>Fa</td><td>Fa#</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <p>¿Has visto que hay dos columnas sombreadas? La del traste 5 y la del 7, sí. Hay muchos instrumentos que
+                tienen puntitos en el mástil para guiarte cuando estés tocando. En el traste 12 suele haber dos puntitos,
+                que marcan donde vuelve a empezar la escala, pero al margen de eso, unos tienen puntos en los trastes 3, 5,
+                7 y 9, otros en 3, 5 y 7, o en 5, 7 y 9… Pero los más importantes son los de los trastes 5 y 7. Por eso te
+                los marco. Apréndetelos. O tatúatelos. O pega un pósit en la nevera.</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="tres-formas">
+            <h2 data-corto="Un acorde, tres formas">Un acorde, tres formas <span class="nivel b">B</span></h2>
+            <p>¡Pero en la chuleta hay acordes que ya conocemos! ¿Cómo que
+                <span data-solo="guitarra">Do es La con cejilla 3</span><span data-solo="guitarlele">Fa es Re con cejilla
+                3</span><span data-solo="ukelele">Do es La con cejilla 3</span>? Pues sí. Y esto nos abre un nuevo
+                universo de luz y color. Mira: si queremos tocar, por ejemplo, un
+                <span data-solo="guitarra">Do mayor, ahora podemos tocarlo con la posición abierta (la del principio),
+                como Lacej3 o como Micej8</span><span data-solo="guitarlele">Fa mayor, ahora podemos tocarlo con la
+                posición abierta (la del principio), como Recej3 o como Lacej8</span><span data-solo="ukelele">Do mayor,
+                ahora podemos tocarlo con la posición abierta (la del principio), como Lacej3 o como Solcej5</span>.</p>
+            <div class="juego-acordes" data-juego="cejilla2" data-grupo="ejemplo"></div>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="mueve">
+            <h2 data-corto="Mueve esas cejillas">Mueve esas cejillas <span class="nivel b">B</span></h2>
+            <p>Y ahora, a practicar. Elige un acorde y mira cómo se toca con cada una de las dos formas de cejilla. Antes de
+                mirar, intenta echar tú la cuenta.</p>
+            <div class="mueve-cejillas"></div>
+            <p>¿Quieres ver todas las posiciones de un acorde, con cejilla o sin ella? Las tienes en el <a
+                href="../acordes.html">diccionario de acordes</a>.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="dominante-1.html" class="anterior">← Acordes de dominante I</a>
+            <span class="siguiente pronto">Acordes menores de séptima → <small>próximamente</small></span>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Acordes con cejilla II · basado en «Guitarra Rítmica I – Acordes básicos» v1.2, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/mueve-cejillas.js"></script>
+    </body>
+
+</html>

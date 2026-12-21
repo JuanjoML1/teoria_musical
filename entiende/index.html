@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Toda la teoría · Teoría musical</title>
+        <meta name="description" content="Toda la teoría del portal: el itinerario paso a paso, ritmo, acordes, armonía y más.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido pagina-ancha">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Toda la teoría</p>
+            <h1>📖 Toda la teoría</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">La teoría, paso a paso.</p>
+            <p>Aquí está toda la teoría del portal, ordenada por temas. Si no sabes por dónde empezar, sigue el
+                <b>itinerario</b>: está pensado para leerse en orden. El resto son temas para consultar cuando te hagan
+                falta. Usa los botones para ver solo un tema, o busca lo que quieras.
+            </p>
+            <p class="leyenda">
+                <span class="nivel b">B</span> básico
+                <span class="nivel m">M</span> medio
+                <span class="nivel a">A</span> avanzado
+            </p>
+        </div>
+
+        <div class="filtros-teoria" role="group" aria-label="Temas"></div>
+        <div class="buscador-teoria">
+            <input type="search" id="buscador-teoria" placeholder="Buscar en la teoría: compás, cadencia, modos…">
+        </div>
+        <p id="sin-resultados" class="oculto">No hay nada con eso… todavía.</p>
+
+        <!-- ===============================================
+             Cada tema es una sección con su h2 y su rejilla de tarjetas.
+             Los botones de arriba se crean solos a partir de los h2
+             (con data-corto si lo tienen). Para añadir un tema nuevo,
+             basta con copiar una sección.
+             =============================================== -->
+
+        <section class="apartado tema-teoria" id="itinerario">
+            <h2 data-corto="Itinerario">El itinerario</h2>
+            <p>Los capítulos principales, para leer en orden.</p>
+            <div class="rejilla">
+                <a class="tarjeta pronto" data-clave="notas ritmo intervalos escalas campo armónico círculo de quintas inversiones">
+                    <span class="icono">1</span>
+                    <strong>Lo básico</strong>
+                    <span class="desc">Notas, ritmo, intervalos, escalas, campo armónico y círculo de quintas.</span>
+                    <span class="niveles"><span class="nivel b">B</span></span>
+                </a>
+                <a class="tarjeta pronto" data-clave="tonal funciones dominante cadencias modulación dominantes secundarios intercambio pachelbel">
+                    <span class="icono">2</span>
+                    <strong>Armonía tonal funcional</strong>
+                    <span class="desc">Funciones, cadencias, modulación, dominantes secundarios y recursos clásicos.</span>
+                    <span class="niveles"><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta pronto" data-clave="modos dórico frigio lidio mixolidio subcomplejos jazz">
+                    <span class="icono">3</span>
+                    <strong>Armonía modal tonal</strong>
+                    <span class="desc">Los modos, sus acordes determinantes y los subcomplejos.</span>
+                    <span class="niveles"><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta pronto" data-clave="modal moderna">
+                    <span class="icono">4</span>
+                    <strong>Armonía modal moderna</strong>
+                    <span class="desc">En construcción.</span>
+                    <span class="niveles"><span class="nivel a">A</span></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="apartado tema-teoria" id="ritmo">
+            <h2 data-corto="Ritmo">Ritmo</h2>
+            <p>Cuánto dura cada nota, el tempo, el compás… y cómo se cuenta todo eso.</p>
+            <div class="rejilla">
+                <a class="tarjeta" href="ritmos-1.html" data-clave="ritmo figuras redonda blanca negra corchea puntillo ligadura tempo compás cuatro por cuatro tres por cuatro">
+                    <span class="icono">🎵</span>
+                    <strong>Entiende los ritmos I</strong>
+                    <span class="desc">Figuras, puntillos, tempo y compás.</span>
+                    <span class="niveles"><span class="nivel b">B</span></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="apartado tema-teoria" id="acordes">
+            <h2 data-corto="Acordes">Acordes</h2>
+            <p>De qué están hechos los acordes y cómo se llaman.</p>
+            <div class="rejilla">
+                <a class="tarjeta" href="acordes/index.html" data-clave="tríadas tétradas séptima sus add power chords tensiones inversiones disminuido aumentado chuleta">
+                    <span class="icono">E1</span>
+                    <strong>Formación de acordes</strong>
+                    <span class="desc">De los power chords a las tensiones alteradas.</span>
+                    <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                </a>
+            </div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación">
+            <a href="../index.html" class="anterior">← Portada</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/entiende.js"></script>
+    </body>
+
+</html>

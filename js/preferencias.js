@@ -9,7 +9,16 @@
 /* =====================================================
    0. PREFERENCIAS PROPIAS DE CADA SITIO
    ===================================================== */
-const RAIZ_SITIO = location.pathname.replace(/[^/]*$/, "");
+// La raíz es la carpeta donde está js/ (sirve igual en la portada que en
+// guitarra/lo-basico.html y demás subcarpetas)
+const RAIZ_SITIO = (() => {
+    try {
+        const src = new URL(document.currentScript.src);
+        return src.pathname.replace(/js\/[^/]*$/, "");
+    } catch (e) {
+        return location.pathname.replace(/[^/]*$/, "");
+    }
+})();
 
 function clavePreferencia(nombre) {
     return nombre + "@" + RAIZ_SITIO;
@@ -55,10 +64,14 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =====================================================
-   2. BOTONES CÍCLICOS: NIVEL E INSTRUMENTO
-   Cada botón recorre sus opciones, pone una clase en <body>
-   y avisa con el evento "preferencia" para que otros
-   scripts (p. ej. el diagrama de la portada) se actualicen.
+   2. NIVEL (botón 🎸/📖) E INSTRUMENTO (menú G/U/L)
+   Cada preferencia pone una clase en <body> y avisa con el
+   evento "preferencia" para que otros scripts (diagramas de
+   la portada, diccionario) se actualicen.
+   - Nivel: el botón alterna entre las dos opciones.
+   - Instrumento: como en los cancioneros, el botón abre el
+     menú lateral #instrumento-lateral (barra_lateral.js) y
+     se elige ahí. El botón muestra la letra del elegido.
    ===================================================== */
 const OPCIONES = {
     nivel: [
@@ -66,9 +79,9 @@ const OPCIONES = {
         { valor: "aprendiz", letra: "📖", titulo: "Nivel Aprendiz: entiende" }
     ],
     instrumento: [
-        { valor: "guitarra", letra: "G", titulo: "Guitarra" },
-        { valor: "ukelele", letra: "U", titulo: "Ukelele" },
-        { valor: "guitarlele", letra: "L", titulo: "Guitarlele" }
+        { valor: "guitarra", letra: "G", titulo: "Instrumento: guitarra" },
+        { valor: "ukelele", letra: "U", titulo: "Instrumento: ukelele" },
+        { valor: "guitarlele", letra: "L", titulo: "Instrumento: guitarlele" }
     ]
 };
 
@@ -86,22 +99,30 @@ function aplicarPreferencia(nombre, valor) {
     if (btn) {
         const op = OPCIONES[nombre].find(o => o.valor === valor);
         btn.textContent = op.letra;
-        btn.title = op.titulo;
-        btn.setAttribute("aria-label", op.titulo);
+        btn.title = op.titulo + (nombre === "instrumento" ? ". Pulsa para elegir" : "");
+        btn.setAttribute("aria-label", btn.title);
+    }
+    // Opción marcada en el menú de instrumento
+    if (nombre === "instrumento") {
+        document.querySelectorAll(".opcion-instrumento").forEach(o =>
+            o.setAttribute("aria-pressed", o.dataset.instrumento === valor ? "true" : "false"));
     }
     document.dispatchEvent(new CustomEvent("preferencia", { detail: { nombre, valor } }));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    Object.keys(OPCIONES).forEach(nombre => {
-        aplicarPreferencia(nombre, preferenciaActual(nombre));
-
-        document.getElementById("btn-" + nombre)?.addEventListener("click", () => {
-            const lista = OPCIONES[nombre];
-            const i = lista.findIndex(o => o.valor === preferenciaActual(nombre));
-            const siguiente = lista[(i + 1) % lista.length].valor;
-            guardarPreferencia(nombre, siguiente);
-            aplicarPreferencia(nombre, siguiente);
-        });
+    // Nivel: botón que alterna
+    aplicarPreferencia("nivel", preferenciaActual("nivel"));
+    document.getElementById("btn-nivel")?.addEventListener("click", () => {
+        const siguiente = preferenciaActual("nivel") === "usuario" ? "aprendiz" : "usuario";
+        guardarPreferencia("nivel", siguiente);
+        aplicarPreferencia("nivel", siguiente);
     });
+
+    // Instrumento: opciones del menú lateral
+    aplicarPreferencia("instrumento", preferenciaActual("instrumento"));
+    document.querySelectorAll(".opcion-instrumento").forEach(o => o.addEventListener("click", () => {
+        guardarPreferencia("instrumento", o.dataset.instrumento);
+        aplicarPreferencia("instrumento", o.dataset.instrumento);
+    }));
 });

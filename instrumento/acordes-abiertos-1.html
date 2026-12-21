@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes abiertos I: lo más básico · Teoría musical</title>
+        <meta name="description" content="Los primeros acordes mayores y menores de la guitarra, el ukelele y el guitarlele, y un ejercicio para cambiar de uno a otro.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <h1>Acordes abiertos I: lo más básico</h1>
+        </div>
+
+        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>L · Guitarlele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Vamos a comenzar a tocar acordes.</p>
+            <p>Lo primero, una definición: <b>un acorde abierto es en el que no se toca una cejilla</b>. ¿Una cejilla?
+                ¿Pero esto se toca con las manos o con los pelillos que están encima de los ojillos? Tranquilo, cuando
+                veas lo que es una cejilla lo entenderás perfectamente.</p>
+            <p>De momento, vamos a aprender unos cuantos acordes muy sencillitos. Cuando acabes con esto vas a saber
+                tocar
+                <span data-solo="guitarra">Do, Re, Mi, Sol y La mayores, y Re, Mi y La menores</span><span
+                data-solo="guitarlele">Do, Re, Fa, Sol y La mayores, y Re, Sol y La menores</span><span
+                data-solo="ukelele">Do, Re, Fa, Sol y La mayores, y Re, Mi y La menores</span>.
+                Cuando no se diga nada en un acorde, será mayor: «La» y «La mayor» es lo mismo. ¿Y el resto de acordes que
+                no están aquí? Bueno… tienen cejilla, o son algo más complicados. Ya llegarán.</p>
+            <p>Con estos acordes ya puedes tocar un montón de canciones. Pulsa cualquier diagrama para oír cómo
+                suena.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b> y <b>guitarlele</b>: elige el tuyo con
+                el botón <b>G</b>/<b>U</b>/<b>L</b> y los acordes cambian solos. Si no sabes leer un diagrama, échale
+                un ojo a <a href="lo-basico.html#escribir">cómo se escribe un acorde</a>.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="mayores">
+            <h2 data-corto="Acordes mayores">Acordes mayores <span class="nivel b">B</span></h2>
+            <p data-solo="guitarra">Algunos acordes, como el de Sol, se pueden tocar de varias formas. ¿Cuál eliges?
+                Pues, en principio, la que quieras.</p>
+            <p data-solo="guitarlele">Algunos acordes, como el de Do, se pueden tocar de varias formas. ¿Cuál eliges?
+                Pues, en principio, la que quieras.</p>
+
+            <div class="juego-acordes" data-grupo="mayores"></div>
+
+            <div data-solo="guitarra">
+                <p>El acorde de <b>Re</b> suele aparecer con las dos cuerdas más graves mudas (con la «x»). La 5ª puede
+                    sonar sin problema, pero ya no es un Re tal cual, aunque suena igual… es otro acorde que verás más
+                    adelante. De momento, lo puedes tocar con o sin la 5ª: como tú quieras. Al acorde de <b>La</b> le pasa
+                    lo mismo con la 6ª. Puede sonar o no: tú decides.</p>
+                <p>El de <b>Sol</b>, en cambio, es exactamente el mismo acorde, lo toques con un dedo o con dos dedos en
+                    las cuerdas agudas. Prueba y elige. Mi consejo personal: siempre con dos (salvo algunas cosas).</p>
+            </div>
+            <div data-solo="guitarlele">
+                <p>El acorde de <b>Sol</b> suele aparecer con las dos cuerdas más graves mudas (con la «x»). La 5ª puede
+                    sonar sin problema, pero ya no es un Sol tal cual, aunque suena igual… es otro acorde que verás más
+                    adelante. De momento, lo puedes tocar con o sin la 5ª: como tú quieras. Al acorde de <b>Re</b> le pasa
+                    lo mismo con la 6ª. Puede sonar o no: tú decides.</p>
+                <p>El de <b>Do</b>, en cambio, es exactamente el mismo acorde, lo toques con un dedo o con dos dedos en
+                    las cuerdas agudas. Prueba y elige. Mi consejo personal: siempre con dos (salvo algunas cosas).</p>
+            </div>
+            <p data-solo="ukelele">En el ukelele, en estos acordes suenan siempre las cuatro cuerdas: no hay ninguna
+                muda.</p>
+
+            <details class="saber-mas">
+                <summary>Para saber más: cómo está hecho un acorde mayor <span class="nivel b">B</span></summary>
+                <p>Te dejo la estructura general del acorde, que, aunque ahora mismo no la utilices, te puede venir bien
+                    en el futuro. Los acordes mayores son <b>1 – 3 – 5</b>: la nota que da nombre al acorde (1), su
+                    tercera mayor (3) y su quinta (5). Repetidas por las cuerdas las veces que haga falta.</p>
+                <label class="interruptor-intervalos"><input type="checkbox" class="ver-intervalos" data-grupo="mayores">
+                    Ver en los diagramas el 1, el 3 y el 5 en vez de los dedos</label>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="menores">
+            <h2 data-corto="Acordes menores">Acordes menores <span class="nivel b">B</span></h2>
+            <p>Sólo cambia una nota respecto al mayor: la tercera. ¡Pero qué distinto suena! Prueba a tocar
+                <span data-solo="guitarra">La y Lam</span><span data-solo="guitarlele">Re y Rem</span><span
+                data-solo="ukelele">La y Lam</span> seguidos y escucha la diferencia.</p>
+
+            <div class="juego-acordes" data-grupo="menores"></div>
+
+            <p data-solo="guitarra">Y pasa lo mismo que antes: ¿Rem con o sin la 5ª cuerda? ¿Lam con o sin la 6ª? Tú
+                decides. Yo esa cuerda «extra» la toco casi siempre. ¿Y el resto? ¿Dónde están Dom y Solm? Ya vendrán…
+                son acordes algo más complicados de tocar. Algo más, pero tampoco mucho.</p>
+            <p data-solo="guitarlele">Y pasa lo mismo que antes: ¿Solm con o sin la 5ª cuerda? ¿Rem con o sin la 6ª? Tú
+                decides. Yo esa cuerda «extra» la toco casi siempre. ¿Y el resto? ¿Dónde están Fam y Dom? Ya vendrán…
+                son acordes algo más complicados de tocar. Algo más, pero tampoco mucho.</p>
+            <p data-solo="ukelele">¿Y el resto? ¿Dónde están Dom y Solm? Ya vendrán… son acordes algo más complicados de
+                tocar. Algo más, pero tampoco mucho.</p>
+
+            <details class="saber-mas">
+                <summary>Para saber más: cómo está hecho un acorde menor <span class="nivel b">B</span></summary>
+                <p>La estructura es <b>1 – b3 – 5</b>: igual que el mayor, pero con la tercera medio tono más baja
+                    (tercera menor).</p>
+                <label class="interruptor-intervalos"><input type="checkbox" class="ver-intervalos" data-grupo="menores">
+                    Ver en los diagramas el 1, el b3 y el 5 en vez de los dedos</label>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="cambios">
+            <h2 data-corto="Cambios de acorde">Cambios de acorde <span class="nivel b">B</span></h2>
+            <p>Saber poner un acorde está muy bien, pero en una canción hay que <b>cambiar de uno a otro sin parar el
+                ritmo</b>. Al principio cuesta: es normal. Elige dos acordes, pon el metrónomo lento y cambia justo en
+                el primer tiempo del compás (el punto con borde de color). Cuando te salga sin pensar, sube el tempo o
+                cambia más a menudo. Y luego, a por tres.</p>
+
+            <div class="cambios-acordes"></div>
+
+            <p>Un truco: fíjate en qué dedos se quedan en su sitio o casi de un acorde a otro, y muévelos lo menos
+                posible. Y si no te da tiempo, no pasa nada: suelta el acorde un poco antes y deja sonar las cuerdas al
+                aire mientras llegas al siguiente. Más vale llegar a tiempo que llegar perfecto.</p>
+            <p class="enlace-herramienta"><a href="../practica/cambios.html">🔄 Practica los cambios de acorde a pantalla completa</a></p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="lo-basico.html" class="anterior">← Lo básico de tu instrumento</a>
+            <a href="ritmos-1.html" class="siguiente">Ritmos I →</a>
+        </nav>
+
+        <footer>
+            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
+            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
+            Acordes abiertos I · basado en «Guitarra Rítmica I – Acordes básicos» v1.2, pasado a la web en diciembre de 2026.
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/cambios.js"></script>
+    </body>
+
+</html>
