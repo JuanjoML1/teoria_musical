@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Metrónomo · Teoría musical</title>
+        <meta name="description" content="Metrónomo online con compases, acentos, subdivisiones, swing, polirritmos y compases en silencio.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido pagina-herramienta">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Herramientas</p>
+            <h1>Metrónomo</h1>
+        </div>
+
+        <div class="metronomo"></div>
+
+        <section class="apartado ayuda-metronomo">
+            <h3>Cómo se usa</h3>
+            <ul>
+                <li><b>Tempo:</b> con los botones, con la barra o pulsando <b>Tap</b> al ritmo de la canción (cuatro o
+                    cinco toques y lo calcula solo).</li>
+                <li><b>Compás:</b> elige uno de la lista o móntalo tú. En 6/8, 9/8 y 12/8 puedes contar cada corchea o
+                    contar en negras con puntillo (dos, tres o cuatro pulsos, cada uno partido en tres).</li>
+                <li><b>Acentos:</b> pulsa los círculos para cambiar cada pulso. Sirve para marcar el 2 y el 4, para
+                    agrupar un 7/8 como 2+2+3 o como 3+2+2, o para dejar solo el 1.</li>
+                <li><b>Subdivisión:</b> el metrónomo te va marcando las corcheas, tresillos, semicorcheas… Con el swing
+                    puedes ir desde recto hasta tresillo.</li>
+                <li><b>Polirritmo:</b> añade otra capa de golpes repartidos en el compás: 3 contra 4, 2 contra 3,
+                    5 contra 4…</li>
+            </ul>
+
+            <h3>Para practicar el pulso</h3>
+            <p>Lo difícil no es tocar con el metrónomo, sino seguir a tempo cuando no está. Por eso:</p>
+            <ul>
+                <li><b>Suenan X y callan Y compases:</b> el metrónomo se calla unos compases y tienes que seguir tú. Si
+                    cuando vuelve te ha pillado adelantado o atrasado, ya sabes hacia dónde tiras.</li>
+                <li><b>Silencios al azar:</b> se van quitando pulsos sueltos sin avisar. Empieza con poco y ve
+                    subiendo.</li>
+                <li><b>Solo a contratiempo:</b> el clic suena en la «y» y no en el pulso. Intenta sentir el pulso tú
+                    solo.</li>
+                <li>Pon el clic <b>en el 2 y el 4</b> (silencia el 1 y el 3): así lo cuentan en el jazz y en el
+                    funk.</li>
+            </ul>
+
+            <h3>Atajos de teclado</h3>
+            <p><kbd>Espacio</kbd> empieza y para · <kbd>←</kbd> <kbd>→</kbd> tempo ±1 · <kbd>↓</kbd> <kbd>↑</kbd>
+                tempo ±5 · <kbd>T</kbd> tap</p>
+            <p class="nota-tecnica">Tus ajustes se guardan en este navegador. Mientras suena, la pantalla del móvil no
+                se apaga (si el navegador lo permite). Con ⛶ lo pones en pantalla completa, para verlo de lejos.</p>
+        </section>
+
+        <footer>
+            Teoría musical · Juanjo Moreno
+        </footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/metronomo.js"></script>
+    </body>
+
+</html>

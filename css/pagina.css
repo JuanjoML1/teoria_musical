@@ -1697,3 +1697,577 @@ body.instrumento-ukelele .secuencia-acorde .diagrama-sonoro { width: 80%; }
 /* Chuleta: celdas algo más justas para que quepa en el ancho de lectura */
 .apartado .chuleta th,
 .apartado .chuleta td { padding: 0.45em 0.6em; }
+
+/* Practica los ritmos: catálogo de tarjetas con el ritmo dibujado */
+.catalogo-ritmos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 0.6em 0 1em;
+}
+
+.grupo-ritmos {
+    grid-column: 1 / -1;
+    margin: 0.6em 0 0;
+    font-size: 0.8em;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.tarjeta-ritmo {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tarjeta-ritmo:hover { border-color: var(--estribillo); }
+
+.tarjeta-ritmo.activo {
+    border: 2px solid var(--estribillo);
+    background: var(--bg-listas);
+}
+
+.nombre-ritmo { font-weight: bold; }
+
+.compas-ritmo {
+    padding: 0 6px;
+    border-radius: 10px;
+    background: var(--bg-lateral);
+    font-size: 0.75em;
+    align-self: center;
+}
+
+.dibujo-ritmo {
+    grid-column: 1 / -1;
+    font-size: 1.1em;
+    letter-spacing: 0.1em;
+    font-family: monospace;
+}
+
+.dibujo-ritmo .pulso { margin-left: 0.35em; }
+.dibujo-ritmo .sin-tocar { color: var(--acorde-gr); opacity: 0.6; }
+.tarjeta-ritmo.activo .dibujo-ritmo span:not(.sin-tocar) { color: var(--estribillo); }
+
+/* -----------------------------------------------------
+   Metrónomo (herramientas/metronomo.html, metronomo.js)
+   ----------------------------------------------------- */
+.metronomo {
+    max-width: 760px;
+    margin: 1.5em auto 1em;
+}
+
+.met-pantalla {
+    padding: 1em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 12px;
+    background: var(--bg-listas);
+    text-align: center;
+    transition: opacity 0.2s;
+}
+
+/* Pulsos del compás */
+.met-pulsos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 0.6em;
+}
+
+.metronomo [hidden] { display: none !important; }
+
+.met-pulso {
+    display: grid;
+    grid-template-rows: 58px auto;
+    justify-items: center;
+    align-items: center;
+    gap: 2px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.met-circulo {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--estribillo);
+    border-radius: 50%;
+    font-weight: bold;
+    transition: background 0.05s, transform 0.05s;
+}
+
+.met-pulso[data-nivel="acento"] .met-circulo {
+    width: 54px;
+    height: 54px;
+    border-width: 4px;
+    border-color: var(--acorde-gr);
+}
+
+.met-pulso[data-nivel="suave"] .met-circulo {
+    width: 38px;
+    height: 38px;
+    border-style: dashed;
+    opacity: 0.75;
+}
+
+.met-pulso[data-nivel="silencio"] .met-circulo {
+    width: 34px;
+    height: 34px;
+    border-color: var(--linea-clara);
+    color: var(--linea-clara);
+    text-decoration: line-through;
+}
+
+.met-pulso.activa .met-circulo {
+    background: var(--estribillo);
+    color: var(--bg);
+    transform: scale(1.08);
+}
+
+.met-pulso.activa[data-nivel="acento"] .met-circulo { background: var(--acorde-gr); }
+.met-pulso.activa[data-nivel="silencio"] .met-circulo { background: var(--linea-clara); }
+
+.met-subpuntos {
+    display: flex;
+    gap: 3px;
+    min-height: 7px;
+}
+
+.met-subpuntos i,
+.met-poli-fila i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--linea-clara);
+    opacity: 0.6;
+}
+
+.met-subpuntos i.activa {
+    background: var(--puente);
+    opacity: 1;
+}
+
+.met-poli-fila {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 0.6em;
+}
+
+.met-poli-fila i {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+}
+
+.met-poli-fila i.activa {
+    background: var(--puente);
+    opacity: 1;
+}
+
+/* Tempo */
+.met-centro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.met-tempo {
+    display: flex;
+    flex-direction: column;
+    min-width: 7.5em;
+}
+
+.met-bpm {
+    font-size: 4em;
+    font-weight: bold;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.met-unidad {
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.met-aire {
+    font-style: italic;
+}
+
+.met-paso,
+.met-mini,
+.met-tap,
+.met-completa,
+.met-guardar,
+.met-exportar,
+.met-importar {
+    min-width: 2.6em;
+    padding: 0.4em 0.5em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+}
+
+.met-paso:hover,
+.met-mini:hover,
+.met-tap:hover,
+.met-completa:hover,
+.met-guardar:hover,
+.met-exportar:hover,
+.met-importar:hover { background: var(--hover-lista); }
+
+.met-deslizador {
+    width: 100%;
+    margin: 0.8em 0 0.5em;
+    accent-color: var(--estribillo);
+}
+
+.met-botones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2em;
+}
+
+.met-play {
+    width: 72px;
+    height: 72px;
+    border: none;
+    border-radius: 50%;
+    background: var(--estribillo);
+    color: var(--bg);
+    font-size: 1.8em;
+    cursor: pointer;
+}
+
+.met-tap {
+    min-width: 4.5em;
+    padding: 0.6em 0.8em;
+    font-weight: bold;
+}
+
+.met-tap.pulsado { animation: met-tap 0.15s; }
+@keyframes met-tap { from { background: var(--puente); } }
+
+.met-completa { font-size: 1.2em; }
+
+.met-estado {
+    min-height: 1.4em;
+    margin: 0.7em 0 0;
+    font-size: 0.9em;
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+}
+
+.met-pantalla.callando .met-pulsos,
+.met-pantalla.callando .met-poli-fila { opacity: 0.3; }
+
+/* Ajustes */
+.met-ajustes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 0.8em;
+    margin-top: 0.8em;
+}
+
+.met-grupo {
+    margin: 0;
+    padding: 0.6em 0.9em 0.8em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.met-grupo.met-ancho { grid-column: 1 / -1; }
+
+.met-grupo.met-practica {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    column-gap: 1.5em;
+}
+
+.met-grupo legend {
+    padding: 0 0.3em;
+    font-weight: bold;
+}
+
+.met-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0.45em 0;
+}
+
+.met-fila input[type=range] {
+    flex: 1;
+    min-width: 100px;
+    accent-color: var(--estribillo);
+}
+
+.met-fila input[type=number] {
+    flex: none;
+    width: 3.4em !important;
+    max-width: 3.4em;
+    padding: 0.2em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+}
+
+.met-fila input[type=text] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.35em 0.5em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+}
+
+.met-num {
+    min-width: 1.6em;
+    font-size: 1.4em;
+    font-weight: bold;
+    text-align: center;
+}
+
+.met-barra {
+    font-size: 1.4em;
+    opacity: 0.6;
+}
+
+.met-dens,
+.met-segmentos {
+    display: inline-flex;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.met-dens button,
+.met-segmentos button {
+    padding: 0.35em 0.7em;
+    border: none;
+    border-left: 1px solid var(--linea-clara);
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+}
+
+.met-dens button:first-child,
+.met-segmentos button:first-child { border-left: none; }
+
+.met-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 0.45em 0;
+}
+
+.met-chip {
+    padding: 0.3em 0.7em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.92em;
+    cursor: pointer;
+}
+
+.met-dens button.activo,
+.met-segmentos button.activo,
+.met-chip.activo,
+.met-sub.activo {
+    background: var(--estribillo);
+    border-color: var(--estribillo);
+    color: var(--bg);
+}
+
+/* Subdivisiones con su dibujito */
+.met-subs-opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 5px;
+    margin: 0.3em 0 0.5em;
+}
+
+.met-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0.45em 0.5em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.85em;
+    text-align: left;
+    cursor: pointer;
+}
+
+.met-dibujo {
+    position: relative;
+    height: 10px;
+    margin: 0 8px 0 4px;
+    border-bottom: 1px solid currentColor;
+    opacity: 0.85;
+}
+
+.met-dibujo i {
+    position: absolute;
+    top: 1px;
+    width: 7px;
+    height: 7px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.met-dibujo i.fuerte {
+    top: -1px;
+    width: 10px;
+    height: 10px;
+    margin-left: -4px;
+}
+
+.met-dibujo i.hueco {
+    background: none;
+    border: 1px solid currentColor;
+}
+
+.met-pista {
+    margin: 0.4em 0;
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.met-enlace {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--estribillo);
+    font: inherit;
+    font-size: 0.88em;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.met-memorias {
+    margin: 0.4em 0;
+    padding: 0;
+    list-style: none;
+}
+
+.met-memorias li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    border-bottom: 1px solid var(--linea-clara);
+}
+
+.met-memorias li small {
+    margin-left: auto;
+    opacity: 0.6;
+}
+
+.met-cargar,
+.met-borrar {
+    padding: 0.2em 0.3em;
+    border: none;
+    background: none;
+    color: var(--texto);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.met-cargar:hover { text-decoration: underline; }
+.met-borrar { opacity: 0.5; }
+.met-borrar:hover { opacity: 1; color: var(--acorde-gr); }
+.met-vacio { opacity: 0.6; font-size: 0.9em; }
+.met-mensaje { font-size: 0.88em; opacity: 0.8; }
+
+/* Destello: toda la pantalla se ilumina un instante */
+.met-destello {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--estribillo);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.met-destello.on { animation: met-destello 0.18s ease-out; }
+.met-destello.on.fuerte { background: var(--acorde-gr); }
+
+@keyframes met-destello {
+    from { opacity: 0.35; }
+    to { opacity: 0; }
+}
+
+/* Pantalla completa: solo la parte de arriba, en grande */
+.metronomo:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: none;
+    margin: 0;
+    padding: 2em;
+    background: var(--bg);
+    color: var(--texto);
+    overflow: auto;
+}
+
+.metronomo:fullscreen .met-ajustes { display: none; }
+.metronomo:fullscreen .met-pantalla { border: none; background: none; font-size: 1.6em; }
+.metronomo:fullscreen .met-circulo { transform: scale(1.4); margin: 0.5em; }
+.metronomo:fullscreen .met-pulso.activa .met-circulo { transform: scale(1.55); }
+
+.ayuda-metronomo {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.ayuda-metronomo kbd {
+    padding: 0.05em 0.4em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+    .met-bpm { font-size: 3.2em; }
+    .met-tempo { min-width: 5.5em; }
+    .met-paso { min-width: 2.3em; padding: 0.4em 0.3em; }
+    .met-circulo { width: 40px; height: 40px; }
+    .met-pulso[data-nivel="acento"] .met-circulo { width: 46px; height: 46px; }
+    .met-ajustes { grid-template-columns: 1fr; }
+}

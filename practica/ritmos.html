@@ -54,25 +54,27 @@
             <p class="lema">Elige un ritmo, dale al ▶ y toca a la vez.</p>
             <p>Puedes cambiar el acorde y el tempo, y cambiar de acorde en cada compás. Con los botones de «Acordes
                 de» eliges qué acordes salen en la lista: abiertos, con cejilla o de séptima. Los ritmos están explicados en
-                <a href="../instrumento/ritmos-1.html">Ritmos I</a>.</p>
+                <a href="../instrumento/ritmos-1.html">Ritmos I</a>.
+            </p>
         </div>
 
         <section class="apartado" id="practica">
             <h2 data-corto="Ritmos">Ritmos</h2>
-            <div class="elegir-ritmo" role="group" aria-label="Ritmo">
-                <button type="button" data-patron="D·D·D·D·">Uno por tiempo</button>
-                <button type="button" data-patron="DUDUDUDU">Abajo y arriba</button>
-                <button type="button" data-patron="DUxUDUxU">Saltando dos</button>
-                <button type="button" data-patron="DoDUxUDU" class="activo">EL RITMO</button>
-                <button type="button" data-patron="G·D·G·D·">Graves y todas</button>
-                <button type="button" data-patron="G·M·A·AUG·M·A·A·">Graves, medias y agudas</button>
-                <button type="button" data-patron="DoxUDUDU">Saltando el 2</button>
-                <button type="button" data-patron="DoDUDU" data-compas="3">Vals (3/4)</button>
+            <!-- Catálogo de ritmos: cada tarjeta, con su dibujo. Para añadir uno, copia una línea
+                 (data-patron como en js/rasgueos.js; data-compas="3" o "6/8" si no es 4/4) -->
+            <div class="catalogo-ritmos">
+                <p class="grupo-ritmos">Cuatro por cuatro</p>
+                <button type="button" class="tarjeta-ritmo" data-patron="DUDUDUDU">Continuo</button>
+                <button type="button" class="tarjeta-ritmo" data-patron="DUxUDUxU">Saltando dos</button>
+                <button type="button" class="tarjeta-ritmo activo" data-patron="DoDUxUDU">EL RITMO</button>
+                <button type="button" class="tarjeta-ritmo" data-patron="DoxUDUDU">Saltando el 2</button>
+                <p class="grupo-ritmos">En tres</p>
+                <button type="button" class="tarjeta-ritmo" data-patron="DoDUDU" data-compas="3">Vals (1)</button>
+                <button type="button" class="tarjeta-ritmo" data-patron="DDUDDU" data-compas="6/8">Balada</button>
             </div>
             <p class="elegir-cambio"><label><input type="checkbox" class="con-cambio"> Cambiar de acorde en cada compás</label></p>
             <div class="rasgueo" id="ritmo-practica" data-patron="DoDUxUDU" data-avanzado data-tempo="70"></div>
-            <p class="nota-tabla">Las flechas de línea discontinua roja son golpes en los que la mano pasa sin tocar. En las
-                flechas, la parte de arriba son las cuerdas graves y la punta, las agudas.</p>
+            <p class="nota-tabla">Las flechas de línea discontinua roja son golpes en los que la mano pasa sin tocar.</p>
         </section>
 
         <nav class="anterior-siguiente" aria-label="Navegación">
@@ -98,7 +100,17 @@
             // Elegir ritmo y cambio de acorde: se reconstruye el reproductor
             document.addEventListener("DOMContentLoaded", () => {
                 const caja = document.getElementById("ritmo-practica");
-                const botones = document.querySelectorAll(".elegir-ritmo button");
+                const botones = document.querySelectorAll(".tarjeta-ritmo");
+                // Cada tarjeta: nombre, compás y el ritmo dibujado en pequeño (↓ ↑, y un punto donde no se toca)
+                botones.forEach(b => {
+                    const compas = b.dataset.compas === "6/8" ? "6/8" : (b.dataset.compas === "3" ? "3/4" : "4/4");
+                    const porPulso = compas === "6/8" ? 3 : 2;
+                    const simbolo = { D: "↓", U: "↑", x: "·", o: "·", "·": "·" };
+                    const dibujo = [...b.dataset.patron].map((g, k) =>
+                        `<span class="${k && k % porPulso === 0 ? "pulso" : ""}">${simbolo[g] || g}</span>`).join("");
+                    b.innerHTML = `<span class="nombre-ritmo">${b.textContent}</span><span class="compas-ritmo">${compas}</span>
+                        <span class="dibujo-ritmo">${dibujo}</span>`;
+                });
                 const cambio = document.querySelector(".con-cambio");
                 function rehacer() {
                     caja.toggleAttribute("data-cambio", cambio.checked);
@@ -107,6 +119,7 @@
                 botones.forEach(b => b.addEventListener("click", () => {
                     botones.forEach(x => x.classList.toggle("activo", x === b));
                     caja.dataset.patron = b.dataset.patron;
+                    caja.dataset.tempo = b.dataset.compas === "6/8" ? 50 : 70;
                     if (b.dataset.compas) caja.dataset.compas = b.dataset.compas;
                     else delete caja.dataset.compas;
                     rehacer();

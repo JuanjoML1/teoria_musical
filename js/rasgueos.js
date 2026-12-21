@@ -7,6 +7,8 @@
    data-patron: un compás, de 8 en 8 (cada tiempo y su «y»).
    Si hay más de 8, son varios compases.
    data-compas="3": compás de 3/4 (de 6 en 6); por defecto, 4/4.
+   data-compas="6/8": de 6 en 6 corcheas, contadas 1 2 3 4 5 6 (fuertes
+   el 1 y el 4); el tempo es de negras con puntillo (el 1 y el 4).
      D  abajo, todas las cuerdas      U  arriba
      G  abajo, solo las graves        M  abajo, las de en medio
      A  abajo, solo las agudas
@@ -97,9 +99,11 @@
 
     function crear(caja) {
         const patronBase = caja.dataset.patron.replace(/\s/g, "");
-        const tiempos = Number(caja.dataset.compas) || 4;      // tiempos por compás
-        const porCompas = tiempos * 2;                          // corcheas por compás
-        const NUMEROS = Array.from({ length: porCompas }, (_, k) => k % 2 ? "&" : String(k / 2 + 1));
+        const compuesto = caja.dataset.compas === "6/8";       // 6/8: dos pulsos de tres corcheas
+        const tiempos = compuesto ? 2 : (Number(caja.dataset.compas) || 4);
+        const porCompas = compuesto ? 6 : tiempos * 2;          // corcheas por compás
+        const NUMEROS = Array.from({ length: porCompas }, (_, k) => compuesto ? String(k + 1) : (k % 2 ? "&" : String(k / 2 + 1)));
+        const esFuerte = k => compuesto ? k % 3 === 0 : k % 2 === 0;   // dónde va el pulso
         const compasesBase = Math.ceil(patronBase.length / porCompas);
         const repetir = Number(caja.dataset.repetir) || Math.max(1, Math.ceil(2 / compasesBase));
         const patron = [...patronBase.repeat(repetir)];
@@ -150,7 +154,7 @@
                 rejilla.appendChild(bloque);
             }
             const celda = document.createElement("div");
-            celda.className = "rasgueo-celda" + (i % 2 ? " y" : "");
+            celda.className = "rasgueo-celda" + (esFuerte(i % porCompas) ? "" : " y");
             celda.appendChild(flecha(patron[i]));
             if (editable) {
                 celda.classList.add("editable");
@@ -201,11 +205,11 @@
 
         function programar() {
             const ctx = contextoAudio;
-            const porCorchea = 30 / Number(tempo.value);
+            const porCorchea = (compuesto ? 20 : 30) / Number(tempo.value);   // 6/8: el pulso dura tres corcheas
             while (proximo < ctx.currentTime + 0.12) {
                 const p = paso % patron.length;
                 const cuando = proximo;
-                if (metronomo.checked && p % 2 === 0) clic(cuando, p % porCompas === 0);
+                if (metronomo.checked && esFuerte(p % porCompas)) clic(cuando, p % porCompas === 0);
                 const golpe = patron[p];
                 const compas = Math.floor(paso / porCompas);
                 const entrada = acordesDe(instrumento).find(e => e.acorde === selects[cambio ? compas % 2 : 0].value);
