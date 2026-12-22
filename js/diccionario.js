@@ -7,6 +7,7 @@
 
 const GRUPOS_TIPO = [
     ["Básicos", ["", "m", "7", "m7", "maj7", "sus2", "sus4", "add9", "5", "6", "m6", "dim", "aug"]],
+    ["Tríadas avanzadas", ["(lyd)", "(phr)", "(loc)", "(b5)"]],
     ["Séptimas", ["mmaj7", "m7b5", "dim7", "7sus4", "7sus2", "maj7(#5)"]],
     ["Extendidos", ["madd9", "add11", "6add9", "9", "m9", "maj9", "mmaj9", "11", "13", "13(9)", "maj13",
         "add9(#11)", "maj7(#11)", "7add6", "13sus4", "13sus4(9)"]],
@@ -16,16 +17,33 @@ const GRUPOS_TIPO = [
         "9(b5)", "7(b9/13)", "7(#5/9)", "7(#11)", "aug(add9)", "aug(add#9)"]]
 ];
 
+// En el diccionario de arpegios, los tipos van por familias, como en «El universo de los arpegios»
+const GRUPOS_TIPO_ARPEGIOS = [
+    ["Mayores", ["", "6", "maj7", "6add9", "add9", "maj9", "maj7(b5)", "maj9(#11)", "maj9(#11/13)"]],
+    ["Aumentados", ["aug", "aug(addb9)", "aug(add9)", "maj7(#5)"]],
+    ["Menores", ["m", "m6", "m7", "mmaj7", "m(b6)", "madd9", "m9", "m11", "m11(b13)", "m13"]],
+    ["Disminuidos", ["dim", "m7b5", "dim7"]],
+    ["Dominantes sin alterar", ["7", "9", "11", "7(b5)", "9(11/13)", "9(#11/13)"]],
+    ["Dominantes alterados", ["7(#5)", "7(b9)", "7(#5/b9)", "9(#11)", "7(#5/9)", "7(b9/13)"]],
+    ["Suspendidos", ["sus2", "sus4", "7sus4"]],
+    ["Tríadas avanzadas", ["(lyd)", "(phr)", "(loc)", "(b5)"]]
+];
+
 const TITULO_GRUPO = {
     principal: ["Posiciones de siempre", "Las de los apuntes de Rítmica I: abiertas, con cejilla y con bajo."],
     cejilla: ["Con cejilla", "Acordes abiertos subidos con cejilla: Mimcej2 (Emcej2) es la forma de Mim con la cejilla en el traste 2."],
     movil: ["Formas móviles", "Se mueven por el mástil: la misma forma vale para cualquier tónica."],
     triada: ["Tríadas", "El acorde en solo tres cuerdas: en estado fundamental y en sus inversiones, por juegos de cuerdas."],
     inversion: ["Inversiones", "El acorde completo en cuatro cuerdas, con otra nota en el bajo."],
-    calculada: ["Posiciones calculadas", "No están en los apuntes: las calcula el motor. Revísalas antes de usarlas en clase."]
+    instrumento: ["Posiciones", "Las más cómodas cerca de la cejuela, calculadas para tu instrumento."],
+    bajo: ["Acordes en el bajo", "La nota más grave es siempre la del bajo del acorde."],
+    calculada: ["Otras posiciones", "Más formas de tocar este acorde."]
 };
 
 let acordeActual = null;
+// La misma página sirve de diccionario de arpegios (arpegios.html, con body[data-diccionario="arpegios"])
+const MODO_ARPEGIOS = document.body && document.body.dataset.diccionario === "arpegios";
+const NOMBRE_DICCIONARIO = MODO_ARPEGIOS ? "Diccionario de arpegios" : "Diccionario de acordes";
 let listaActual = [];
 
 /* -----------------------------------------------------
@@ -48,15 +66,13 @@ function crearControles() {
     }
 
     const sel = document.getElementById("selector-tipo");
-    const disponibles = tiposDisponibles();
-    GRUPOS_TIPO.forEach(([titulo, tipos]) => {
+    (MODO_ARPEGIOS ? GRUPOS_TIPO_ARPEGIOS : GRUPOS_TIPO).forEach(([titulo, tipos]) => {
         const g = document.createElement("optgroup");
         g.label = titulo;
         tipos.filter(t => TIPOS[t]).forEach(t => {
             const o = document.createElement("option");
             o.value = t;
-            o.textContent = (t === "" ? "mayor" : t) + (t !== "" ? " · " + TIPOS[t].nombre : "") +
-                (disponibles.has(t) ? "" : " (calculado)");
+            o.textContent = (t === "" ? "mayor" : t) + (t !== "" ? " · " + TIPOS[t].nombre : "");
             g.appendChild(o);
         });
         sel.appendChild(g);
@@ -78,6 +94,22 @@ function mensaje(texto) {
     document.getElementById("mensaje").textContent = texto || "";
 }
 
+/* Escribe cada nota del acorde con la letra que le toca por su intervalo:
+   la quinta disminuida de Sol es Reb (no Do#) y la tercera de Re#m es Fa#. */
+const LETRAS = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"];
+const PC_LETRA = [0, 2, 4, 5, 7, 9, 11];
+function deletrear(raizNombre, raizPc, semitonos, intervalo) {
+    const letraRaiz = LETRAS.findIndex(l => raizNombre.startsWith(l));
+    const grado = Number((intervalo.match(/\d+/) || ["1"])[0]);
+    if (letraRaiz < 0 || !grado) return nombreNota(raizPc + semitonos);
+    const letra = (letraRaiz + ((grado - 1) % 7)) % 7;
+    const pc = ((raizPc + semitonos) % 12 + 12) % 12;
+    let dif = ((pc - PC_LETRA[letra]) % 12 + 12) % 12;
+    if (dif > 6) dif -= 12;
+    if (Math.abs(dif) > 2) return nombreNota(pc);
+    return LETRAS[letra] + (dif > 0 ? "#".repeat(dif) : "b".repeat(-dif));
+}
+
 /* -----------------------------------------------------
    Mostrar un acorde
    ----------------------------------------------------- */
@@ -97,11 +129,19 @@ function mostrar(acorde, { desdeBuscador = false } = {}) {
     const ingles = escribirCifrado(acorde, "ingles");
     if (!desdeBuscador) document.getElementById("buscador").value = latino;
     history.replaceState(null, "", "#" + encodeURIComponent(latino));
-    document.title = latino + " · Diccionario de acordes";
+    // Enlace al mismo acorde en el otro diccionario (acordes ⇄ arpegios)
+    const otro = document.getElementById("ir-otro-diccionario");
+    if (otro) {
+        otro.href = (MODO_ARPEGIOS ? "acordes.html#" : "arpegios.html#") + encodeURIComponent(latino);
+        otro.textContent = MODO_ARPEGIOS ? "📕 Acorde" : "📗 Arpegio";
+        otro.title = MODO_ARPEGIOS ? `Posiciones del acorde ${latino}` : `Arpegio de ${latino}`;
+    }
+    document.title = latino + " · " + NOMBRE_DICCIONARIO;
 
     // Resumen
     const t = TIPOS[acorde.tipo];
-    const notas = t.i.map(i => nombreNota(acorde.raiz + i, "latino", acorde.bemol ?? null));
+    const raizNombre = nombreNota(acorde.raiz, "latino", acorde.bemol ?? null);
+    const notas = t.i.map(i => deletrear(raizNombre, acorde.raiz, i, nombreIntervalo(i, acorde.tipo)));
     document.getElementById("resumen").classList.remove("oculto");
     document.getElementById("resumen-nombre").innerHTML =
         `${latino} <span class="cifra-en">${ingles}</span>`;
@@ -111,13 +151,18 @@ function mostrar(acorde, { desdeBuscador = false } = {}) {
     document.getElementById("resumen-formula").innerHTML = t.i.map((i, k) =>
         `<span class="nota-formula${i === 0 ? " raiz" : ""}"><b>${nombreIntervalo(i, acorde.tipo)}</b>${notas[k]}</span>`).join("");
 
-    // Posiciones
+    // Posiciones (el bajo no toca acordes)
+    if (MODO_ARPEGIOS) {
+        listaActual = [];
+        pintarArpegios(acorde, document.getElementById("resultados"), instrumento, nivel);
+        return;
+    }
     listaActual = posiciones(acorde, instrumento);
     const cont = document.getElementById("resultados");
     cont.replaceChildren();
     if (!listaActual.length) {
         mensaje(instrumento === "ukelele"
-            ? "En cuatro cuerdas no caben todas las notas esenciales de este acorde. Prueba en guitarra o guitarlele."
+            ? "En cuatro cuerdas no caben todas las notas esenciales de este acorde. Prueba en guitarra o guitalele."
             : "No hay posiciones para este acorde en este instrumento (todavía).");
         return;
     }
@@ -125,11 +170,11 @@ function mostrar(acorde, { desdeBuscador = false } = {}) {
 
     const grupos = {};
     listaActual.forEach(p => (grupos[p.grupo || "movil"] ||= []).push(p));
-    ["principal", "cejilla", "movil", "triada", "inversion", "calculada"].forEach(g => {
+    ["instrumento", "principal", "cejilla", "movil", "triada", "inversion", "bajo", "calculada"].forEach(g => {
         if (!grupos[g]) return;
         const det = document.createElement("details");
         det.className = "grupo-posiciones";
-        det.open = g === "principal" || g === "cejilla" || g === "movil" || nivel === "aprendiz" || !grupos.principal && !grupos.movil;
+        det.open = g === "principal" || g === "bajo" || g === "instrumento" || g === "cejilla" || g === "movil" || nivel === "aprendiz" || !grupos.principal && !grupos.movil;
         det.innerHTML = `<summary><h3>${TITULO_GRUPO[g][0]} <span class="cuenta">${grupos[g].length}</span></h3></summary>` +
             `<p class="explica">${TITULO_GRUPO[g][1]}</p>`;
         if (g === "inversion" || g === "triada") {
@@ -228,7 +273,8 @@ function tarjetaPosicion(p, acorde, instrumento, modo) {
 document.addEventListener("DOMContentLoaded", () => {
     crearControles();
     document.getElementById("btn-escuchar").addEventListener("click", () => {
-        if (listaActual[0]) tocarPosicion(listaActual[0], preferenciaActual("instrumento"));
+        if (MODO_ARPEGIOS) tocarArpegioActual();
+        else if (listaActual[0]) tocarPosicion(listaActual[0], preferenciaActual("instrumento"));
     });
     const inicial = leerCifrado(decodeURIComponent(location.hash.slice(1))) || leerCifrado("Do");
     mostrar(inicial);

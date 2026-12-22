@@ -106,7 +106,11 @@
 
     // Qué notas suenan en cada golpe
     function notasGolpe(golpe, entrada, instrumento) {
-        const pos = posicionAbierta(entrada);
+        if (instrumento === "bajo") {           // el bajo toca su nota del bajo en cada golpe
+            const p = posicionBajo(entrada);
+            return p.trastes.map((t, c) => t < 0 ? null : INSTRUMENTOS.bajo.afinacion[c] + t).filter(n => n !== null);
+        }
+        const pos = posicionPara(entrada, instrumento);
         const afin = INSTRUMENTOS[instrumento].afinacion;
         let notas = pos.trastes.map((t, c) => t < 0 ? null : afin[c] + t).filter(n => n !== null);
         if (golpe === "B" || golpe === "b") {
@@ -271,10 +275,19 @@
         function rellenar() {
             instrumento = instrumentoActual();
             const lista = acordesDe(instrumento);
+            const porGrupo = typeof acordesPorGrupo === "function" ? acordesPorGrupo(instrumento, grupos) : [{ lista }];
             const def = POR_DEFECTO[instrumento] || [];
             selects.forEach((s, k) => {
                 const antes = s.value;
-                s.replaceChildren(...lista.map(e => new Option(nombreAbierto(e).lat, e.acorde)));
+                // con varios grupos activos, las opciones van agrupadas (Abiertos, Con cejilla…)
+                s.replaceChildren(...(porGrupo.length > 1
+                    ? porGrupo.map(g => {
+                        const og = document.createElement("optgroup");
+                        og.label = g.nombre;
+                        og.append(...g.lista.map(e => new Option(nombreAbierto(e).lat, e.acorde)));
+                        return og;
+                    })
+                    : lista.map(e => new Option(nombreAbierto(e).lat, e.acorde))));
                 const valido = v => v && lista.some(e => e.acorde === v);
                 s.value = valido(antes) ? antes : (valido(def[k]) ? def[k] : lista[k % lista.length].acorde);
             });

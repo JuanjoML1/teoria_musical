@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Acordes de dominante I · Teoría musical</title>
-        <meta name="description" content="Los acordes de séptima (de dominante) en guitarra, ukelele y guitarlele.">
+        <meta name="description" content="Los acordes de séptima (de dominante) en guitarra, ukelele y guitalele.">
         <link rel="stylesheet" href="../css/colores.css">
         <link rel="stylesheet" href="../css/estilo.css">
         <link rel="stylesheet" href="../css/estilo-texto.css">
@@ -26,11 +26,11 @@
         </header>
 
         <div id="barra-fija">
-            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
             <h1>Acordes de dominante I</h1>
         </div>
 
-        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
         <div id="instrumento-lateral" role="group" aria-label="Instrumento">
             <p class="menu-titulo">Instrumento</p>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
@@ -42,7 +42,7 @@
                 <small>Sol Do Mi La</small>
             </button>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
-                <span>L · Guitarlele</span>
+                <span>E · Guitalele</span>
                 <small>La Re Sol Do Mi La</small>
             </button>
         </div>
@@ -54,8 +54,9 @@
             <p class="lema">Vamos a empezar a tocar ahora acordes que no suenan bien.</p>
             <p>O por lo menos, que no suenan estables, porque bien suenan, desde luego. Son algo así como cuando sacas la
                 guitarra en casa y los que tienes alrededor te miran: la tensión se nota, está ahí.</p>
-            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b> y <b>guitarlele</b>: elige el tuyo con
-                el botón <b>G</b>/<b>U</b>/<b>L</b> y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b>, <b>laúd</b> y
+                <b>mando/bouzuki</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>,
+                <b>M</b>…) y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
         </div>
 
         <!-- =============================================== -->
@@ -76,6 +77,12 @@
                 La7cej1 y Re7cej2, al igual que pasaba con los acordes mayores.</p>
             <p class="nota-tabla" data-solo="ukelele">* Como te habrás dado cuenta, Si7 lo puedes tocar como La7cej2, al
                 igual que pasaba con los acordes mayores. Y Re7, como Do7cej2.</p>
+            <p class="nota-tabla" data-solo="laud">* Compara el Re con el Re7: la única diferencia es la 3ª cuerda, que baja
+                del traste 3 al 1. Y el Fa7 lleva una cejilla en el traste 3, desde la 4ª hasta la 1ª. Es la primera
+                cejilla de verdad que te encuentras: si se te resiste, déjalo para cuando llegues a las cejillas.</p>
+            <p class="nota-tabla" data-solo="mandolina bouzuki">* Fíjate en lo poco que cambian respecto a los mayores: de Sol a Sol7,
+                de Re a Re7 o de Mi a Mi7 solo se mueve, se quita o se pone un dedo. Esa nota que cambia es la
+                séptima.</p>
 
             <details class="saber-mas">
                 <summary>Para saber más: cómo está hecho un acorde de séptima <span class="nivel b">B</span></summary>
@@ -88,24 +95,22 @@
 
         <nav class="anterior-siguiente" aria-label="Navegación entre temas">
             <a href="cejilla-1.html" class="anterior">← Acordes con cejilla I</a>
-            <a href="cejilla-2.html" class="siguiente">Acordes con cejilla II →</a>
+            <a href="menores-7.html" class="siguiente">Acordes menores de séptima →</a>
         </nav>
 
-        <footer>
-            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
-            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
-            Acordes de dominante I · basado en «Guitarra Rítmica I – Acordes básicos» v1.2, pasado a la web en diciembre de 2026.
-        </footer>
+        <footer></footer>
 
         <script src="../js/barra_lateral.js"></script>
         <script src="../js/preferencias.js"></script>
         <script src="../datos/acordes-guitarra.js"></script>
         <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
         <script src="../js/motor-acordes.js"></script>
         <script src="../js/diagrama.js"></script>
         <script src="../js/sonido.js"></script>
         <script src="../js/pagina.js"></script>
         <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/pie.js"></script>
     </body>
 
 </html>

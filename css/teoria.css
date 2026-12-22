@@ -19,6 +19,10 @@ body.dark {
     --nivel-a: #ff6b7f;
 }
 
+/* Enlaces: el mismo color antes y después de pincharlos (nada de morado).
+   :where() no pesa nada, así que los enlaces con color propio (tarjetas, menús...) lo conservan. */
+:where(a:link), :where(a:visited) { color: var(--estribillo); }
+
 /* -----------------------------------------------------
    Cabecera
    ----------------------------------------------------- */
@@ -151,10 +155,15 @@ body.dark .diagrama .etiqueta { fill: #121212; }
 #bloque-entiende  { order: 3; }
 #bloque-historia  { order: 4; }   /* siempre debajo de Toca y Entiende */
 #bloque-instrumentos { order: 5; }
-#bloque-herramientas { order: 6; }
-#bloque-rutas     { order: 7; }
+#bloque-diccionarios { order: 6; }
+#bloque-herramientas { order: 7; }
+#bloque-rutas     { order: 8; }
+#bloque-fuentes   { order: 9; }
 
 body.nivel-aprendiz #bloque-entiende { order: 0; }
+
+/* Que el menú ☰ no deje el bloque debajo de la barra fija */
+.bloque { scroll-margin-top: calc(var(--barra-h) - 8px); }
 
 .bloque h2 {
     margin: 1.2em 0 0.2em;
@@ -271,6 +280,13 @@ footer {
     text-align: center;
     opacity: 0.7;
 }
+footer p { margin: 0.35em 0; }
+footer a { color: inherit; }
+.pie-autoria { font-size: 0.9em; }
+
+/* Bibliografía */
+.bibliografia li { margin: 0.5em 0; }
+.pendiente { font-style: italic; opacity: 0.6; }
 
 /* -----------------------------------------------------
    Móvil (≤ 768 px): mismo corte que los cancioneros
@@ -342,9 +358,27 @@ footer {
     max-width: 600px;
 }
 
-/* En el diccionario la cabecera no se queda fija: ocuparía media pantalla */
+/* En los diccionarios, el buscador, las tónicas y el tipo se quedan fijos al bajar
+   (en el móvil, más compactos para que no ocupen media pantalla) */
 .pagina-diccionario #barra-fija {
-    position: static;
+    position: sticky;
+}
+.pagina-diccionario .selector-raiz { justify-content: center; }
+.pagina-diccionario .fila-tipo { justify-content: center; }
+
+@media (max-width: 768px) {
+    .pagina-diccionario #barra-fija { padding: 6px 10px; }
+    .pagina-diccionario #barra-fija h1 { font-size: 1.25em; margin: 0 0 0.25em; text-align: center; }
+    .pagina-diccionario #buscador { padding: 6px 8px; }
+    .pagina-diccionario .selector-raiz {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 3px;
+        margin: 0.4em 0 0.3em;
+    }
+    .pagina-diccionario .selector-raiz button { min-width: 0; padding: 2px 0; font-size: 0.9em; }
+    .pagina-diccionario .selector-raiz button .alt { font-size: 0.68em; }
+    .pagina-diccionario .fila-tipo select { padding: 3px 6px; }
 }
 
 /* Resumen del acorde */
@@ -361,6 +395,20 @@ footer {
     align-items: center;
     gap: 0.8em;
 }
+
+/* Enlace al mismo acorde en el otro diccionario (acordes ⇄ arpegios) */
+.ir-otro-diccionario {
+    margin-left: auto;
+    padding: 0.35em 0.8em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 16px;
+    background: var(--bg);
+    color: var(--texto);
+    font-size: 0.9em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.ir-otro-diccionario:hover { background: var(--hover-lista); }
 
 .resumen h2 {
     margin: 0;
@@ -577,7 +625,7 @@ footer {
 
 /* Enlaces del texto en modo oscuro: el azul oscuro por defecto apenas se ve */
 body.dark a:not(.tarjeta):not(.btn-indice):not(.anterior):not(.siguiente) { color: var(--estribillo); }
-body.dark a:not(.tarjeta):not(.btn-indice):not(.anterior):not(.siguiente):visited { color: #b89cff; }
+body.dark a:not(.tarjeta):not(.btn-indice):not(.anterior):not(.siguiente):visited { color: var(--estribillo); }
 
 /* Tarjeta que lleva a una página con más contenido (p. ej., «Toda la teoría») */
 .tarjeta-destacada {
@@ -592,3 +640,189 @@ a.tarjeta:visited {
     color: inherit;
     text-decoration: none;
 }
+
+
+/* Diccionario de arpegios: mapa del mástil con las notas del acorde */
+.botones-mapa { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0.3em 0 0.6em; }
+.botones-mapa button {
+    padding: 0.35em 0.8em; border: 1px solid var(--linea-clara); border-radius: 16px;
+    background: var(--bg-listas); color: var(--texto); font: inherit; font-size: 0.9em; cursor: pointer;
+}
+.botones-mapa button.activo { background: var(--estribillo); border-color: var(--estribillo); color: #fff; }
+body.dark .botones-mapa button.activo { color: #121212; }
+.caja-mapa-arpegio { overflow-x: auto; padding-bottom: 0.3em; }
+.mapa-arpegio { display: block; width: 100%; min-width: 520px; max-width: 760px; height: auto; margin: 0 auto; }
+.caja-mapa-arpegio + .botones-mapa, .grupo-posiciones > .botones-mapa { justify-content: center; }
+.mapa-arpegio text { font-family: Arial, sans-serif; text-anchor: middle; }
+.mapa-arpegio .cuerda { stroke: var(--texto); stroke-width: 1.4; opacity: 0.7; }
+.mapa-arpegio .traste { stroke: var(--linea-clara); stroke-width: 1.5; }
+.mapa-arpegio .cejuela-h { stroke: var(--texto); stroke-width: 5; }
+.mapa-arpegio .num-traste { fill: var(--texto); font-size: 12px; opacity: 0.55; }
+.mapa-arpegio .num-traste.marca { font-weight: bold; opacity: 0.9; }
+.mapa-arpegio .nombre-cuerda { fill: var(--texto); font-size: 13px; font-weight: bold; text-anchor: start; }
+.mapa-arpegio .punto { fill: var(--estribillo); }
+.mapa-arpegio .punto.raiz { fill: var(--acorde-gr); }
+.mapa-arpegio .etiqueta { fill: #fff; font-size: 12px; font-weight: bold; pointer-events: none; }
+.mapa-arpegio .etiqueta.larga { font-size: 9px; }
+.mapa-arpegio .etiqueta.media { font-size: 11px; }
+body.dark .mapa-arpegio .etiqueta { fill: #121212; }
+.mapa-arpegio .nota-mapa { cursor: pointer; }
+.mapa-arpegio .nota-mapa:hover circle, .mapa-arpegio .nota-mapa:focus-visible circle { r: 15; }
+.mapa-arpegio .nota-mapa:focus { outline: none; }
+
+/* Diccionario de escalas */
+.pasos { margin: 0.4em 0 0; font-size: 0.9em; opacity: 0.75; }
+.otras-escalas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3em; margin: 0.3em 0; font-size: 0.9em; }
+.otras-escalas:empty { display: none; }
+.chip-escala, .chip-acorde, .chip-modo {
+    display: inline-block; padding: 0.2em 0.7em; margin: 0.15em 0.2em 0.15em 0;
+    border: 1px solid var(--linea-clara); border-radius: 14px;
+    background: var(--bg-listas); color: var(--texto); font: inherit; font-size: 0.92em;
+    text-decoration: none; cursor: pointer;
+}
+a.chip-acorde:hover, .chip-escala:hover, .chip-modo:hover { background: var(--hover-lista); }
+.chip-modo small { opacity: 0.6; margin-right: 0.2em; }
+.chip-modo.actual { border-color: var(--estribillo); background: var(--estribillo); color: var(--bg); font-weight: bold; }
+.escala-extra { margin: 0.4em 0 0.6em; }
+.escala-extra p { margin: 0.3em 0; }
+.otros-nombres summary { cursor: pointer; font-weight: bold; }
+.otros-nombres p { font-size: 0.9em; opacity: 0.85; }
+.familia-modos { display: flex; flex-wrap: wrap; gap: 0.2em; }
+.btn-avanzado {
+    padding: 4px 10px; border: 1px solid var(--linea-clara); border-radius: 6px;
+    background: var(--bg-listas); color: var(--texto); font: inherit; font-size: 0.9em; cursor: pointer;
+}
+.btn-avanzado.activo { border-color: var(--estribillo); }
+.niveles-escalas { justify-content: center; align-items: center; margin: 0.4em 0 0; font-size: 0.9em; }
+.niveles-escalas[hidden] { display: none; }
+.fila-comparar { margin: 0.3em 0 0.6em; }
+.fila-comparar select { font: inherit; padding: 3px 6px; border: 1px solid var(--linea-clara); border-radius: 6px; background: var(--bg-listas); color: var(--texto); max-width: 100%; }
+.comparar-formulas p { margin: 0.35em 0; }
+.comparar-formulas .etq { display: inline-block; min-width: 9em; font-weight: bold; }
+.nota-formula.solo-a { outline: 2px solid #2e8b57; }
+.nota-formula.solo-b { outline: 2px solid #e07b00; }
+.leyenda-comparar { font-size: 0.85em; opacity: 0.85; }
+.muestra { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; vertical-align: -0.1em; margin: 0 0.2em 0 0.6em; }
+.muestra.comun { background: var(--estribillo); }
+.muestra.solo-a { background: #2e8b57; }
+.muestra.solo-b { background: #e07b00; }
+.mapa-comparado .solo-a .punto { fill: #2e8b57; }
+.mapa-comparado .solo-b .punto { fill: #e07b00; }
+.mapa-comparado .tonica-anillo { stroke: var(--acorde-gr); stroke-width: 3; }
+
+/* Páginas que aún no sirven para el instrumento elegido (lista en preferencias.js) */
+a.no-disponible {
+    opacity: 0.45;
+    filter: grayscale(1);
+    pointer-events: none;
+    cursor: default;
+}
+.tarjeta.no-disponible::after {
+    content: attr(data-aviso);
+    position: absolute;
+    top: 0.6em;
+    right: 0.7em;
+    font-size: 0.72em;
+    font-weight: bold;
+    color: var(--texto);
+}
+
+/* ---------- Caja de ritmos (herramientas/caja-ritmos.html) ---------- */
+.caja-ritmos { display: flex; flex-direction: column; gap: 0.8em; margin: 0.5em 0 1.5em; }
+.cr-controles, .cr-acciones, .cr-codigo-fila, .cr-pulsos-fila { display: flex; flex-wrap: wrap; gap: 0.6em 1em; align-items: center; justify-content: center; }
+.cr-controles label, .cr-acciones label, .cr-codigo-fila label { display: flex; align-items: center; gap: 0.4em; }
+.cr-controles input[type=number] { width: 4.5em; }
+.cr-unidad { font-size: 0.85em; opacity: 0.75; }
+.cr-play { font-size: 1.4em; width: 2.4em; height: 2.4em; border-radius: 50%; border: none; background: var(--estribillo); color: var(--bg-color, #fff); cursor: pointer; }
+.cr-pulsos { display: flex; gap: 0.3em; }
+.cr-pulsos button, .cr-chip, .cr-acciones button, .cr-codigo-fila button, .cr-geo-mandos button {
+    border: 1px solid var(--tarjeta-borde); border-radius: 6px; background: var(--bg-listas); color: var(--texto);
+    padding: 0.3em 0.7em; cursor: pointer; font: inherit; }
+.cr-pulsos button.activo { background: var(--estribillo); color: #fff; border-color: var(--estribillo); }
+.cr-pulsos button:disabled { opacity: 0.4; cursor: default; }
+.cr-elegir { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5em; align-items: start; }
+@media (max-width: 800px) { .cr-elegir { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cr-elegir { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cr-chip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-familia { display: flex; flex-direction: column; gap: 0.3em; padding: 0.4em; border-radius: 8px; border-top: 4px solid var(--color);
+    background: color-mix(in srgb, var(--color) 8%, transparent); }
+.cr-familia-nombre { font-size: 0.75em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color); text-align: center; }
+.cr-familia .cr-chip { text-align: left; }
+.cr-chip { border-left: 6px solid var(--color); font-size: 0.9em; opacity: 0.6; }
+.cr-chip.activo { opacity: 1; background: color-mix(in srgb, var(--color) 18%, var(--bg-listas)); font-weight: bold; }
+.cr-rejilla { display: grid; gap: 3px; min-width: max-content; margin: 0 auto; }
+.cr-fila { display: grid; grid-template-columns: 9.5em repeat(var(--pasos), minmax(1.9em, 1fr)); gap: 3px; align-items: center; }
+.cr-nombre { font-size: 0.85em; text-align: right; padding-right: 0.5em; cursor: pointer; border-right: 4px solid var(--color, transparent); }
+.cr-cabecera .cr-nombre { border: none; cursor: default; }
+.cr-num { text-align: center; font-size: 0.75em; opacity: 0.7; }
+.cr-num.cr-pulso { font-weight: bold; opacity: 1; font-size: 0.9em; }
+.cr-celda { height: 2em; border: 1px solid var(--tarjeta-borde); border-radius: 5px; background: var(--bg-listas); cursor: pointer; padding: 0; position: relative; font: inherit; font-size: 0.8em; font-weight: bold; color: var(--texto); }
+.cr-celda.cr-par { background: color-mix(in srgb, var(--texto) 7%, var(--bg-listas)); }
+.cr-celda.cr-inicio { border-left: 2px solid color-mix(in srgb, var(--texto) 45%, transparent); }
+.cr-celda[data-v="x"], .cr-celda[data-v=">"], .cr-celda[data-v="g"] { background: var(--color); border-color: var(--color); }
+.cr-celda[data-v=">"]::after { content: ">"; color: #fff; font-size: 1.1em; }
+.cr-celda[data-v="g"] { background: color-mix(in srgb, var(--color) 30%, var(--bg-listas)); }
+.cr-celda[data-v="D"], .cr-celda[data-v="I"] { background: color-mix(in srgb, var(--color) 35%, var(--bg-listas)); }
+.cr-celda.cr-ahora { outline: 2px solid var(--estribillo); outline-offset: 1px; }
+.cr-leyenda { font-size: 0.85em; text-align: center; opacity: 0.85; margin: 0; }
+.cr-muestra { display: inline-block; width: 1.1em; height: 1.1em; border-radius: 3px; vertical-align: middle; background: #c0392b; color: #fff; font-size: 0.75em; text-align: center; line-height: 1.1em; }
+.cr-muestra[data-v=">"]::after { content: ">"; }
+.cr-muestra[data-v="g"] { background: color-mix(in srgb, #c0392b 30%, var(--bg-listas)); }
+.cr-codigo { font-family: monospace; min-width: 18em; }
+.cr-ritmos { max-width: 22em; }
+.cr-plegable { border: 1px solid var(--tarjeta-borde); border-radius: 8px; padding: 0.4em 0.8em; background: var(--bg-listas); }
+.cr-plegable > summary { cursor: pointer; font-weight: bold; padding: 0.2em 0; }
+.cr-geo-cuerpo { display: flex; flex-wrap: wrap; gap: 1em; align-items: center; justify-content: center; padding: 0.5em 0; }
+.cr-circulo { width: min(320px, 90vw); height: auto; color: var(--texto); }
+.cr-aro { fill: none; stroke: var(--tarjeta-borde); stroke-width: 1.5; }
+.cr-circ-num { font-size: 11px; fill: currentColor; opacity: 0.7; }
+.cr-aguja { stroke: var(--estribillo); stroke-width: 2; stroke-linecap: round; }
+.cr-geo-mandos { display: flex; flex-direction: column; gap: 0.5em; align-items: flex-start; }
+.cr-geo-mandos label { display: flex; gap: 0.4em; align-items: center; }
+.cr-geo-mandos input[type=number] { width: 4em; }
+.cr-geo-nota, .cr-penta-nota { font-size: 0.85em; opacity: 0.8; margin: 0; }
+.cr-partitura { background: #fff; color: #000; border-radius: 6px; padding: 0.3em; margin: 0.4em 0; overflow-x: auto; text-align: center; }
+.cr-svg { display: inline-block; }
+.cr-partitura svg path, .cr-partitura svg text { fill: #000; }
+.cr-partitura svg path[stroke]:not([stroke="none"]) { stroke: #000; }
+.cr-exportar { text-align: center; margin: 0.2em 0; }
+.cr-png { border: 1px solid var(--tarjeta-borde); border-radius: 6px; background: var(--bg-listas); color: var(--texto); padding: 0.3em 0.8em; cursor: pointer; font: inherit; }
+.cr-instrumentos { display: flex; gap: 0.6em; align-items: flex-start; }
+.cr-instrumentos .cr-elegir { flex: 1; }
+.cr-pincel { display: flex; flex-direction: column; gap: 0.3em; padding: 0.4em; border-radius: 8px; border-top: 4px solid var(--estribillo);
+    background: color-mix(in srgb, var(--estribillo) 8%, transparent); min-width: 8.5em; --color: var(--estribillo); }
+.cr-pincel button { border: 1px solid var(--tarjeta-borde); border-radius: 6px; background: var(--bg-listas); color: var(--texto);
+    padding: 0.3em 0.6em; cursor: pointer; font: inherit; font-size: 0.9em; text-align: left; display: flex; gap: 0.4em; align-items: center; }
+.cr-pincel button.activo { border-color: var(--estribillo); font-weight: bold; box-shadow: 0 0 0 2px var(--estribillo) inset; }
+@media (max-width: 700px) { .cr-instrumentos { flex-direction: column; } .cr-pincel { flex-direction: row; flex-wrap: wrap; justify-content: center; } }
+.cr-celda[data-v="o"], .cr-celda[data-v="p"], .cr-celda[data-v="r"] { background: color-mix(in srgb, var(--color) 55%, var(--bg-listas)); border-color: var(--color); color: #fff; font-size: 0.75em; }
+.cr-pincel .cr-muestra[style] { background: color-mix(in srgb, var(--color) 55%, var(--bg-listas)); }
+.cr-celda[data-v="m"] { background: var(--color); border-color: var(--color); color: #fff; font-size: 0.7em; }
+.cr-pincel-extra { display: flex; flex-direction: column; gap: 0.3em; }
+.cr-pincel-extra > summary { cursor: pointer; font-size: 0.8em; font-weight: bold; padding: 0.2em 0.3em; border-left: 4px solid var(--color); margin-top: 0.2em; }
+.cr-pincel-extra[open] > summary { margin-bottom: 0.3em; }
+.cr-pincel-extra > button { margin-left: 0.6em; margin-bottom: 0.3em; width: calc(100% - 0.6em); }
+.cr-muestra[data-v="m"]::after { content: "rs"; font-size: 0.85em; }
+
+/* ---------- Enlaces: como botoncitos, sin subrayar ----------
+   Solo los enlaces de texto (los que no tienen clase) dentro del contenido;
+   las tarjetas, los menús y los botones conservan su estilo. */
+:where(.entradilla, .apartado, .bloque) :not(.enlace-herramienta) > a:not([class]) {
+    color: var(--estribillo);
+    text-decoration: none;
+    background: color-mix(in srgb, var(--estribillo) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--estribillo) 28%, transparent);
+    border-radius: 0.45em;
+    padding: 0 0.35em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+:where(.entradilla, .apartado, .bloque) :not(.enlace-herramienta) > a:not([class]):hover,
+:where(.entradilla, .apartado, .bloque) :not(.enlace-herramienta) > a:not([class]):focus-visible {
+    background: color-mix(in srgb, var(--estribillo) 22%, transparent);
+    border-color: var(--estribillo);
+}
+/* Miga de pan y pie: sin caja, solo color; subrayado al pasar por encima */
+.miga a, footer a { text-decoration: none; color: var(--estribillo); }
+.miga a:hover, footer a:hover { text-decoration: underline; }

@@ -30,7 +30,7 @@
             <h1>Practica los ritmos</h1>
         </div>
 
-        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
         <div id="instrumento-lateral" role="group" aria-label="Instrumento">
             <p class="menu-titulo">Instrumento</p>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
@@ -42,7 +42,7 @@
                 <small>Sol Do Mi La</small>
             </button>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
-                <span>L · Guitarlele</span>
+                <span>E · Guitalele</span>
                 <small>La Re Sol Do Mi La</small>
             </button>
         </div>
@@ -94,15 +94,14 @@
             <a href="../index.html" class="anterior">← Portada</a>
         </nav>
 
-        <footer>
-            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
-            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.
-        </footer>
+        <footer></footer>
 
         <script src="../js/barra_lateral.js"></script>
         <script src="../js/preferencias.js"></script>
         <script src="../datos/acordes-guitarra.js"></script>
         <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-2.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
         <script src="../js/motor-acordes.js"></script>
         <script src="../js/diagrama.js"></script>
         <script src="../js/sonido.js"></script>
@@ -129,6 +128,30 @@
                     b.innerHTML = `<span class="nombre-ritmo">${b.textContent}</span><span class="compas-ritmo">${compas}</span>
                         <span class="dibujo-ritmo">${dibujo}</span>`;
                 });
+                // Cada grupo (p.grupo-ritmos y las tarjetas que le siguen) va en un desplegable cerrado.
+                // El título del grupo que tiene el ritmo elegido lo dice, para saberlo sin abrirlo.
+                const catalogo = document.querySelector(".catalogo-ritmos");
+                const grupos = [];
+                [...catalogo.children].forEach(el => {
+                    if (el.classList.contains("grupo-ritmos")) {
+                        const d = document.createElement("details");
+                        d.className = "desplegable-ritmos";
+                        d.innerHTML = `<summary><span class="titulo-grupo">${el.textContent}</span><span class="elegido-grupo"></span></summary>
+                            <div class="tarjetas-grupo"></div>`;
+                        el.replaceWith(d);
+                        grupos.push(d);
+                    } else if (grupos.length) {
+                        grupos[grupos.length - 1].querySelector(".tarjetas-grupo").appendChild(el);
+                    }
+                });
+                function marcarGrupos() {
+                    grupos.forEach(d => {
+                        const activa = d.querySelector(".tarjeta-ritmo.activo .nombre-ritmo");
+                        d.querySelector(".elegido-grupo").textContent = activa ? " · ahora: " + activa.textContent : "";
+                        d.classList.toggle("con-elegido", !!activa);
+                    });
+                }
+                marcarGrupos();
                 const cambio = document.querySelector(".con-cambio");
                 function rehacer() {
                     caja.toggleAttribute("data-cambio", cambio.checked);
@@ -136,6 +159,7 @@
                 }
                 botones.forEach(b => b.addEventListener("click", () => {
                     botones.forEach(x => x.classList.toggle("activo", x === b));
+                    marcarGrupos();
                     caja.dataset.patron = b.dataset.patron;
                     caja.dataset.tempo = b.dataset.compas === "6/8" ? 50 : (b.hasAttribute("data-semis") ? 55 : 70);
                     caja.toggleAttribute("data-semis", b.hasAttribute("data-semis"));
@@ -152,6 +176,7 @@
                 });
             });
         </script>
+        <script src="../js/pie.js"></script>
     </body>
 
 </html>

@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Teoría musical</title>
-        <meta name="description" content="Acordes, escalas y armonía para guitarra, ukelele y guitarlele.">
+        <meta name="description" content="Acordes, escalas y armonía para guitarra, ukelele y guitalele.">
         <link rel="stylesheet" href="css/colores.css">
         <link rel="stylesheet" href="css/estilo.css">
         <link rel="stylesheet" href="css/estilo-texto.css">
@@ -30,7 +30,7 @@
 
         <div id="barra-fija">
             <h1>Teoría musical</h1>
-            <p class="subtitulo">Acordes, escalas y armonía para guitarra, ukelele y guitarlele</p>
+            <p class="subtitulo">Acordes, escalas y armonía para guitarra, ukelele y guitalele</p>
             <div id="buscador-container">
                 <input type="text" id="buscador" placeholder="Buscar: cejilla, cadencia, modos... o un acorde (Lam7 + Enter)">
             </div>
@@ -43,24 +43,31 @@
             <a href="#bloque-entiende" class="btn-indice">📖 Entiende</a>
             <a href="#bloque-historia" class="btn-indice">📜 Historia</a>
             <a href="#bloque-instrumentos" class="btn-indice">🪕 Instrumentos</a>
+            <a href="#bloque-diccionarios" class="btn-indice">📚 Diccionarios</a>
             <a href="#bloque-herramientas" class="btn-indice">🧰 Herramientas</a>
             <a href="#bloque-rutas" class="btn-indice">🧭 Rutas</a>
+            <a href="#bloque-fuentes" class="btn-indice">🔖 Fuentes</a>
         </div>
 
         <!-- Menú ⚙️ -->
         <div id="tools-lateral">
-            <p class="menu-titulo">Herramientas</p>
+            <p class="menu-titulo">Diccionarios</p>
             <a href="acordes.html" class="btn-indice">📕 Diccionario de acordes</a>
+            <a href="arpegios.html" class="btn-indice">📗 Diccionario de arpegios</a>
+            <a href="escalas.html" class="btn-indice">📘 Diccionario de escalas</a>
+            <p class="menu-titulo">Herramientas</p>
             <a href="herramientas/afinador.html" class="btn-indice">🎤 Afinador</a>
             <a href="herramientas/metronomo.html" class="btn-indice">⏱️ Metrónomo</a>
+            <a href="herramientas/caja-ritmos.html" class="btn-indice">🥁 Caja de ritmos</a>
             <a href="herramientas/identificador.html" class="btn-indice">🔍 Identificador de acordes</a>
             <p class="menu-titulo">Practica</p>
             <a href="practica/cambios.html" class="btn-indice">🔄 Cambios de acorde</a>
             <a href="practica/ritmos.html" class="btn-indice">🥁 Practica los ritmos</a>
+            <a href="practica/encuentra-la-nota.html" class="btn-indice">📍 Encuentra la nota</a>
             <a href="instrumento/cejilla-2.html#mueve" class="btn-indice">🧮 Mueve esas cejillas</a>
         </div>
 
-        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
         <div id="instrumento-lateral" role="group" aria-label="Instrumento">
             <p class="menu-titulo">Instrumento</p>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
@@ -72,7 +79,7 @@
                 <small>Sol Do Mi La</small>
             </button>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
-                <span>L · Guitarlele</span>
+                <span>E · Guitalele</span>
                 <small>La Re Sol Do Mi La</small>
             </button>
         </div>
@@ -85,13 +92,13 @@
                 <h2>🎸 Toca</h2>
                 <p>Para empezar a tocar ya: acordes, rasgueos y trucos, sin teoría obligatoria.</p>
                 <div class="rejilla">
-                    <a class="tarjeta" href="instrumento/lo-basico.html" data-clave="afinar afinador diagrama empezar cifrado mástil tablatura guitarra ukelele guitarlele">
+                    <a class="tarjeta" href="instrumento/lo-basico.html" data-clave="afinar afinador diagrama empezar cifrado mástil tablatura guitarra ukelele guitarlele guitalele">
                         <span class="icono">👣</span>
                         <strong>Lo básico de tu instrumento</strong>
                         <span class="desc">Cifrado, afinar, el mástil, cómo se escribe un acorde y las tablaturas.</span>
                         <span class="niveles"><span class="nivel b">B</span></span>
                     </a>
-                    <a class="tarjeta" href="instrumento/acordes-abiertos-1.html" data-clave="acordes abiertos mayores menores cambios de acorde metrónomo empezar misa guitarra ukelele guitarlele">
+                    <a class="tarjeta" href="instrumento/acordes-abiertos-1.html" data-clave="acordes abiertos mayores menores cambios de acorde metrónomo empezar misa guitarra ukelele guitarlele guitalele">
                         <span class="icono">🤚</span>
                         <strong>Acordes abiertos I</strong>
                         <span class="desc">Los primeros acordes mayores y menores, y cómo cambiar de uno a otro.</span>
@@ -109,23 +116,10 @@
                         <span class="desc">Qué es una cejilla y los primeros acordes con ella.</span>
                         <span class="niveles"><span class="nivel b">B</span></span>
                     </a>
-                    <a class="tarjeta" href="instrumento/dominante-1.html" data-clave="dominante séptima 7 acordes de séptima mixolidio">
-                        <span class="icono">⚡</span>
-                        <strong>Acordes de dominante I</strong>
-                        <span class="desc">Los acordes de séptima: Do7, Re7, Mi7…</span>
-                        <span class="niveles"><span class="nivel b">B</span></span>
-                    </a>
-                    <a class="tarjeta" href="instrumento/cejilla-2.html" data-clave="cejilla cualquier acorde mueve esas cejillas calculadora traste">
-                        <span class="icono">🧮</span>
-                        <strong>Acordes con cejilla II</strong>
-                        <span class="desc">Cualquier acorde mayor o menor con cejilla. Mueve esas cejillas.</span>
-                        <span class="niveles"><span class="nivel b">B</span></span>
-                    </a>
-                    <a class="tarjeta" href="instrumento/ritmos-2.html" data-clave="ritmos rasgueo semicorcheas síncopa anticipación golpe apagado chas chuck bajo rasgueo vals">
-                        <span class="icono">🥁</span>
-                        <strong>Ritmos II</strong>
-                        <span class="desc">Semicorcheas, síncopas, el golpe apagado y bajo-rasgueo.</span>
-                        <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span></span>
+                    <a class="tarjeta tarjeta-destacada" href="instrumento/index.html" data-clave="sigue tocando todos los temas ruta acordes cejilla dominante séptima ritmos semicorcheas síncopa golpe apagado power chords sus add9 inversiones">
+                        <span class="icono">🎸</span>
+                        <strong>Sigue tocando →</strong>
+                        <span class="desc">Todos los temas, en orden: dominantes, cejillas, Ritmos II y lo que viene.</span>
                     </a>
                 </div>
             </section>
@@ -145,6 +139,11 @@
                         <span class="icono">🥁</span>
                         <strong>Practica los ritmos</strong>
                         <span class="desc">Elige un rasgueo, el acorde y el tempo, y toca a la vez.</span>
+                    </a>
+                    <a class="tarjeta" href="practica/encuentra-la-nota.html" data-clave="encuentra la nota notas del mástil practicar buscar aprender">
+                        <span class="icono">📍</span>
+                        <strong>Encuentra la nota</strong>
+                        <span class="desc">Te digo una nota y la buscas en el mástil.</span>
                     </a>
                 </div>
             </section>
@@ -177,6 +176,12 @@
                         <strong>Entiende los ritmos II</strong>
                         <span class="desc">Subdivisión, síncopas, tresillos, el 6/8 y el 12/8, swing, anacrusa y frases.</span>
                         <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span></span>
+                    </a>
+                    <a class="tarjeta" href="entiende/geometria-ritmo.html" data-clave="geometría del ritmo reloj círculo polígono tresillo clave son rumba bossa nova cinquillo bembé euclídeo euclides polirritmo hemiola tres contra dos batería toussaint">
+                        <span class="icono">E2</span>
+                        <strong>La geometría del ritmo</strong>
+                        <span class="desc">El ritmo como un reloj: el tresillo, la clave, ritmos euclídeos y polirritmos. Interactivo.</span>
+                        <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span><span class="nivel a">A</span></span>
                     </a>
                     <a class="tarjeta tarjeta-destacada" href="entiende/index.html" data-clave="teoría armonía tonal funcional cadencias modulación dominantes secundarios modos dórico frigio lidio mixolidio subcomplejos modal formación de acordes tríadas tétradas tensiones inversiones">
                         <span class="icono">📖</span>
@@ -221,10 +226,34 @@
                         <strong>Ukelele</strong>
                         <span class="desc">Afinaciones, acordes y rasgueos propios del ukelele.</span>
                     </a>
-                    <a class="tarjeta pronto" data-clave="guitarlele ukelele guitarra conversión formas">
+                    <a class="tarjeta pronto" data-clave="guitarlele ukelele guitarra conversión formas guitalele">
                         <span class="icono">🔁</span>
                         <strong>Ya sé guitarra, ¿y el ukelele?</strong>
                         <span class="desc">Las mismas formas con otro nombre: cómo pasar de un instrumento a otro.</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- DICCIONARIOS -->
+
+            <section class="bloque" id="bloque-diccionarios">
+                <h2>📚 Diccionarios</h2>
+                <p>Busca cualquier acorde, arpegio o escala, en tu instrumento y con su sonido.</p>
+                <div class="rejilla">
+                    <a class="tarjeta" href="acordes.html" data-clave="acordes diccionario buscar posiciones">
+                        <span class="icono">📕</span>
+                        <strong>Diccionario de acordes</strong>
+                        <span class="desc">Todas las posiciones con su sonido.</span>
+                    </a>
+                    <a class="tarjeta" href="arpegios.html" data-clave="arpegios diccionario notas del acorde mástil">
+                        <span class="icono">📗</span>
+                        <strong>Diccionario de arpegios</strong>
+                        <span class="desc">Las notas de cualquier acorde en el mástil, y formas para tocarlas una a una.</span>
+                    </a>
+                    <a class="tarjeta" href="escalas.html" data-clave="escalas diccionario modos dórica mixolidia pentatónica blues">
+                        <span class="icono">📘</span>
+                        <strong>Diccionario de escalas</strong>
+                        <span class="desc">Más de 400 escalas: sus notas, sus modos y cómo tocarlas.</span>
                     </a>
                 </div>
             </section>
@@ -235,20 +264,20 @@
                 <h2>🧰 Herramientas</h2>
                 <p>Utilidades para tocar y para explicar en clase.</p>
                 <div class="rejilla">
-                    <a class="tarjeta" href="acordes.html" data-clave="acordes diccionario buscar">
-                        <span class="icono">📕</span>
-                        <strong>Diccionario de acordes</strong>
-                        <span class="desc">Todas las posiciones con su sonido.</span>
-                    </a>
-                    <a class="tarjeta" href="herramientas/afinador.html" data-clave="afinador afinar micrófono guitarra ukelele guitarlele">
+                    <a class="tarjeta" href="herramientas/afinador.html" data-clave="afinador afinar micrófono guitarra ukelele guitarlele guitalele">
                         <span class="icono">🎤</span>
                         <strong>Afinador</strong>
-                        <span class="desc">Afina guitarra, ukelele o guitarlele con el micrófono del móvil.</span>
+                        <span class="desc">Afina guitarra, ukelele o guitalele con el micrófono del móvil.</span>
                     </a>
                     <a class="tarjeta" href="herramientas/metronomo.html" data-clave="metrónomo metronomo tempo bpm compás subdivisión swing polirritmo batería tap">
                         <span class="icono">⏱️</span>
                         <strong>Metrónomo</strong>
                         <span class="desc">Compases, acentos, subdivisiones, swing, polirritmos y compases en silencio.</span>
+                    </a>
+                    <a class="tarjeta" href="herramientas/caja-ritmos.html" data-clave="caja de ritmos batería bateria ritmo bombo caja charles groove euclídeo pentagrama tresillos">
+                        <span class="icono">🥁</span>
+                        <strong>Caja de ritmos</strong>
+                        <span class="desc">Monta ritmos de batería: compases, tresillos, patrones geométricos y pentagrama.</span>
                     </a>
                     <a class="tarjeta" href="herramientas/identificador.html" data-clave="identificar identificador nombre de un acorde qué acorde es mástil notas">
                         <span class="icono">🔍</span>
@@ -299,19 +328,47 @@
                 </div>
             </section>
 
+            <!-- FUENTES -->
+
+            <section class="bloque" id="bloque-fuentes">
+                <h2>🔖 Fuentes</h2>
+                <p>Lo que hay detrás del portal, y por dónde seguir aprendiendo.</p>
+                <div class="rejilla">
+                    <a class="tarjeta" href="fuentes.html#libros" data-clave="fuentes libros bibliografía lectura">
+                        <span class="icono">📖</span>
+                        <strong>Libros</strong>
+                        <span class="desc">De guitarra, armonía, escalas y ritmo.</span>
+                    </a>
+                    <a class="tarjeta" href="fuentes.html#youtube" data-clave="fuentes youtube canales vídeos">
+                        <span class="icono">▶️</span>
+                        <strong>Canales de YouTube</strong>
+                        <span class="desc">Para aprender viendo.</span>
+                    </a>
+                    <a class="tarjeta" href="fuentes.html#webs" data-clave="fuentes webs páginas blogs internet">
+                        <span class="icono">🌐</span>
+                        <strong>Webs</strong>
+                        <span class="desc">Páginas y blogs que recomiendo.</span>
+                    </a>
+                    <a class="tarjeta" href="fuentes.html#videos" data-clave="fuentes vídeos videos">
+                        <span class="icono">🎬</span>
+                        <strong>Vídeos</strong>
+                        <span class="desc">Vídeos sueltos que merecen la pena.</span>
+                    </a>
+                </div>
+            </section>
+
         </main>
 
         <p id="sin-resultados" class="oculto">No hay nada con ese nombre... todavía.</p>
 
-        <footer>
-            Teoría musical · Juanjo Moreno
-        </footer>
+        <footer></footer>
 
         <script src="js/barra_lateral.js"></script>
         <script src="js/preferencias.js"></script>
         <script src="datos/acordes-guitarra.js"></script>
         <script src="js/motor-acordes.js"></script>
         <script src="js/portada.js"></script>
+        <script src="js/pie.js"></script>
     </body>
 
 </html>

@@ -62,10 +62,12 @@
                 tarjeta.className = "acorde-abierto mueve-tarjeta";
                 const cabecera = document.createElement("p");
                 cabecera.className = "mueve-forma";
-                cabecera.textContent = `Forma de ${f.en}`;
+                cabecera.textContent = f.movil ? `Forma de ${f.nombre} (tónica en la ${f.cuerda}ª)` : `Forma de ${f.en}`;
                 tarjeta.appendChild(cabecera);
                 const titulo = document.createElement("figcaption");
-                titulo.innerHTML = n === 0
+                titulo.innerHTML = f.movil
+                    ? `<b>${nombre}</b> <span class="en">tónica en el traste ${f.traste + n}</span>`
+                    : n === 0
                     ? `<b>${nombre}</b> <span class="en">sin cejilla</span>`
                     : `<b>${forma}cej${n}</b> <span class="en">(${f.en}${tipo}cej${n})</span>`;
                 tarjeta.appendChild(titulo);
@@ -80,7 +82,10 @@
 
                 const cuenta = document.createElement("p");
                 cuenta.className = "mueve-cuenta";
-                if (n === 0) {
+                if (f.movil) {
+                    cuenta.textContent = n === 0 ? `Es la forma de ${forma} tal cual.`
+                        : `De ${f.nombre} a ${NOMBRES[raiz]}: ${n} semitono${n > 1 ? "s" : ""}. La forma de ${forma}, ${n} traste${n > 1 ? "s" : ""} más arriba.`;
+                } else if (n === 0) {
                     cuenta.textContent = `Es el ${forma} de siempre: no necesita cejilla.`;
                 } else {
                     const pasos = [];

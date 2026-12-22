@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes abiertos II: alternativas · Teoría musical</title>
+        <meta name="description" content="Otras posiciones de los acordes abiertos que ya conoces, en guitarra y guitalele.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
+            <h1>Acordes abiertos II: alternativas</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">El mismo acorde, otro color.</p>
+            <p>Seguro que ya te lo imaginas con los acordes que hemos visto: hay muchas más posiciones en las que tocar los
+                acordes que conoces.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b>, <b>laúd</b> y
+                <b>mando/bouzuki</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>,
+                <b>M</b>…) y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="alternativas">
+            <h2 data-corto="Alternativas">Alternativas <span class="nivel m">M</span></h2>
+            <p>Aquí no están todas, ni mucho menos, pero sí algunas de las alternativas que puedes ver y tocar. Aunque son el
+                mismo acorde, cada variación aporta algo al sonido. Elige sabiamente.</p>
+            <div class="juego-acordes" data-juego="abiertos2" data-grupo="alternativas"></div>
+            <p class="nota-tabla" data-solo="ukelele">Estas alternativas son de guitarra. En el ukelele, para buscar otras posiciones de un acorde, usa el <a href="../acordes.html">diccionario de acordes</a>.</p>
+            <p class="nota-tabla" data-solo="laud">Algunas son los acordes de <a href="acordes-abiertos-1.html">Acordes
+                abiertos I</a>, pero más completos: el Do y el Rem con la tónica en el bajo, el Sol con todas sus notas y el
+                La con la 6ª sonando. Otras son acordes nuevos que en el laúd salen sin cejilla, o casi: Fa, Solm y Si. El
+                Do completo pide los cuatro dedos; si se te resiste, quédate con el de siempre.</p>
+            <p class="nota-tabla" data-solo="mandolina bouzuki">La primera es el Do de siempre, pero con la tónica en el
+                bajo (en la 4ª cuerda)<span data-solo="mandolina">, y el La lleva la tónica también arriba, en la 1ª</span>.
+                El resto son acordes nuevos que en tu instrumento salen sin cejilla, o casi: Fa, Solm, Si y Sim.</p>
+            <p>Si quieres buscar todavía más posiciones de cualquier acorde, el <a href="../acordes.html">diccionario</a>
+                tiene unas cuantas para cada uno.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="dominante-sus.html" class="anterior">← Acordes de dominante suspendidos</a>
+            <a href="acordes-con-bajo.html" class="siguiente">Acordes con bajo →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-2.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

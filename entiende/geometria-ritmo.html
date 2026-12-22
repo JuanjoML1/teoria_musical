@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>La geometría del ritmo · Teoría musical</title>
+        <meta name="description" content="El ritmo dibujado como un reloj: polígonos, el tresillo, la clave, ritmos euclídeos, polirritmos y una batería en círculo. Interactivo.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Toda la teoría</a></p>
+            <h1>E2 · La geometría del ritmo</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">¿Y si el compás fuera un reloj?</p>
+            <p>En una partitura, el ritmo va de izquierda a derecha y se acaba en la barra de compás. Pero la música que
+                tocamos casi siempre <b>da vueltas</b>: el mismo compás, una y otra vez. Así que vamos a dibujarlo como lo
+                que es, un círculo. Cada compás es una vuelta, cada trocito del compás es un punto, y los golpes son los
+                puntos encendidos. Si unes los golpes, te sale un <b>polígono</b>.</p>
+            <p>Parece un juego (y lo es), pero de repente se ven cosas que en la partitura no se ven: por qué unos ritmos
+                «empujan» y otros no, por qué ritmos de sitios muy distintos se parecen tanto o qué tienen en común un 3
+                contra 4 y un triángulo. Esta forma de mirar el ritmo la popularizó el matemático Godfried Toussaint, y es
+                una de mis favoritas.</p>
+            <p class="aviso-nivel">Todo lo de esta página suena: dale al ▶. La aguja gira con la música y los puntos se
+                iluminan cuando suenan. Con «Marcar el pulso» oyes también un clic suave en cada tiempo, para no perderte.
+                Es un capítulo <b>extra</b>: no hace falta para nada más, pero completa lo de <a
+                    href="ritmos-2.html">Entiende los ritmos II</a>.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="reloj">
+            <h2 data-corto="El ritmo como un reloj">El ritmo como un reloj <span class="nivel b">B</span></h2>
+            <p>Un compás de cuatro por cuatro partido en semicorcheas tiene <b>16 pasos</b>. Los ponemos en círculo, como
+                las horas de un reloj, con el 1 arriba. Las rayitas de fuera son los cuatro tiempos (el pie).</p>
+            <p>Si tocas en los cuatro tiempos, te sale un <b>cuadrado</b>, perfecto y quieto. Si solo tocas en el 2 y en el
+                4, una línea. Y si tocas todas las corcheas, un octógono. Prueba los botones y luego pincha en los puntos (o
+                en las casillas de abajo) para poner y quitar golpes. Haz tus propios ritmos.</p>
+            <div class="reloj-ritmo" data-presets="negras,backbeat,corcheas" data-editable data-tempo="90"></div>
+            <p>Fíjate en el texto de la derecha: «distancias 4+4+4+4» quiere decir que entre golpe y golpe hay siempre 4
+                pasos. Esa lista de distancias es como el DNI de un ritmo, y vamos a usarla mucho.</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="tresillo">
+            <h2 data-corto="El tresillo y la clave">El tresillo y la clave <span class="nivel b">B</span></h2>
+            <p>Ahora un compás de ocho corcheas (8 pasos) con tres golpes: en el 1, en la «y» del 2 y en el 4. Distancias:
+                <b>3+3+2</b>. Es el <b>tresillo</b> (no confundir con el tresillo de tres notas en un tiempo: este es el
+                tresillo cubano), y probablemente el ritmo más tocado del planeta. Está en la música cubana, en el rock and
+                roll, en el pop, en el reguetón… y en el «D··D··D·» de muchos rasgueos.</p>
+            <p>Mira el triángulo: no es regular. Está «casi» repartido, pero no del todo, y ese casi es lo que lo hace
+                moverse. Un triángulo perfecto no cabe en 8 pasos (8 no se divide entre 3), así que el ritmo hace lo que
+                puede: 3+3+2.</p>
+            <div class="reloj-ritmo" data-presets="tresillo,cinquillo,clave-son,clave-rumba,bossa" data-editable data-tempo="80"></div>
+            <ul>
+                <li>El <b>cinquillo</b> (5 golpes en 8 pasos: 2+1+2+1+2) es el primo cubano del tresillo.</li>
+                <li>La <b>clave son</b> (16 pasos: 3+3+4+2+4) es la base de la salsa y de mucha música latina. Su
+                    primera mitad es… un tresillo.</li>
+                <li>La <b>clave rumba</b> es igual, pero con el tercer golpe retrasado un paso (3+4+3+2+4). Un solo
+                    punto cambia el carácter entero.</li>
+                <li>La <b>bossa nova</b> (3+3+4+3+3) es una clave más «redondita»: fíjate en lo parecido que es su
+                    polígono.</li>
+            </ul>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="euclideos">
+            <h2 data-corto="Ritmos euclídeos">Ritmos euclídeos <span class="nivel m">M</span></h2>
+            <p>Vamos con el truco más bonito de la página. Tienes <b>k</b> golpes y <b>n</b> pasos, y quieres repartir los
+                golpes <b>lo más igualados posible</b>. Si n se divide entre k, fácil: un polígono regular (4 golpes en 16
+                pasos, el cuadrado). Pero si no se divide (3 en 8), hay que repartir como se pueda, y solo hay una forma
+                «más igualada que ninguna»: 3+3+2. El tresillo.</p>
+            <p>A estos ritmos se les llama <b>euclídeos</b>, porque la cuenta para repartirlos es la misma que la que usaba
+                Euclides para calcular el máximo común divisor. Y lo sorprendente es que muchísimos ritmos tradicionales de
+                todo el mundo son exactamente eso. Mueve los controles y mira qué sale:</p>
+            <div class="reloj-ritmo" data-euclideo data-editable data-pasos="8" data-girar data-tempo="80"></div>
+            <p>Algunos para probar: <b>3 en 8</b> (el tresillo), <b>5 en 8</b> (el cinquillo, girado), <b>7 en 12</b> (la
+                campana del bembé, de África occidental), <b>5 en 16</b> (la bossa nova, girada), <b>7 en 16</b> (un patrón
+                de samba). Cuando el ritmo es conocido, te lo dice. Si sale «girado», usa los botones de girar hasta que
+                coincida.</p>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿por qué gustan tanto? <span class="nivel m">M</span></summary>
+                <p>Un ritmo euclídeo está lo más repartido posible sin ser regular. Si fuera regular del todo, sería
+                    aburrido (todo cae en los tiempos). Si estuviera muy desigual, nos costaría seguirlo. Los euclídeos
+                    están justo en el punto medio: son fáciles de recordar y, a la vez, tienen golpes fuera de sitio, es
+                    decir, <a href="ritmos-2.html#sincopa">síncopas</a>. Esa mezcla de orden y sorpresa es la que hace bailar.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="girar">
+            <h2 data-corto="Girar el polígono">Girar el polígono <span class="nivel m">M</span></h2>
+            <p>Si giras un polígono, sigue siendo el mismo polígono… pero el ritmo cambia, porque ahora empieza en otro
+                sitio y los golpes caen en otros tiempos. El ejemplo más famoso: la clave son <b>3-2</b> y la <b>2-3</b>.
+                Son el mismo dibujo, solo que una empieza por la mitad de los tres golpes y la otra por la mitad de los dos.
+                Compruébalo: pon la clave 3-2 y dale a girar ocho veces.</p>
+            <div class="reloj-ritmo" data-presets="clave-son,clave-son-23" data-girar data-tempo="90"></div>
+            <p>Para un músico de salsa, tocar la clave «al revés» es un pecado; para el polígono, es exactamente lo mismo.
+                Lo que cambia es dónde cae el 1, y el 1 lo es todo: es donde cambian los acordes y donde pisa el bajo.</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="binario-ternario">
+            <h2 data-corto="Binario y ternario">Binario y ternario <span class="nivel m">M</span></h2>
+            <p>En <a href="ritmos-2.html#subdivision">Entiende los ritmos II</a> vimos que un tiempo se puede partir en dos
+                (binario) o en tres (ternario). En el reloj se ve clarísimo: con cuatro tiempos partidos en cuatro tienes 16
+                puntos; con cuatro tiempos partidos en tres, <b>12 puntos</b>. Es un 12/8.</p>
+            <div class="rr-pareja">
+                <div>
+                    <p class="rr-titulo">16 pasos: binario</p>
+                    <div class="reloj-ritmo" data-presets="corcheas,negras" data-editable data-tempo="80"></div>
+                </div>
+                <div>
+                    <p class="rr-titulo">12 pasos: ternario</p>
+                    <div class="reloj-ritmo" data-presets="swing,tresillos,bembe" data-editable data-tempo="80"></div>
+                </div>
+            </div>
+            <p>El <b>swing</b>, en el reloj de 12, es sencillamente tocar el primer y el tercer punto de cada tiempo (el
+                tresillo sin el del medio). Y el <b>bembé</b> es una campana de África occidental de 7 golpes en 12 pasos
+                que tiene… la misma forma que una escala mayor si pones las 12 notas en círculo. Pero eso ya es otra
+                historia (y otra página: el círculo de quintas).</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="polirritmos">
+            <h2 data-corto="Polirritmos">Polirritmos <span class="nivel a">A</span></h2>
+            <p>Un <b>polirritmo</b> son dos ritmos regulares a la vez que no encajan: por ejemplo, 3 golpes iguales contra 2
+                golpes iguales en el mismo tiempo. En partitura cuesta bastante leerlo. En el reloj es facilísimo: un
+                triángulo y una línea dentro del mismo círculo.</p>
+            <p>Para que quepan los dos, el círculo necesita tantos pasos como el mínimo común múltiplo: 3 contra 2 son 6
+                pasos; 3 contra 4, 12. Los dos polígonos coinciden en el 1 y luego cada uno va a su aire. Elige los números
+                y escucha:</p>
+            <div class="reloj-ritmo" data-poli="3,2" data-tempo="70"></div>
+            <ul>
+                <li><b>3 contra 2</b> es la <b>hemiola</b>, el corazón del 6/8: un mismo compás que se puede sentir en tres
+                    o en dos (¿te acuerdas de que en el 6/8 manda el 2 y en el 3/4 manda el 3?).</li>
+                <li><b>3 contra 4</b> está por todas partes en la música africana y en el jazz. Para tocarlo con las manos,
+                    cuenta los 12 pasos en voz alta: una mano toca en el 1, 5 y 9; la otra, en el 1, 4, 7 y 10.</li>
+            </ul>
+            <p>En el <a href="../herramientas/metronomo.html">metrónomo</a> tienes también un modo de polirritmo, por si
+                quieres practicarlo con el instrumento.</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="bateria">
+            <h2 data-corto="Una batería en círculo">Una batería en círculo <span class="nivel m">M</span></h2>
+            <p>Y para terminar, juntamos varios relojes uno dentro de otro: uno para el charles, otro para la caja y otro
+                para el bombo. Es una batería entera en un dibujo. Fíjate en que cada estilo tiene su «forma»:</p>
+            <ul>
+                <li><b>Rock:</b> la caja en el 2 y el 4 (la línea del <a href="ritmos-2.html#fuertes">backbeat</a>) y el
+                    charles en corcheas (el octógono).</li>
+                <li><b>Disco:</b> el bombo en los cuatro tiempos (el cuadrado) y el charles en la «y», a contratiempo.</li>
+                <li><b>Dembow:</b> la base del reguetón. Mira la caja: es un tresillo al que le falta el primer golpe,
+                    repetido dos veces.</li>
+            </ul>
+            <div class="reloj-ritmo" data-presets="rock,disco,dembow" data-editable data-tempo="95"></div>
+            <p>Pincha en los puntos para cambiar lo que quieras. Así, con pocos golpes, se ve muy bien qué hace cada
+                instrumento y por qué un estilo suena como suena.</p>
+            <p class="enlace-herramienta"><a href="../herramientas/caja-ritmos.html">🥁 Monta tus propios ritmos en la caja de ritmos</a></p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="ritmos-2.html" class="anterior">← Entiende los ritmos II</a>
+            <a href="index.html" class="siguiente">Toda la teoría →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/reloj-ritmo.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

@@ -188,7 +188,7 @@ fijos: [
 { acorde: "Cmaj7", trastes: "x 3 2 0 0 0", dedos: "- 3 2 - - -" },
 { acorde: "Dmaj7", trastes: "x x 0 2 2 2", dedos: "- - - 1 2 3" },
 { acorde: "Emaj7", trastes: "0 2 1 1 0 0", dedos: "- 3 1 2 - -" },
-{ acorde: "Gmaj7", trastes: "3 2 0 0 0 2", dedos: "1 2 - - 3 -" },
+{ acorde: "Gmaj7", trastes: "3 2 0 0 0 2", dedos: "3 1 - - - 2" },
 { acorde: "Amaj7", trastes: "x 0 2 1 2 0", dedos: "- - 2 1 3 -" },
 
 // ===== Acordes de séptima mayor · Acordes menores de séptima mayor =====

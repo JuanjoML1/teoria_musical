@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Fuentes · Teoría musical</title>
+        <meta name="description" content="Libros, webs, canales y vídeos que hay detrás del portal de teoría musical.">
+        <link rel="stylesheet" href="css/colores.css">
+        <link rel="stylesheet" href="css/estilo.css">
+        <link rel="stylesheet" href="css/estilo-texto.css">
+        <link rel="stylesheet" href="css/teoria.css">
+        <link rel="stylesheet" href="css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="index.html">Teoría musical</a></p>
+            <h1>Fuentes</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Lo que hay detrás de este portal, y por dónde seguir si quieres aprender más.</p>
+            <p>Los libros los he usado como referencia para contrastar y ordenar las ideas; las webs, los canales y los
+                vídeos son buenos sitios por donde seguir.</p>
+        </div>
+
+        <section class="apartado" id="libros">
+            <h2 data-corto="Libros">📖 Libros</h2>
+
+            <h3>Guitarra</h3>
+            <ul class="bibliografia">
+                <li>Rock and Roll para Muñones. <i>Turbo Manual</i> (v2.09, 2015). De lo mejor que puedes encontrar en español sobre guitarra eléctrica. Es una recopilación de los artículos de su página web en formato libro. Una maravilla, y solo por el precio de unas botellucas de sidra.</li>
+                <li>Rock and Roll para Muñones. <i>Manual de acordes básicos</i>.</li>
+                <li>Félix Santos y José Ignacio Cordobés. <i>El universo de los arpegios</i>. Ateneo Jazz, 2017. El <a href="arpegios.html">diccionario de arpegios</a> sigue su forma de organizar los arpegios: por la cuerda de la tónica y por el dedo que la pisa.</li>
+                <li>Ateneo Jazz. <i>El desarrollo de acordes</i>.</li>
+                <li>Ateneo Jazz. <i>Guitarra y armonía: errantes menores y disminuidos</i>.</li>
+                <li>Jody Fisher. <i>Rhythm Guitar Encyclopedia</i>.</li>
+                <li>Mick Goodrick. <i>The Advancing Guitarist</i>.</li>
+                <li>Ralph Denyer. <i>Manual de guitarra</i>.</li>
+                <li>Frank Gambale. <i>Chop Builder</i>.</li>
+                <li>Ed Friedland. <i>Building Walking Bass Lines</i>.</li>
+            </ul>
+
+            <h3>Armonía moderna y jazz</h3>
+            <ul class="bibliografia">
+                <li>Enric Herrera. <i>Teoría musical y armonía moderna</i> (vols. I y II).</li>
+                <li>Enric Herrera. <i>Técnicas de arreglos para la orquesta moderna</i>.</li>
+                <li>Néstor Crespo. <i>Armonía funcional</i> (1 y 2), <i>Libro de acordes de séptima</i>, <i>Libro de escalas y arpegios</i>, <i>Libro de lenguaje musical</i> y <i>Libro de teoría musical</i>.</li>
+                <li><i>Manual práctico de armonía funcional</i>.</li>
+                <li>César De La Cerda. <i>Armonía tonal moderna</i>.</li>
+                <li>Mark Levine. <i>The Jazz Theory Book</i> y <i>El libro del jazz piano</i>.</li>
+                <li>Andy Jaffe. <i>Jazz Harmony</i>.</li>
+                <li>Andy LaVerne. <i>Handbook of Chord Substitutions</i> (también en español).</li>
+                <li>David Liebman. <i>A Chromatic Approach to Jazz Harmony and Melody</i>.</li>
+                <li>Bill Dobbins. <i>A Creative Approach to Jazz Piano Harmony</i>.</li>
+                <li>Ron Miller. <i>Modal Jazz Composition &amp; Harmony</i> (vols. 1 y 2).</li>
+                <li>David Baker. <i>How to Play Bebop</i> (vols. 1, 2 y 3).</li>
+                <li>Hal Crook. <i>Ready, Aim, Improvise!</i></li>
+                <li><i>Jazz Theory Workbook</i>.</li>
+            </ul>
+
+            <h3>Armonía clásica y teoría</h3>
+            <ul class="bibliografia">
+                <li>Joaquín Zamacois. <i>Tratado de armonía</i> (vols. 1, 2 y 3).</li>
+                <li>Paul Hindemith. <i>Armonía tradicional</i> (I y II).</li>
+                <li>Walter Piston. <i>Armonía</i>.</li>
+                <li>Nikolái Rimski-Kórsakov. <i>Tratado práctico de armonía</i>.</li>
+                <li>Vincent Persichetti. <i>Twentieth-Century Harmony</i>.</li>
+                <li>Cabañas. <i>Armonía básica</i> (1 y 2).</li>
+                <li>Astor. <i>Armonía para hoy</i>.</li>
+                <li>Gordon Delamont. <i>Tecnica moderna di armonia</i> (vols. 1 y 2), <i>di contrappunto</i>, <i>di melodia</i> y <i>di dodecafonia</i> (edición italiana).</li>
+                <li>Giuliano Donati. <i>Teoria musicale: il manuale completo per comprendere la musica</i>.</li>
+            </ul>
+
+            <h3>Escalas</h3>
+            <ul class="bibliografia">
+                <li>Nicolas Slonimsky. <i>Thesaurus of Scales and Melodic Patterns</i>.</li>
+                <li>Milenko Karzulovic. <i>El libro de las escalas</i>.</li>
+                <li><i>The Scale Omnibus</i>.</li>
+                <li><i>Pentatonic Scales for Jazz Improvisation</i>.</li>
+            </ul>
+
+            <h3>Ritmo, percusión y matemáticas</h3>
+            <ul class="bibliografia">
+                <li>Godfried T. Toussaint. <i>The Geometry of Musical Rhythm: What Makes a «Good» Rhythm Good?</i> Referencia para <a href="entiende/geometria-ritmo.html">La geometría del ritmo</a>.</li>
+                <li>Russell Hartenberger y Ryan McClelland (eds.). <i>The Cambridge Companion to Rhythm</i>.</li>
+                <li>Satri. <i>Conceptos básicos de percusión</i>.</li>
+                <li>Javier Arbonés y Pablo Milrud. <i>La armonía es numérica: música y matemáticas</i>.</li>
+            </ul>
+        </section>
+
+        <section class="apartado" id="youtube">
+            <h2 data-corto="Canales de YouTube">▶️ Canales de YouTube</h2>
+            <!-- PENDIENTE (Juanjo): canales recomendados. Formato: <li><a href="URL">Nombre</a>. Por qué lo recomiendo.</li> -->
+            <p class="pendiente">Por completar.</p>
+        </section>
+
+        <section class="apartado" id="webs">
+            <h2 data-corto="Webs">🌐 Webs</h2>
+            <ul class="bibliografia">
+                <li><a href="http://www.chachiguitar.com/">Chachiguitar</a>. Una web estupenda, con vídeos súper explicativos y cursos muy buenos sobre técnicas y estilos.</li>
+                <li><a href="http://www.fretjam.com/">Fretjam</a>. Una de las páginas que más me gustan. Teoría, guitarra, y muchos dibujitos con ejemplos y vídeos. Una maravilla.</li>
+                <li><a href="http://elclubdelautodidacta.es/">El club del autodidacta</a>. Blog con mucha info sobre armonía (muy bien explicadita, también), entre otras cosas.</li>
+                <li><a href="http://www.rockandrollparamunones.com/">Rock and Roll para Muñones</a>. La web de la que sale el <i>Turbo Manual</i>.</li>
+                <li><a href="http://ateneojazz.com/">Ateneo JAZZ Madrid</a>. Posiblemente, la mejor academia para aprender armonía moderna. Y con muchos cursos online.</li>
+                <li><a href="http://chordgenerator.net">Chord Generator</a>. Con ella hice los diagramas de mis apuntes. Muy fácil de usar. Incluso yo he sido capaz.</li>
+                <li><a href="https://es.wikipedia.org/wiki/Instrumento_transpositor">Instrumento transpositor</a> y <a href="https://en.wikipedia.org/wiki/List_of_transposing_instruments">List of transposing instruments</a> (Wikipedia), para <a href="entiende/transpositores.html">Instrumentos transpositores</a>.</li>
+            </ul>
+        </section>
+
+        <section class="apartado" id="videos">
+            <h2 data-corto="Vídeos">🎬 Vídeos</h2>
+            <!-- PENDIENTE (Juanjo): vídeos sueltos recomendados. Formato: <li><a href="URL">Título</a>. Para qué sirve.</li> -->
+            <p class="pendiente">Por completar.</p>
+        </section>
+
+
+        <nav class="anterior-siguiente" aria-label="Navegación">
+            <a href="index.html" class="anterior">← Portada</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="js/barra_lateral.js"></script>
+        <script src="js/preferencias.js"></script>
+        <script src="datos/acordes-guitarra.js"></script>
+        <script src="js/motor-acordes.js"></script>
+        <script src="js/diagrama.js"></script>
+        <script src="js/sonido.js"></script>
+        <script src="js/pagina.js"></script>
+        <script src="js/pie.js"></script>
+    </body>
+
+</html>

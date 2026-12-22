@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Power chords II: terceras y cuartas · Teoría musical</title>
+        <meta name="description" content="Power chords de terceras mayores y menores y de cuartas, en 6ª y 5ª cuerda, para guitarra y guitalele.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
+            <h1>Power chords II: terceras y cuartas</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Más acordes de dos notas que no son acordes.</p>
+            <p>¿Te acuerdas de las <a href="power-chords-1.html">quintas</a>? ¿De esos acordes que no eran acordes, pero que se
+                utilizaban mucho para tocar metal y rock? Pues vamos a seguir por ese camino.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b>, <b>laúd</b> y
+                <b>mando/bouzuki</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>,
+                <b>M</b>…) y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="terceras">
+            <h2 data-corto="Terceras y cuartas">Terceras y cuartas <span class="nivel m">M</span></h2>
+            <p>Ahora lo que toca es investigar cómo suena si tocamos, en lugar de tónica y quinta, tónica y tercera, o tónica y
+                cuarta. La diferencia es que, en las terceras, ahora sí, hay diferencia entre mayores y menores, porque es
+                precisamente la tercera lo que da carácter mayor o menor al acorde.</p>
+            <p data-solo="guitarra ukelele guitarlele bajo">En las terceras, la nota que les da nombre es la más grave, la de la quinta o sexta cuerda. Suena lioso, pero es
+                lo mismo que hablábamos con los acordes de cejilla de La y Mi. Si lo necesitas, ¡vuelve a leerlo! Como con las
+                quintas, aquí van todos en el quinto traste, pero se mueven por todo el mástil.</p>
+            <p data-solo="laud">En las terceras, la nota que les da nombre es la más grave, la de la 6ª o la 5ª cuerda. Son las
+                mismas formas que en la guitarra. Como con las quintas, aquí van todos en el quinto traste, pero se mueven
+                por todo el mástil. Y fíjate en las cuartas: en el laúd son las dos cuerdas al mismo traste, con un dedo.
+                Normal: el laúd entero está afinado en cuartas.</p>
+            <p data-solo="mandolina bouzuki">En las terceras, la nota que les da nombre es la más grave, la de la 4ª o la 3ª
+                cuerda. En tu instrumento la otra nota cae siempre unos trastes más abajo, en la cuerda siguiente: tres
+                trastes para la tercera mayor, cuatro para la menor y dos para la cuarta. Como con las quintas, aquí van
+                todos en el quinto traste, pero se mueven por todo el mástil.</p>
+            <div class="juego-acordes" data-juego="power2" data-grupo="intervalos"></div>
+            <p class="nota-tabla" data-solo="ukelele">En el ukelele, con la 4ª cuerda aguda (un Sol más agudo que el Do de la 3ª), estos acordes de dos notas no suenan como en la guitarra. Esta página es para guitarra y guitalele.</p>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿por qué la cuarta se llama por la nota de arriba? <span class="nivel m">M</span></summary>
+                <p>Si sabes un poquito de intervalos, ¿qué pasa si al tocar una cuarta consideramos que la tónica es la nota
+                    aguda? Pues que, en realidad, estamos tocando una quinta dada la vuelta: con La abajo y Re arriba, lo que
+                    suena es un Re5 con el La en el bajo. Por eso, en todo el portal (como en <a
+                        href="../entiende/acordes/dos-notas.html">Formación de acordes</a>), la cuarta se nombra por la nota de
+                    arriba: <b>Re(4ª)</b>.</p>
+                <label class="interruptor-intervalos"><input type="checkbox" class="ver-intervalos" data-grupo="intervalos">
+                    Ver en los diagramas los grados en vez de los dedos</label>
+            </details>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="acordes-con-bajo.html" class="anterior">← Acordes con bajo</a>
+            <a href="cejilla-3.html" class="siguiente">Acordes con cejilla III: Re →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-2.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

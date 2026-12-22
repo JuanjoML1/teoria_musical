@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Ritmos I · Teoría musical</title>
-        <meta name="description" content="Los primeros rasgueos para guitarra, ukelele y guitarlele, con un reproductor para practicarlos.">
+        <meta name="description" content="Los primeros rasgueos para guitarra, ukelele y guitalele, con un reproductor para practicarlos.">
         <link rel="stylesheet" href="../css/colores.css">
         <link rel="stylesheet" href="../css/estilo.css">
         <link rel="stylesheet" href="../css/estilo-texto.css">
@@ -26,11 +26,11 @@
         </header>
 
         <div id="barra-fija">
-            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
             <h1>Ritmos I</h1>
         </div>
 
-        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
         <div id="instrumento-lateral" role="group" aria-label="Instrumento">
             <p class="menu-titulo">Instrumento</p>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
@@ -42,7 +42,7 @@
                 <small>Sol Do Mi La</small>
             </button>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
-                <span>L · Guitarlele</span>
+                <span>E · Guitalele</span>
                 <small>La Re Sol Do Mi La</small>
             </button>
         </div>
@@ -55,8 +55,9 @@
             <p>Aquí tienes los primeros rasgueos. Cada uno tiene su reproductor: dale al ▶, elige el acorde y el tempo, y
                 toca a la vez. Si quieres entender qué es eso del tempo, los tiempos y el compás de cuatro por cuatro,
                 échale un ojo a <a href="../entiende/ritmos-1.html">Entiende los ritmos I</a>.</p>
-            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b> y <b>guitarlele</b>: elige el tuyo con
-                el botón <b>G</b>/<b>U</b>/<b>L</b> y los acordes de los reproductores cambian solos.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b>, <b>laúd</b> y
+                <b>mando/bouzuki</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>,
+                <b>M</b>…) y los acordes de los reproductores cambian solos.</p>
         </div>
 
         <!-- =============================================== -->
@@ -101,7 +102,7 @@
             <h3>Cambios de acorde</h3>
             <p>Por primera vez, vamos a practicar cambios de acorde con ritmo. Cuando cambies de acorde, hazlo en un
                 <b>tiempo 1</b>. Coge dos acordes fáciles (por ejemplo,
-                <span data-solo="guitarra">Mi y La</span><span data-solo="guitarlele">La y Re</span><span
+                <span data-solo="guitarra bajo">Mi y La</span><span data-solo="laud">La y Re</span><span data-solo="mandolina bouzuki">Sol y Re</span><span data-solo="guitarlele">La y Re</span><span
                     data-solo="ukelele">Do y Fa</span>) e intenta tocar los cuatro tiempos (ocho golpes) de cada acorde sin
                 perder el ritmo. Si ves que estos dos acordes te salen fácil, coge otros dos. Sonará mejor o peor, pero tu
                 objetivo es conseguir no tener que parar cuando cambies de acorde.
@@ -168,11 +169,7 @@
             <a href="cejilla-1.html" class="siguiente">Acordes con cejilla I →</a>
         </nav>
 
-        <footer>
-            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
-            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
-            Ritmos I · basado en «Guitarra Rítmica I – Acordes básicos» v1.2, pasado a la web en diciembre de 2026.
-        </footer>
+        <footer></footer>
 
         <script src="../js/barra_lateral.js"></script>
         <script src="../js/preferencias.js"></script>
@@ -182,6 +179,7 @@
         <script src="../js/pagina.js"></script>
         <script src="../js/acordes-abiertos.js"></script>
         <script src="../js/rasgueos.js"></script>
+        <script src="../js/pie.js"></script>
     </body>
 
 </html>

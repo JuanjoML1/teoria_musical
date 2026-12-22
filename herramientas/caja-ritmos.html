@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Caja de ritmos · Teoría musical</title>
+        <meta name="description" content="Caja de ritmos de batería online: compases, tresillos, ritmos euclídeos y pentagrama con notación de batería.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido pagina-herramienta">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Herramientas</p>
+            <h1>Caja de ritmos</h1>
+        </div>
+
+        <div class="caja-ritmos"></div>
+
+        <section class="apartado ayuda-metronomo">
+            <h3>Cómo se usa</h3>
+            <ul>
+                <li><b>Elementos:</b> pulsa los nombres de arriba para añadir o quitar filas: charles, caja, bombo,
+                    platos, toms, pandereta… Pulsa el nombre de una fila para oír cómo suena.</li>
+                <li><b>Golpes:</b> cada casilla es un trozo del compás. Elige a la derecha de los instrumentos qué pone
+                    cada clic: golpe, acento o nota fantasma (muy suave, y en el pentagrama entre paréntesis). Con la caja o
+                    los toms, también rim-shot (parche y aro a la vez; en el pentagrama, «rs»). Lo especial de cada elemento
+                    va en su desplegable: en el charles, «abierto» y «con el pie»; en la caja, «aro». Va en la misma fila.
+ Si la casilla
+                    ya lo tenía, se borra. La fila «Manos» sirve para apuntar con qué mano va cada golpe: D (derecha) o
+                    I (izquierda).</li>
+                <li><b>Compás y subdivisión:</b> en 2/4, 3/4, 4/4 y 5/4 el pulso es la negra; en 6/8, 9/8 y 12/8, la
+                    negra con puntillo, partida en tres corcheas. Con «Tresillos en el pulso» puedes meter un tresillo en
+                    un pulso concreto, aunque el resto vaya en corcheas o semicorcheas. Los golpes que ya tenías se quedan
+                    en su sitio si siguen cabiendo.</li>
+                <li><b>Patrones geométricos:</b> el ritmo dibujado en un círculo, como en <a
+                    href="../entiende/geometria-ritmo.html">La geometría del ritmo</a>. Elige un elemento y repártele
+                    golpes como ritmo euclídeo (lo más uniforme posible), cada tantos pasos, o gíralo.</li>
+                <li><b>Pentagrama:</b> el ritmo escrito con notación de batería. Las dos cosas se pueden plegar para que no
+                    ocupen sitio.</li>
+                <li><b>Código:</b> el ritmo escrito en una línea: una letra por elemento (H charles, S caja,
+                    K bombo, P crash, R ride, A tom 1, B tom 2, F suelo, T pandereta, O charles abierto, L charles con el
+                    pie, X aro, C cencerro, W caja china, Z splash) y detrás los golpes: el número del pulso y su parte (^ en el pulso,
+                    e, +, a; o p, t, k en un tresillo). &lt;4&gt;, &lt;8&gt;, &lt;16&gt; y &lt;T&gt; son todas las negras,
+                    corcheas, semicorcheas o tresillos. Por ejemplo, <code>H&lt;8&gt; S2^4^ K1^3^</code>. Detrás de un golpe
+                    puedes poner <b>&gt;</b> para acentuarlo, <b>(</b> para que sea nota fantasma y <b>!</b> para un rim-shot:
+                    <code>S2^&gt;3e(4^!</code>. Puedes pegar
+                    uno y pulsar «Cargar», o elegirlo en «Mis ritmos».</li>
+            </ul>
+            <p><kbd>Espacio</kbd> empieza y para.</p>
+            <p class="nota-tecnica">Tu último ritmo se guarda en este navegador. Los sonidos son sintéticos: sirven para
+                oír el ritmo, no para grabar un disco.</p>
+        </section>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/vendor/abcjs-basic-min.js"></script>
+        <script src="../datos/ritmos-bateria.js"></script>
+        <script src="../js/caja-ritmos.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

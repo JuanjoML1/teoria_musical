@@ -14,7 +14,7 @@
 // Antes que preferencias.js aplique lo guardado: ?instrumento= manda
 (function () {
     const pedido = new URLSearchParams(location.search).get("instrumento");
-    if (pedido && typeof guardarPreferencia === "function" && ["guitarra", "ukelele", "guitarlele"].includes(pedido)) {
+    if (pedido && typeof guardarPreferencia === "function" && (typeof OPCIONES === "object" ? OPCIONES.instrumento.map(o => o.valor) : ["guitarra", "ukelele", "guitarlele"]).includes(pedido)) {
         guardarPreferencia("instrumento", pedido);
     }
 })();
@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const a = document.createElement("a");
             a.href = "#" + id;
             a.className = "btn-indice";
+            if (h2.parentElement.dataset.solo) a.dataset.solo = h2.parentElement.dataset.solo;   // solo para esos instrumentos
             a.textContent = h2.dataset.corto || h2.textContent.replace(/\s+[BMA](\s+[BMA])*$/, "").trim();
             menu.appendChild(a);
         });

@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Acordes con cejilla II · Teoría musical</title>
-        <meta name="description" content="Cómo tocar cualquier acorde mayor o menor con cejilla en guitarra, ukelele y guitarlele, con una calculadora de cejillas.">
+        <meta name="description" content="Cómo tocar cualquier acorde mayor o menor con cejilla en guitarra, ukelele y guitalele, con una calculadora de cejillas.">
         <link rel="stylesheet" href="../css/colores.css">
         <link rel="stylesheet" href="../css/estilo.css">
         <link rel="stylesheet" href="../css/estilo-texto.css">
@@ -26,11 +26,11 @@
         </header>
 
         <div id="barra-fija">
-            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
             <h1>Acordes con cejilla II</h1>
         </div>
 
-        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
         <div id="instrumento-lateral" role="group" aria-label="Instrumento">
             <p class="menu-titulo">Instrumento</p>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
@@ -42,7 +42,7 @@
                 <small>Sol Do Mi La</small>
             </button>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
-                <span>L · Guitarlele</span>
+                <span>E · Guitalele</span>
                 <small>La Re Sol Do Mi La</small>
             </button>
         </div>
@@ -56,8 +56,9 @@
                 La primera es fácil (creo), pero… ¿y la segunda? Por si acaso, repaso rápido. Mi truco: <b>las notas que
                 acaban en «i» tienen sólo medio tono por encima de ellas</b>. Es decir, de Do a Re hay un tono. De Sol a La
                 hay un tono, pero de Mi a Fa sólo medio, y de Si a Do otro medio nada más.</p>
-            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b> y <b>guitarlele</b>: elige el tuyo con
-                el botón <b>G</b>/<b>U</b>/<b>L</b> y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b>, <b>laúd</b> y
+                <b>mando/bouzuki</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>,
+                <b>M</b>…) y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
         </div>
 
         <!-- =============================================== -->
@@ -65,10 +66,34 @@
             <h2 data-corto="Cualquier acorde">Cualquier acorde con cejilla <span class="nivel b">B</span></h2>
             <p>¿Y esto para qué? Para adentrarnos en el fantabuloso mundo de las cejillas. Cuando tengamos un acorde
                 CUALQUIERA podemos tocarlo como cejilla de
-                <span data-solo="guitarra">La o de Mi</span><span data-solo="guitarlele">Re o de La</span><span
+                <span data-solo="guitarra bajo">La o de Mi</span><span data-solo="laud mandolina bouzuki">Re o de Sol</span><span data-solo="guitarlele">Re o de La</span><span
                 data-solo="ukelele">La o de Sol</span>. Vamos a echar cuentas.</p>
             <p>Por ejemplo, vamos a coger un acorde raro que nos puede aparecer: Sol#m, o G#m, que es lo mismo. ¿Cómo lo
                 tocamos? Reglas fáciles con el ejemplo:</p>
+            <div data-solo="laud">
+                <div class="tabla-desliza">
+                    <table class="reglas-cejilla">
+                        <thead><tr><th>Regla</th><th>Con Sol#m</th></tr></thead>
+                        <tbody>
+                            <tr><td>1. Elige la forma: la de Re, con la tónica en la 5ª cuerda, o la de Sol, con la tónica en la 4ª. La que te quede más abajo en el mástil.</td><td>Sol# está en el traste 2 de la 4ª (Fa#, Sol, Sol#): forma de Sol.</td></tr>
+                            <tr><td>2. Si el acorde es mayor, la forma mayor, y si es menor… ¡sorpresa! ¡La menor!</td><td>Sol#m es menor: forma de Solm.</td></tr>
+                            <tr><td>3. Pon la tónica de la forma en el traste de la nota que buscas. El resto de la forma va detrás.</td><td>La tónica, en el traste 2 de la 4ª: <b>x x 2 4 4 2</b>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div data-solo="mandolina bouzuki">
+                <div class="tabla-desliza">
+                    <table class="reglas-cejilla">
+                        <thead><tr><th>Regla</th><th>Con Sol#m</th></tr></thead>
+                        <tbody>
+                            <tr><td>1. Busca el acorde (Re o Sol) que está más cerca <b>por debajo</b>.</td><td>En este caso es Sol: el acorde será Sol con cejilla en algún traste.</td></tr>
+                            <tr><td>2. Si el acorde es mayor, quédate con ese acorde mayor, y si es menor… ¡sorpresa! ¡Quédate con el acorde menor!</td><td>Vale, esta es fácil. Sol#m es menor, por lo que nos quedamos con Sol menor.</td></tr>
+                            <tr><td>3. Cuenta los semitonos desde ese acorde hasta el que quieres tocar, y pon ahí la cejilla.</td><td>Sol#: un semitono. Pues entonces será <b>Solmcej1</b>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
             <div data-solo="guitarra">
                 <div class="tabla-desliza">
                     <table class="reglas-cejilla">
@@ -109,6 +134,28 @@
             <p>Entonces, ¿qué debemos saber? Contar. Es más, deberías saber directamente qué traste corresponde a qué nota,
                 pero eso te saldrá a base de tocar mucho. Te dejo la chuleta según el traste (recuerda que en el traste 12
                 todo comienza de nuevo):</p>
+            <div data-solo="laud">
+                <div class="tabla-desliza">
+                    <table class="chuleta-trastes">
+                        <thead><tr><th>Traste</th><th>1</th><th>2</th><th>3</th><th>4</th><th class="marca">5</th><th>6</th><th class="marca">7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead>
+                        <tbody>
+                            <tr><th>5ª (Do#)</th><td>Re</td><td>Re#</td><td>Mi</td><td>Fa</td><td class="marca">Fa#</td><td>Sol</td><td class="marca">Sol#</td><td>La</td><td>Sib</td><td>Si</td><td>Do</td></tr>
+                            <tr><th>4ª (Fa#)</th><td>Sol</td><td>Sol#</td><td>La</td><td>Sib</td><td class="marca">Si</td><td>Do</td><td class="marca">Do#</td><td>Re</td><td>Re#</td><td>Mi</td><td>Fa</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div data-solo="mandolina bouzuki">
+                <div class="tabla-desliza">
+                    <table class="chuleta-trastes">
+                        <thead><tr><th>Traste</th><th>1</th><th>2</th><th>3</th><th>4</th><th class="marca">5</th><th>6</th><th class="marca">7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead>
+                        <tbody>
+                            <tr><th>3ª (Re)</th><td>Re#</td><td>Mi</td><td>Fa</td><td>Fa#</td><td class="marca">Sol</td><td>Sol#</td><td class="marca">La</td><td>Sib</td><td>Si</td><td>Do</td><td>Do#</td></tr>
+                            <tr><th>4ª (Sol)</th><td>Sol#</td><td>La</td><td>Sib</td><td>Si</td><td class="marca">Do</td><td>Do#</td><td class="marca">Re</td><td>Re#</td><td>Mi</td><td>Fa</td><td>Fa#</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
             <div data-solo="guitarra">
                 <div class="tabla-desliza">
                     <table class="chuleta-trastes">
@@ -153,11 +200,15 @@
         <section class="apartado" id="tres-formas">
             <h2 data-corto="Un acorde, tres formas">Un acorde, tres formas <span class="nivel b">B</span></h2>
             <p>¡Pero en la chuleta hay acordes que ya conocemos! ¿Cómo que
-                <span data-solo="guitarra">Do es La con cejilla 3</span><span data-solo="guitarlele">Fa es Re con cejilla
+                <span data-solo="guitarra bajo">Do es La con cejilla 3</span><span data-solo="laud">La es la forma de Sol con la tónica en el traste 3</span><span data-solo="mandolina bouzuki">La es Sol con cejilla 2</span><span data-solo="guitarlele">Fa es Re con cejilla
                 3</span><span data-solo="ukelele">Do es La con cejilla 3</span>? Pues sí. Y esto nos abre un nuevo
                 universo de luz y color. Mira: si queremos tocar, por ejemplo, un
-                <span data-solo="guitarra">Do mayor, ahora podemos tocarlo con la posición abierta (la del principio),
-                como Lacej3 o como Micej8</span><span data-solo="guitarlele">Fa mayor, ahora podemos tocarlo con la
+                <span data-solo="guitarra bajo">Do mayor, ahora podemos tocarlo con la posición abierta (la del principio),
+                como Lacej3 o como Micej8</span><span data-solo="laud">La mayor, ahora podemos tocarlo con la posición
+                abierta (la del principio), con la forma de Sol (tónica en el traste 2 de la 4ª) o con la de Re (tónica en
+                el traste 7 de la 5ª)</span><span data-solo="mandolina">La mayor, ahora podemos tocarlo con la posición
+                abierta (la del principio), como Solcej2 o como Recej7</span><span data-solo="bouzuki">La mayor, ahora
+                podemos tocarlo con la posición abierta (que, mira por dónde, es justo Solcej2) o como Recej7</span><span data-solo="guitarlele">Fa mayor, ahora podemos tocarlo con la
                 posición abierta (la del principio), como Recej3 o como Lacej8</span><span data-solo="ukelele">Do mayor,
                 ahora podemos tocarlo con la posición abierta (la del principio), como Lacej3 o como Solcej5</span>.</p>
             <div class="juego-acordes" data-juego="cejilla2" data-grupo="ejemplo"></div>
@@ -174,26 +225,24 @@
         </section>
 
         <nav class="anterior-siguiente" aria-label="Navegación entre temas">
-            <a href="dominante-1.html" class="anterior">← Acordes de dominante I</a>
-            <span class="siguiente pronto">Acordes menores de séptima → <small>próximamente</small></span>
+            <a href="menores-7.html" class="anterior">← Acordes menores de séptima</a>
+            <a href="ritmos-2.html" class="siguiente">Ritmos II →</a>
         </nav>
 
-        <footer>
-            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
-            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
-            Acordes con cejilla II · basado en «Guitarra Rítmica I – Acordes básicos» v1.2, pasado a la web en diciembre de 2026.
-        </footer>
+        <footer></footer>
 
         <script src="../js/barra_lateral.js"></script>
         <script src="../js/preferencias.js"></script>
         <script src="../datos/acordes-guitarra.js"></script>
         <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
         <script src="../js/motor-acordes.js"></script>
         <script src="../js/diagrama.js"></script>
         <script src="../js/sonido.js"></script>
         <script src="../js/pagina.js"></script>
         <script src="../js/acordes-abiertos.js"></script>
         <script src="../js/mueve-cejillas.js"></script>
+        <script src="../js/pie.js"></script>
     </body>
 
 </html>

@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Ritmos II · Teoría musical</title>
-        <meta name="description" content="Semicorcheas, síncopas, golpes apagados y bajo-rasgueo para guitarra, ukelele y guitarlele, con reproductor.">
+        <meta name="description" content="Semicorcheas, síncopas, golpes apagados y bajo-rasgueo para guitarra, ukelele y guitalele, con reproductor.">
         <link rel="stylesheet" href="../css/colores.css">
         <link rel="stylesheet" href="../css/estilo.css">
         <link rel="stylesheet" href="../css/estilo-texto.css">
@@ -26,11 +26,11 @@
         </header>
 
         <div id="barra-fija">
-            <p class="miga"><a href="../index.html">Teoría musical</a> › Instrumentos</p>
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
             <h1>Ritmos II</h1>
         </div>
 
-        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
         <div id="instrumento-lateral" role="group" aria-label="Instrumento">
             <p class="menu-titulo">Instrumento</p>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
@@ -42,7 +42,7 @@
                 <small>Sol Do Mi La</small>
             </button>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
-                <span>L · Guitarlele</span>
+                <span>E · Guitalele</span>
                 <small>La Re Sol Do Mi La</small>
             </button>
         </div>
@@ -56,7 +56,7 @@
                 sin tocar. Aquí vamos a meter cuatro cosas nuevas: golpes el doble de rápidos (semicorcheas), golpes a
                 destiempo (síncopas), golpes que no suenan a nota (el golpe apagado) y golpes de una sola cuerda (el
                 bajo). Con eso ya puedes tocar casi cualquier canción.</p>
-            <p class="aviso-nivel">Como siempre: elige tu instrumento con el botón <b>G</b>/<b>U</b>/<b>L</b>, dale al ▶ y toca
+            <p class="aviso-nivel">Como siempre: elige tu instrumento con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>, <b>M</b>…), dale al ▶ y toca
                 a la vez. Empieza despacio. Despacio de verdad.</p>
         </div>
 
@@ -159,13 +159,20 @@
                 más grave del acorde</b>, el <b>bajo</b>, y luego rasgueas el resto. En los diagramas, el bajo es el círculo
                 con la B.</p>
             <p>El bajo es casi siempre la tónica, la nota que da nombre al acorde.
-                <span data-solo="guitarra">En la guitarra: en Mi, Mim, Sol y Fa, la 6ª cuerda; en La, Lam, Do y Si7, la 5ª;
+                <span data-solo="guitarra bajo">En la guitarra: en Mi, Mim, Sol y Fa, la 6ª cuerda; en La, Lam, Do y Si7, la 5ª;
                     en Re y Rem, la 4ª.</span>
-                <span data-solo="guitarlele">En el guitarlele: en La, Lam, Do y Sib, la 6ª cuerda; en Re, Rem, Fa y Mi7, la
+                <span data-solo="guitarlele">En el guitalele: en La, Lam, Do y Sib, la 6ª cuerda; en Re, Rem, Fa y Mi7, la
                     5ª; en Sol y Solm, la 4ª.</span>
                 <span data-solo="ukelele">En el ukelele hay truco: como la 4ª cuerda es un Sol agudo, la nota más grave
                     del acorde no siempre es la tónica, y el bajo no suena muy grave. Funciona igual, pero luce más en
-                    guitarra y guitarlele.</span>
+                    guitarra y guitalele.</span>
+                <span data-solo="laud">En el laúd: en Re, Mi y Mim, la 5ª cuerda; en Sol, La y Lam, la 4ª. En el Do y en
+                    el Rem de los primeros acordes la nota más grave no es la tónica (es un Mi y un La): no pasa nada,
+                    funciona igual.</span>
+                <span data-solo="mandolina bouzuki">En tu instrumento hay truco: como en casi todos los acordes suenan las
+                    cuatro cuerdas, el bajo es siempre la 4ª, y muchas veces no es la tónica, sino la quinta o la tercera
+                    (en Do, por ejemplo, es el Sol al aire). No pasa nada: el «bum, chas» funciona igual. El bajo alterno
+                    será casi siempre la 3ª.</span>
             </p>
             <p>Para que el bajo «camine», no se repite siempre la misma nota: se alterna entre dos. En los diagramas los
                 distinguimos así:</p>
@@ -202,15 +209,11 @@
         </section>
 
         <nav class="anterior-siguiente" aria-label="Navegación entre temas">
-            <a href="ritmos-1.html" class="anterior">← Ritmos I</a>
-            <a href="../entiende/ritmos-2.html" class="siguiente">Entiende los ritmos II →</a>
+            <a href="cejilla-2.html" class="anterior">← Acordes con cejilla II</a>
+            <a href="power-chords-1.html" class="siguiente">Power chords I: quintas →</a>
         </nav>
 
-        <footer>
-            ¿Has encontrado una errata, algo incorrecto o se te ocurre cómo mejorarlo? ¡Dilo! Escríbeme a
-            <a href="mailto:juanjose.moreno.labella@gmail.com">juanjose.moreno.labella@gmail.com</a>.<br>
-            Ritmos II · diciembre de 2026.
-        </footer>
+        <footer></footer>
 
         <script src="../js/barra_lateral.js"></script>
         <script src="../js/preferencias.js"></script>
@@ -220,6 +223,7 @@
         <script src="../js/pagina.js"></script>
         <script src="../js/acordes-abiertos.js"></script>
         <script src="../js/rasgueos.js"></script>
+        <script src="../js/pie.js"></script>
     </body>
 
 </html>

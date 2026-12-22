@@ -885,7 +885,11 @@ body.dark .punto-oido text { fill: #121212; }
 
 body.instrumento-guitarra [data-solo~="guitarra"],
 body.instrumento-ukelele [data-solo~="ukelele"],
-body.instrumento-guitarlele [data-solo~="guitarlele"] {
+body.instrumento-guitarlele [data-solo~="guitarlele"],
+body.instrumento-bajo [data-solo~="bajo"],
+body.instrumento-mandolina [data-solo~="mandolina"],
+body.instrumento-bouzuki [data-solo~="bouzuki"],
+body.instrumento-laud [data-solo~="laud"] {
     display: revert !important;
 }
 
@@ -2474,3 +2478,383 @@ body.instrumento-ukelele .secuencia-acorde .diagrama-sonoro { width: 80%; }
     margin: 0.35em 0;
 }
 .leyenda-bajos .flecha { flex: none; width: 34px; height: auto; }
+
+/* Sigue tocando (instrumento/index.html): número de paso de la ruta */
+.ruta-toca .rejilla { padding-top: 6px; }
+.ruta-toca .tarjeta { padding-bottom: 1.1em; }
+.ruta-toca .paso {
+    position: absolute;
+    right: 0.7em;
+    bottom: 0.6em;
+    min-width: 1.7em;
+    height: 1.7em;
+    padding: 0 0.3em;
+    border-radius: 0.85em;
+    background: var(--estribillo);
+    color: var(--bg);
+    font-size: 0.8em;
+    font-weight: bold;
+    line-height: 1.7em;
+    text-align: center;
+}
+.ruta-toca .tarjeta.pronto .paso { background: var(--linea-clara); color: var(--texto); }
+
+/* -----------------------------------------------------
+   La geometría del ritmo (entiende/geometria-ritmo.html, reloj-ritmo.js)
+   ----------------------------------------------------- */
+.reloj-ritmo {
+    margin: 1em 0 1.3em;
+    padding: 0.8em 1em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 12px;
+    background: var(--bg-listas);
+}
+
+.reloj-ritmo [hidden] { display: none !important; }
+
+.rr-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) 1fr;
+    gap: 1.2em;
+    align-items: center;
+}
+
+.rr-svg { display: block; width: 100%; height: auto; user-select: none; }
+.rr-circulo { fill: none; stroke: var(--linea-clara); stroke-width: 1.5; }
+.rr-circulo.fino { stroke-dasharray: 2 4; }
+.rr-marca { stroke: var(--texto); stroke-width: 2.5; stroke-linecap: round; opacity: 0.55; }
+.rr-poligono { fill-opacity: 0.13; stroke-width: 2.5; stroke-linejoin: round; }
+.rr-punto { fill: var(--linea-clara); transition: r 0.08s; }
+.rr-punto.on { stroke: var(--bg); stroke-width: 2; }
+.rr-punto.on.suena { r: 12; }
+.rr-toque { fill: transparent; cursor: pointer; }
+.rr-toque:hover { fill: var(--hover-lista); fill-opacity: 0.5; }
+.rr-aguja { stroke: var(--texto); stroke-width: 2; stroke-linecap: round; opacity: 0.6; }
+
+.rr-lado { min-width: 0; }
+
+.rr-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 0.6em;
+}
+
+.rr-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0.45em 0;
+}
+
+.rr-fila input[type=range] { flex: 1; min-width: 90px; accent-color: var(--estribillo); }
+.rr-fila b { min-width: 1.5em; }
+.rr-fila select {
+    padding: 0.25em 0.4em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+}
+
+.rr-boton {
+    min-width: 2.4em;
+    padding: 0.3em 0.5em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.rr-boton:hover { background: var(--hover-lista); }
+
+.rr-info {
+    min-height: 2.8em;
+    margin: 0.5em 0;
+    font-size: 0.95em;
+}
+
+.rr-play {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--estribillo);
+    color: var(--bg);
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.rr-tempo-v { min-width: 2em; font-variant-numeric: tabular-nums; }
+.rr-pequeno { font-size: 0.88em; opacity: 0.8; }
+
+.rr-filas { margin-top: 0.7em; }
+
+.rr-fila-casillas {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    margin: 4px 0;
+}
+
+.rr-nombre {
+    width: 4.5em;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.rr-casillas {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+}
+
+.rr-casilla {
+    height: 18px;
+    border-radius: 3px;
+    background: var(--bg);
+    border: 1px solid var(--linea-clara);
+}
+
+.rr-casilla.pulso { margin-left: 4px; }
+.rr-editable .rr-casilla { cursor: pointer; }
+.rr-casilla.suena { outline: 2px solid var(--texto); outline-offset: -1px; }
+
+.rr-pareja {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
+}
+
+.rr-pareja .rr-cuerpo { grid-template-columns: 1fr; }
+.rr-titulo { margin: 0.5em 0 0; font-weight: bold; text-align: center; }
+
+@media (max-width: 700px) {
+    .rr-cuerpo { grid-template-columns: 1fr; }
+    .rr-svg { max-width: 300px; margin: 0 auto; }
+    .rr-pareja { grid-template-columns: 1fr; }
+}
+
+/* Progresión que suena (acordes-abiertos.js, .progresion) */
+.progresion {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin: 0.6em 0 1em;
+    padding: 0.6em 0.8em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 10px;
+    background: var(--bg-listas);
+    overflow-x: auto;
+}
+.progresion-play {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: var(--estribillo);
+    color: var(--bg);
+    font-size: 1.2em;
+    cursor: pointer;
+}
+.progresion-acordes { display: flex; gap: 0.5em; }
+.progresion-acorde {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 110px;
+    padding: 0.3em;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: none;
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+}
+.progresion-acorde svg { width: 100%; height: auto; }
+.progresion-acorde.sonando { border-color: var(--estribillo); background: var(--hover-lista); }
+
+/* Practica los ritmos: cada grupo de tarjetas, en un desplegable cerrado */
+.catalogo-ritmos:has(.desplegable-ritmos) { display: block; }
+.desplegable-ritmos {
+    margin: 0 0 6px;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+}
+.desplegable-ritmos > summary {
+    padding: 0.5em 0.8em;
+    cursor: pointer;
+    font-weight: bold;
+    list-style-position: inside;
+}
+.desplegable-ritmos > summary:hover { background: var(--hover-lista); border-radius: 8px; }
+.desplegable-ritmos .elegido-grupo { font-weight: normal; color: var(--estribillo); }
+.desplegable-ritmos.con-elegido { border-color: var(--estribillo); }
+.tarjetas-grupo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    padding: 0 0.6em 0.7em;
+}
+
+/* Cambios de acorde: acordes por grupo y niveles de ayuda («Diagramas») */
+.cambios-elegir { flex-direction: column; flex-wrap: nowrap; gap: 6px; flex: 1; min-width: 0; }
+.cambios-grupo { display: flex; align-items: baseline; gap: 8px; }
+.cambios-grupo-nombre {
+    flex: none;
+    width: 8.5em;
+    font-size: 0.85em;
+    opacity: 0.7;
+    text-align: right;
+}
+.cambios-grupo-acordes { display: flex; flex-wrap: wrap; gap: 4px; }
+.cambios-grupo-acordes button {
+    padding: 4px 10px;
+    border: 1px solid var(--linea-clara);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+}
+.cambios-grupo-acordes button.activo {
+    border-color: var(--estribillo);
+    background: var(--estribillo);
+    color: var(--bg);
+    font-weight: bold;
+}
+.cambios-fila-acordes { align-items: flex-start; }
+.cambios-acordes[data-ver="todos"] .cambios-ahora {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+    max-width: 560px;
+}
+.cambios-mini { width: 96px; padding: 4px; border: 2px solid transparent; border-radius: 8px; opacity: 0.55; }
+.cambios-mini .cambios-nombre { font-size: 1.1em; }
+.cambios-mini.toca { border-color: var(--estribillo); opacity: 1; background: var(--hover-lista); }
+.cambios-mini .diagrama { display: block; width: 100%; height: auto; }
+.cambios-acordes[data-ver="ninguno"] .cambios-nombre { font-size: 2.6em; }
+.cambios-acordes[data-ver="todos"] .cambios-escenario { flex-wrap: wrap; }
+@media (max-width: 600px) {
+    .cambios-grupo { flex-direction: column; gap: 2px; }
+    .cambios-grupo-nombre { width: auto; text-align: left; }
+}
+
+/* Enlace al diccionario en cada acorde */
+.acorde-abierto figcaption .ir-diccionario { margin-left: 0.4em; text-decoration: none; font-size: 0.85em; opacity: 0.75; }
+.acorde-abierto figcaption .ir-diccionario:hover { opacity: 1; }
+.acorde-abierto figcaption .en + .ir-diccionario { margin-left: auto; }
+
+/* Instrumentos transpositores (entiende/transpositores.html, transpositor.js) */
+.transpositor {
+    margin: 0.8em 0 1.2em;
+    padding: 0.8em 1em;
+    border: 1px solid var(--linea-clara);
+    border-radius: 12px;
+    background: var(--bg-listas);
+}
+.tr-control { display: flex; align-items: center; gap: 10px; margin-bottom: 0.6em; flex-wrap: wrap; }
+.tr-control input { flex: 1; min-width: 140px; max-width: 320px; accent-color: var(--estribillo); }
+.tr-valor { min-width: 6em; }
+.tr-rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 600px) { .tr-rejilla { grid-template-columns: repeat(2, 1fr); } }
+.tr-etiquetas { display: none; }
+.tr-acorde {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 4px 6px;
+    border: 1px solid var(--linea-clara);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+}
+.tr-acorde:hover { background: var(--hover-lista); }
+.tr-acorde .diagrama { width: 100%; max-width: 120px; height: auto; }
+.tr-nombres { display: flex; align-items: baseline; gap: 4px; flex-wrap: nowrap; white-space: nowrap; justify-content: center; }
+.tr-tocas { font-size: 0.9em; opacity: 0.75; }
+.tr-flecha { opacity: 0.5; }
+.tr-suena { font-weight: bold; font-size: 1.15em; color: var(--estribillo); }
+.tr-acorde:not(.movido) .tr-flecha, .tr-acorde:not(.movido) .tr-tocas { display: none; }
+.tr-pista { margin: 0.5em 0 0; font-size: 0.85em; opacity: 0.7; }
+
+/* Modo bajo: en las páginas de acordes, la nota del bajo de cada acorde */
+.aviso-bajo {
+    margin: 0.5em 0 0.8em;
+    padding: 0.6em 0.9em;
+    border-left: 4px solid var(--estribillo);
+    border-radius: 6px;
+    background: var(--bg-listas);
+}
+.acorde-bajo .cuerpo-acorde { grid-template-columns: minmax(90px, 140px) 1fr; align-items: center; }
+.nota-bajo { margin: 0; font-size: 1.05em; }
+.nota-bajo b { font-size: 1.3em; color: var(--estribillo); }
+
+
+/* Transpositores: guitarra, ukelele y bajo */
+.diagramas-info.familia { margin: 0.8em 0 1em; }
+.diagramas-info.familia .diagrama-info { width: 140px; margin: 0; cursor: pointer; }
+.diagramas-info.familia .diagrama { width: 120px; }
+.diagramas-info.familia .cuatro .diagrama { width: 88px; }
+.diagramas-info.familia figcaption { font-size: 0.85em; }
+
+/* Practica: Encuentra la nota */
+.encuentra-nota { margin: 0.5em 0 1em; }
+.en-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3em 1em; }
+.en-objetivo { margin: 0.2em 0; font-size: 1.2em; }
+.en-objetivo .en-nota { font-size: 1.8em; color: var(--estribillo); margin: 0 0.15em; }
+.en-objetivo .en-quedan { font-size: 0.8em; opacity: 0.75; }
+.en-marcador { margin: 0.2em 0; font-size: 0.95em; }
+.en-mastil { margin: 0.3em 0; }
+.en-svg { max-width: none; margin: 0 auto; }
+.en-svg .en-casilla { fill: transparent; cursor: pointer; }
+.en-svg .en-casilla:hover { fill: var(--hover-lista); }
+.en-svg .apagada { opacity: 0.25; }
+.en-punto { pointer-events: none; }
+.en-punto.acierto circle { fill: #2e8b57; }
+.en-punto.fallo circle { fill: var(--acorde-gr); }
+.en-punto.pista circle { fill: var(--estribillo); opacity: 0.6; }
+.en-punto text { fill: #fff; font-family: Arial, sans-serif; text-anchor: middle; font-weight: bold; font-size: 12px; }
+.en-punto text.media { font-size: 11px; }
+.en-punto text.larga { font-size: 9px; }
+body.dark .en-punto.acierto circle { fill: #5fc98d; }
+body.dark .en-punto text { fill: #121212; }
+.en-acciones { display: flex; gap: 0.5em; flex-wrap: wrap; margin: 0.5em 0 0.8em; }
+.en-acciones button {
+    padding: 0.45em 1em; border: 1px solid var(--linea-clara); border-radius: 18px;
+    background: var(--bg-listas); color: var(--texto); font: inherit; cursor: pointer;
+}
+.en-opciones { display: grid; gap: 0.2em; padding: 0.6em 0.8em; border-radius: 8px; background: var(--bg-listas); }
+.en-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.8em; }
+.en-fila > span { min-width: 6.5em; font-weight: bold; font-size: 0.9em; }
+.en-fila .botones-mapa { margin: 0.2em 0; }
+
+/* Afinador: modo (por cuerdas / cromático), afinación más grave y La de referencia */
+.afinador-modos {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 0.5em 1em; margin: 0 0 0.6em; font-size: 0.95em;
+}
+.botones-modo { display: flex; border: 1px solid var(--linea-clara); border-radius: 18px; overflow: hidden; }
+.botones-modo button {
+    padding: 0.4em 0.9em; border: none; background: var(--bg-listas); color: var(--texto);
+    font: inherit; cursor: pointer;
+}
+.botones-modo button[aria-pressed="true"] { background: var(--estribillo); color: var(--bg); font-weight: bold; }
+.afinador-desplazamiento select, .afinador-la input {
+    font: inherit; padding: 0.2em 0.3em; border: 1px solid var(--linea-clara); border-radius: 6px;
+    background: var(--bg); color: var(--texto);
+}
+.afinador-la input { width: 4.2em; }
+.afinador.modo-cromatico .afinador-desplazamiento,
+.afinador.modo-cromatico .selector-cuerda { display: none; }

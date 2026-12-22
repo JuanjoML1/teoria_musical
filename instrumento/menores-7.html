@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes menores de séptima · Teoría musical</title>
+        <meta name="description" content="Los acordes menores de séptima (m7) en guitarra, ukelele y guitalele: Lam7, Mim7, Rem7…">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
+            <h1>Acordes menores de séptima</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Ni tan tristes como los menores ni tan alegres como los mayores.</p>
+            <p>Estos acordes, aunque tengan la séptima menor, como los de <a href="dominante-1.html">dominante</a>, no son
+                inestables. Suenan «menos menores» que los menores: a medio camino entre los mayores y los menores.</p>
+            <p>Se utilizan mucho menos que toooooodos los anteriores, pero le dan un color especial (como Sevilla) a lo que
+                estés tocando. Una vez más, prueba a sustituir alguno cuando toques, a ver qué pasa.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b>, <b>laúd</b> y
+                <b>mando/bouzuki</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>,
+                <b>M</b>…) y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="menores7">
+            <h2 data-corto="Acordes menores de séptima">Acordes menores de séptima <span class="nivel b">B</span></h2>
+            <p>Los vamos a escribir como «Lam7» (La menor séptima), «Mim7» (Mi menor séptima)… Y, como pasaba con los de
+                séptima, son variaciones sobre los acordes menores que ya te sabes: casi siempre se trata de quitar un dedo
+                o de poner uno más. Hay varios con más de una posición: prueba el que mejor te suene y el que mejor sepas
+                tocar, pero intenta dominarlos todos.</p>
+
+            <div class="juego-acordes" data-juego="menores7" data-grupo="menores7"></div>
+
+            <p class="nota-tabla" data-solo="guitarra">* Mim7 (1) es probablemente el acorde más fácil de toda la guitarra:
+                un dedo y todas las cuerdas al aire.</p>
+            <p class="nota-tabla" data-solo="guitarlele">* Lam7 (1) es probablemente el acorde más fácil de todo el
+                guitalele: un dedo y todas las cuerdas al aire.</p>
+            <p class="nota-tabla" data-solo="ukelele">* Y en el ukelele, el récord: Lam7 se toca sin poner ningún dedo.
+                Todas las cuerdas al aire.</p>
+            <p class="nota-tabla" data-solo="mandolina">* Mim7 es probablemente el acorde más fácil de todo el mando/bouzuki: un
+                dedo y tres cuerdas al aire.</p>
+            <p class="nota-tabla" data-solo="bouzuki">* Mim7 es probablemente el acorde más fácil de todo el bouzuki: dos
+                dedos y dos cuerdas al aire.</p>
+            <p class="nota-tabla" data-solo="laud">* Rem7 y Lam7 llevan una cejilla en el traste 1. Es pequeñita, pero es
+                cejilla: si todavía te cuesta, toca el Rem o el Lam de siempre, que también funciona.</p>
+
+            <details class="saber-mas">
+                <summary>Para saber más: cómo está hecho un acorde menor de séptima <span class="nivel b">B</span></summary>
+                <p>Están formados por la tónica, la tercera menor, la quinta y la séptima menor: <b>1 – b3 – 5 – b7</b>.
+                    Comparado con el acorde de séptima (1 – 3 – 5 – b7), solo cambia la tercera, que aquí es menor. Y es
+                    justo esa tercera la que hace que el de séptima pida resolver y el menor de séptima no.</p>
+                <label class="interruptor-intervalos"><input type="checkbox" class="ver-intervalos" data-grupo="menores7">
+                    Ver en los diagramas el 1, el b3, el 5 y el b7 en vez de los dedos</label>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="sustituir">
+            <h2 data-corto="Prueba a sustituir">Prueba a sustituir <span class="nivel b">B</span></h2>
+            <p>La forma más fácil de empezar a usarlos: donde una canción tenga un acorde menor, prueba a tocar su menor de
+                séptima. Muchas veces funciona, y la canción gana un color más suave, más «de cantautor». Si no funciona, lo
+                notarás enseguida: vuelve al menor y listo.</p>
+            <p>Escucha la misma progresión dos veces. Primero, con acordes menores:</p>
+            <div class="progresion" data-guitarra="C Am Dm G" data-guitarlele="F Dm Gm C" data-ukelele="C Am Dm G"></div>
+            <p>Y ahora, cambiando los menores por menores de séptima:</p>
+            <div class="progresion" data-guitarra="C Am7 Dm7 G" data-guitarlele="F Dm7 Gm7 C" data-ukelele="C Am7 Dm7 G"></div>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿por qué suenan «menos menores»? <span class="nivel m">M</span></summary>
+                <p>Mira las notas de Lam7: La, Do, Mi y Sol. Ahora quítale el La: Do, Mi y Sol… ¡un Do mayor! Dentro de
+                    cada menor de séptima hay un acorde mayor escondido (el de su relativo mayor), y por eso suenan a mitad
+                    de camino entre los dos mundos. Por la misma razón, Lam7 y Do se pueden cambiar uno por otro muchas
+                    veces. Esto lo verás con calma en <a href="../entiende/acordes/tetradas.html">Formación de acordes</a>.</p>
+            </details>
+            <p class="enlace-herramienta"><a href="../practica/cambios.html">🔁 Practica los cambios de acorde</a> (activa el
+                botón «Menores de 7ª»)</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="dominante-1.html" class="anterior">← Acordes de dominante I</a>
+            <a href="cejilla-2.html" class="siguiente">Acordes con cejilla II →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

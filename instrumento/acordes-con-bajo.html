@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes con bajo · Teoría musical</title>
+        <meta name="description" content="Inversiones (Re/Fa#, Lam/Sol…) y acordes con bajo alterado en guitarra y guitalele.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
+            <h1>Acordes con bajo</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Cuando la nota más grave no es la que da nombre al acorde.</p>
+            <p>Prometo ser breve, pero necesito hacer un pequeño y corto repaso de teoría.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b> y <b>laúd</b>: elige el tuyo con
+                el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>…) y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="inversiones">
+            <h2 data-corto="Inversiones">Inversiones <span class="nivel m">M</span></h2>
+            <p>Un acorde en posición fundamental tiene la tónica (la nota que le da nombre) en el bajo (como nota más grave).
+                Un acorde «fácil», que solo tenga tres notas, cuando no tiene la tónica en el bajo se dice que está
+                <b>invertido</b>. Y según qué nota sea:</p>
+            <ul>
+                <li>Si la nota del bajo es la tercera del acorde, está en <b>primera inversión</b>.</li>
+                <li>Si la nota del bajo es la quinta del acorde, está en <b>segunda inversión</b>.</li>
+                <li>Si la nota del bajo es la séptima del acorde, está en <b>tercera inversión</b>.</li>
+            </ul>
+            <p>En fin. En la guitarra es especialmente importante el uso de las primeras inversiones, porque suenan muy
+                diferentes al acorde del que provienen. La segunda inversión aporta poco, y la tercera suele (repito, SUELE)
+                sonar muy disonante y apenas se utiliza. Pero hay de todo.</p>
+            <p>Por cierto, se escriben como un acorde, una barra y una nota. Por ejemplo, Re/Fa# (D/F#), que quiere decir Re con
+                bajo en Fa sostenido, es decir, Re en primera inversión. (Sí, lo sé. Es difícil. Repasa <a
+                    href="../entiende/acordes/bajo.html">teoría</a> y, sobre todo, ¡pregunta!)</p>
+            <p class="nota-tabla" data-solo="ukelele">En el ukelele, con la 4ª cuerda aguda, la nota más grave de un acorde casi nunca es la que parece, así que las inversiones no funcionan como en la guitarra. Esta página es para guitarra y guitalele.</p>
+            <h3>Segunda inversión</h3>
+            <p>Sobre las segundas inversiones no pongo casi nada; solo un par. ¿Estoy vago? Probablemente. O también puede ser
+                que la quinta del acorde esté en todos los acordes mayores y menores (excepto en Sol mayor) junto a la tónica,
+                o sea, que nos vale la misma posición, pero tocando la cuerda superior a la tónica (esa que tenía la X).</p>
+            <div class="juego-acordes" data-juego="bajo" data-grupo="inv2"></div>
+            <h3>Primera inversión</h3>
+            <p data-solo="laud">Vamos a por los acordes en primera inversión, mayores y menores. Sobre Do/Mi no pongo nada,
+                porque ya lo conoces: el Do de <a href="acordes-abiertos-1.html">Acordes abiertos I</a> es, en realidad, un
+                Do/Mi. Fíjate en cuántos de estos usan una cuerda grave al aire como bajo: el Fa# de la 4ª, el Do# de la 5ª
+                o el Sol# de la 6ª. En el laúd, esas cuerdas al aire son un regalo para los acordes con bajo.</p>
+            <p data-solo="guitarra guitarlele ukelele bajo">Vamos a por los acordes en primera inversión, mayores y menores. Sobre Do/Mi no pongo nada, porque basta con
+                tocar un Do y tocar también la 6ª cuerda al aire (lo tienes en el <a href="../acordes.html#Do%2FMi">diccionario</a>):</p>
+            <div class="juego-acordes" data-juego="bajo" data-grupo="inv1"></div>
+            <h3>Tercera inversión</h3>
+            <p>Cuidado, que vienen curvas. En general, se utilizan como acordes de paso. Con diferencia, el que más uso yo es el
+                Lam7/Sol para ir luego a un Fa. Cuando lo toques sabrás de lo que te hablo, ya verás. Por cierto, cuando un
+                acorde tiene como bajo la séptima, no se suele escribir como, por ejemplo, Domaj7/Si, sino directamente como
+                Do/Si.</p>
+            <p>Los acordes menores con séptima mayor (que aún no hemos visto) son suficientemente disonantes como para que no
+                tenga sentido (casi nunca) tocarlos invertidos.</p>
+            <div class="juego-acordes" data-juego="bajo" data-grupo="inv3"></div>
+            <details class="saber-mas">
+                <summary>Para saber más: dónde está cada nota <span class="nivel m">M</span></summary>
+                <p>Activa los grados y fíjate en la nota más grave de cada acorde: en la primera inversión es la 3, en la segunda la 5 y en la tercera la 7 (o la b7).</p>
+                <label class="interruptor-intervalos"><input type="checkbox" class="ver-intervalos" data-grupo="inv3">
+                    Ver en los diagramas los grados (1, 3, 5…) en vez de los dedos</label>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="alterado">
+            <h2 data-corto="Bajo alterado">Acordes con bajo alterado <span class="nivel a">A</span></h2>
+            <p>Y aquí se abre la veda. Habría que abarcar cada acorde con cada nota «rara» en el bajo, es decir, para Do habría
+                que ver Do/Do#, Do/Re, Do/Re#… y así hasta Do/La (porque Do/Si y Do/Sib ya los hemos visto). Entonces, ¿cuál es
+                el criterio para saber qué acordes están aquí? Muy sencillo: los que más he visto y usado (y me acuerdo), y no
+                han aparecido antes. ¡A por ello!</p>
+            <div class="juego-acordes" data-juego="bajo" data-grupo="alterado"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="acordes-abiertos-2.html" class="anterior">← Acordes abiertos II: alternativas</a>
+            <a href="power-chords-2.html" class="siguiente">Power chords II: terceras y cuartas →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-2.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

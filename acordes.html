@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Diccionario de acordes · Teoría musical</title>
-        <meta name="description" content="Posiciones de acordes para guitarra, ukelele y guitarlele.">
+        <meta name="description" content="Posiciones de acordes para guitarra, ukelele y guitalele, y bajo.">
         <link rel="stylesheet" href="css/colores.css">
         <link rel="stylesheet" href="css/estilo.css">
         <link rel="stylesheet" href="css/estilo-texto.css">
@@ -36,7 +36,7 @@
             </div>
         </div>
 
-        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
         <div id="instrumento-lateral" role="group" aria-label="Instrumento">
             <p class="menu-titulo">Instrumento</p>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
@@ -48,7 +48,7 @@
                 <small>Sol Do Mi La</small>
             </button>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
-                <span>L · Guitarlele</span>
+                <span>E · Guitalele</span>
                 <small>La Re Sol Do Mi La</small>
             </button>
         </div>
@@ -57,6 +57,7 @@
             <div class="resumen-cabecera">
                 <h2 id="resumen-nombre"></h2>
                 <button id="btn-escuchar" class="btn-escuchar" title="Escuchar" aria-label="Escuchar">▶</button>
+                <a id="ir-otro-diccionario" class="ir-otro-diccionario" href="#"></a>
             </div>
             <p id="resumen-descripcion"></p>
             <p class="formula" id="resumen-formula"></p>
@@ -66,10 +67,7 @@
 
         <main id="resultados"></main>
 
-        <footer>
-            Posiciones de guitarra tomadas de los apuntes <em>Guitarra Rítmica I</em> y <em>II</em>.
-            En ukelele y guitarlele se obtienen a partir de ellas.
-        </footer>
+        <footer></footer>
 
         <script src="js/barra_lateral.js"></script>
         <script src="js/preferencias.js"></script>
@@ -78,6 +76,7 @@
         <script src="js/diagrama.js"></script>
         <script src="js/sonido.js"></script>
         <script src="js/diccionario.js"></script>
+        <script src="js/pie.js"></script>
     </body>
 
 </html>

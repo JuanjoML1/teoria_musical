@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes de séptima mayor · Teoría musical</title>
+        <meta name="description" content="Los acordes maj7 y los menores con séptima mayor (mmaj7) en guitarra, ukelele y guitalele.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
+            <h1>Acordes de séptima mayor</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Color de jazz y bossa.</p>
+            <p>Más acordes. Estos son muy sencillitos, pero como se utilizan poco, los vemos ahora. Aunque se ven mucho menos,
+                le dan más color a tu forma de tocar. Lo característico de estos es que tienen, como dice su nombre, la séptima
+                mayor. Si son mayores, serán <b>1 – 3 – 5 – 7</b>. Si son menores, <b>1 – b3 – 5 – 7</b>.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b>, <b>laúd</b> y
+                <b>mando/bouzuki</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>,
+                <b>M</b>…) y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="maj7">
+            <h2 data-corto="maj7">Mayores de séptima mayor (maj7) <span class="nivel m">M</span></h2>
+            <p>Estos acordes se utilizan mucho en jazz, bossa, samba y estilos así, aunque hay muchos ejemplos en música pop y
+                rock más oída.</p>
+            <div class="juego-acordes" data-juego="maj7" data-grupo="maj7"></div>
+            <details class="saber-mas">
+                <summary>Para saber más: de qué están hechos <span class="nivel m">M</span></summary>
+                <p>Estructura: <b>1 – 3 – 5 – 7</b>. Compáralo con el de séptima (1 – 3 – 5 – b7): la séptima mayor está a un semitono de la tónica, y eso le da ese sonido tan «flotante».</p>
+                <label class="interruptor-intervalos"><input type="checkbox" class="ver-intervalos" data-grupo="maj7">
+                    Ver en los diagramas los grados (1, 3, 5…) en vez de los dedos</label>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="mmaj7">
+            <h2 data-corto="mmaj7">Menores de séptima mayor (mmaj7) <span class="nivel a">A</span></h2>
+            <p>Y si los anteriores los vas a ver poco, estos ya ni te cuento. En la música «habitual» prácticamente no existen.
+                ¡Pero qué bien suenan cuando se saben utilizar! Por cierto, si te da la impresión de que estás tocando algo mal
+                porque suena a rayos, tranquilo, vas bien: estos acordes son muy (MUY) disonantes:</p>
+            <div class="juego-acordes" data-juego="maj7" data-grupo="mmaj7"></div>
+            <p class="nota-tabla" data-solo="bouzuki">El Lamaj7 y el Lammaj7 se van al traste 6: con la 1ª en Re, más abajo
+                no hay ninguna forma cómoda de tenerlos completos.</p>
+            <details class="saber-mas">
+                <summary>Para saber más: de qué están hechos <span class="nivel a">A</span></summary>
+                <p>Estructura: <b>1 – b3 – 5 – 7</b>.</p>
+                <label class="interruptor-intervalos"><input type="checkbox" class="ver-intervalos" data-grupo="mmaj7">
+                    Ver en los diagramas los grados (1, 3, 5…) en vez de los dedos</label>
+            </details>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="cejilla-4.html" class="anterior">← Acordes con cejilla IV: Sol y Do</a>
+            <a href="index.html" class="siguiente">Sigue tocando →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-2.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

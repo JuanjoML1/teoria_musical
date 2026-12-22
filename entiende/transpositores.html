@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Instrumentos transpositores · Teoría musical</title>
+        <meta name="description" content="Qué es un instrumento transpositor: la guitarra con cejilla, el guitalele y el ukelele, y los instrumentos en Sib, Mib y Fa. Con herramienta interactiva.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Toda la teoría</a></p>
+            <h1>E3 · Instrumentos transpositores</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Tocas un Do… y suena un Re.</p>
+            <p>Seguro que alguna vez has puesto la cejilla en el segundo traste para que una canción quede más cómoda de
+                cantar. Y seguro que has seguido tocando «Do, Lam, Fa, Sol» como si nada, aunque lo que sonaba era otra cosa.
+                Pues, sin saberlo, estabas tocando un <b>instrumento transpositor</b>.</p>
+            <p>En esta página te cuento qué es eso, por qué el guitalele y el ukelele son, en el fondo, guitarras con
+                cejilla, y qué tiene que ver todo esto con los clarinetes, las trompetas y los saxos que a veces se apuntan
+                a tocar en misa.</p>
+            <p class="aviso-nivel">Es un capítulo <b>extra</b>: no hace falta para tocar, pero ayuda mucho a entender por
+                qué en este portal el guitalele y el ukelele se escriben como se escriben.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="que-es">
+            <h2 data-corto="¿Qué es?">¿Qué es un instrumento transpositor? <span class="nivel b">B</span></h2>
+            <p>Un instrumento es <b>transpositor</b> cuando la nota que lees (o la postura que haces) no es la nota que
+                suena. El músico «piensa» en una nota y el instrumento la cambia por otra, siempre a la misma distancia.</p>
+            <p>Se nombran por lo que suena cuando tocas un Do. Un clarinete «en Sib», por ejemplo, es un clarinete en el
+                que, cuando el clarinetista toca lo que para él es un Do, suena un Sib. Para él es un Do (lo lee como Do y lo
+                digita como Do); para el resto del mundo, es un Sib.</p>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿y lo de la octava? <span class="nivel m">M</span></summary>
+                <p>Algunos instrumentos se escriben una octava más arriba o más abajo de lo que suenan, para no llenar la
+                    partitura de líneas adicionales. De hecho, la guitarra es uno de ellos: suena una octava más grave de lo
+                    que se escribe. Pero como la nota es la misma (un Do sigue siendo un Do, solo que más grave), aquí
+                    <b>no vamos a considerar transpositores</b> a los que solo cambian de octava. Lo mismo pasa con el
+                    contrabajo, el flautín o el glockenspiel.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="cejilla">
+            <h2 data-corto="La guitarra con cejilla">La guitarra con cejilla <span class="nivel b">B</span></h2>
+            <p>La cejilla (o capo) sube todas las cuerdas a la vez. Si la pones en el segundo traste, todas las cuerdas
+                suenan dos semitonos (un tono) más agudas. Así que, cuando pones la postura de Do con cejilla en el 2,
+                <b>tú tocas un Do, pero suena un Re</b>. La guitarra con cejilla es un instrumento transpositor: en este
+                caso, una «guitarra en Re».</p>
+            <p>Y lo bonito es que no tienes que aprender nada nuevo: tus dedos hacen lo de siempre, y la cejilla se encarga
+                de cambiar el tono. Mueve la cejilla y mira (y escucha) cómo cambia lo que suena:</p>
+            <div class="transpositor" data-cejilla="2"></div>
+            <p>Esto es justo lo que hacemos en el coro cuando una canción está muy aguda o muy grave para cantar: en lugar
+                de buscar acordes nuevos, movemos la cejilla y seguimos tocando las mismas posturas.</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="guitarlele">
+            <h2 data-corto="Guitarlele y ukelele">El guitalele y el ukelele: guitarras con cejilla en el 5 <span class="nivel b">B</span></h2>
+            <p>Compara cómo se afinan:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-afinaciones">
+                    <thead><tr><th>Instrumento</th><th>6ª</th><th>5ª</th><th>4ª</th><th>3ª</th><th>2ª</th><th>1ª</th></tr></thead>
+                    <tbody>
+                        <tr><td>Guitarra</td><td>Mi</td><td>La</td><td>Re</td><td>Sol</td><td>Si</td><td>Mi</td></tr>
+                        <tr><td>Guitarra con cejilla en el 5</td><td>La</td><td>Re</td><td>Sol</td><td>Do</td><td>Mi</td><td>La</td></tr>
+                        <tr><td><b>Guitalele</b></td><td>La</td><td>Re</td><td>Sol</td><td>Do</td><td>Mi</td><td>La</td></tr>
+                        <tr><td><b>Ukelele</b></td><td></td><td></td><td>Sol*</td><td>Do</td><td>Mi</td><td>La</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>El <b>guitalele es exactamente una guitarra con cejilla en el quinto traste</b> (más pequeñita, eso sí).
+                Así que, cuando en el guitalele haces la postura de Do de la guitarra, en realidad suena un <b>Fa</b>:</p>
+            <div class="transpositor" data-cejilla="5" data-fija data-tocas="Postura de guitarra" data-suena="Suena en el guitarlele"></div>
+            <p>Y el <b>ukelele</b> es lo mismo, pero solo con las cuatro primeras cuerdas: Sol, Do, Mi y La son las cuerdas
+                4ª a 1ª de la guitarra con cejilla en el 5. Con una diferencia (el asterisco): la 4ª cuerda del ukelele está
+                afinada una octava más aguda de lo que «tocaría». Es lo que se llama afinación <b>reentrante</b>, y por eso
+                el ukelele suena tan característico (y por eso, en este portal, en el ukelele no hacemos caso a qué nota va
+                en el bajo).</p>
+            <details class="saber-mas">
+                <summary>Para saber más: el ukelele barítono <span class="nivel m">M</span></summary>
+                <p>Existe un ukelele más grande, el <b>barítono</b>, que se afina Re, Sol, Si, Mi: justo las cuatro
+                    primeras cuerdas de la guitarra, sin cejilla. Para un guitarrista es el más fácil de todos: los acordes
+                    tienen las mismas posturas y los mismos nombres que en las cuatro primeras cuerdas de la guitarra.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="familia">
+            <h2 data-corto="Guitarra, ukelele y bajo">Guitarra, ukelele y bajo: la misma familia <span class="nivel b">B</span></h2>
+            <p>Si tomamos la guitarra como base, los otros dos instrumentos salen de quitarle cuerdas:</p>
+            <ul>
+                <li>El <b>ukelele</b> es la guitarra <b>sin las dos cuerdas graves</b> (6ª y 5ª), y con cejilla en el 5.</li>
+                <li>El <b>bajo</b> es la guitarra <b>sin las dos cuerdas agudas</b> (2ª y 1ª), y una octava más grave.</li>
+            </ul>
+            <div class="tabla-desliza">
+                <table class="tabla-afinaciones">
+                    <thead><tr><th>Instrumento</th><th>6ª</th><th>5ª</th><th>4ª</th><th>3ª</th><th>2ª</th><th>1ª</th></tr></thead>
+                    <tbody>
+                        <tr><td><b>Guitarra</b></td><td>Mi</td><td>La</td><td>Re</td><td>Sol</td><td>Si</td><td>Mi</td></tr>
+                        <tr><td><b>Bajo</b> <small>(una octava más grave)</small></td><td>Mi</td><td>La</td><td>Re</td><td>Sol</td><td></td><td></td></tr>
+                        <tr><td>Ukelele barítono</td><td></td><td></td><td>Re</td><td>Sol</td><td>Si</td><td>Mi</td></tr>
+                        <tr><td><b>Ukelele</b> <small>(cejilla en el 5)</small></td><td></td><td></td><td>Sol*</td><td>Do</td><td>Mi</td><td>La</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Ojo: el bajo numera sus cuerdas desde la suya más aguda, así que la 6ª de la guitarra es la 4ª del bajo, y
+                la 3ª de la guitarra es su 1ª. Lo importante es que <b>son las mismas notas en los mismos trastes</b>.</p>
+
+            <h3>Del ukelele a la guitarra: las mismas posturas</h3>
+            <p>Lo que la guitarra toca en sus cuatro cuerdas agudas, el ukelele lo toca con la misma postura, cinco trastes
+                (una cuarta) más agudo. Por eso la postura de Re de la guitarra es el Sol del ukelele, y la de Sol de la
+                guitarra (en sus cuatro cuerdas agudas) es el Do. Fíjate en que los intervalos de cada cuerda son los
+                mismos:</p>
+            <div class="diagramas-info familia" data-familia="ukelele"></div>
+
+            <h3>Del bajo a la guitarra: el mismo mapa de graves</h3>
+            <p>La nota del bajo de un acorde de guitarra está casi siempre en la 6ª o la 5ª cuerda. En el bajo está
+                <b>en el mismo traste</b> de su 4ª o su 3ª cuerda. Así que el mapa de notas de las cuerdas graves que
+                aprendes en <a href="../instrumento/lo-basico.html#mastil">Lo básico</a> te sirve tal cual para el bajo. Y
+                si tocas con un guitarrista, mirarle la mano izquierda te dice qué nota tienes que tocar:</p>
+            <div class="diagramas-info familia" data-familia="bajo"></div>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿y la octava? <span class="nivel m">M</span></summary>
+                <p>La guitarra y el bajo suenan una octava más graves de lo que se escribe en la partitura: así las notas
+                    caen dentro del pentagrama y no hacen falta tantas líneas adicionales. En sentido estricto serían
+                    transpositores «de octava», pero como el nombre de la nota no cambia, aquí no los contamos como
+                    transpositores.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="dos-formas">
+            <h2 data-corto="Dos formas de estudiarlos">Dos formas de estudiar el guitalele (y el ukelele) <span class="nivel m">M</span></h2>
+            <p>Si el guitalele es una guitarra con cejilla en el 5, hay dos formas de ponerle nombre a lo que tocas. Y las
+                dos son correctas: depende de para qué lo quieras.</p>
+            <div class="tabla-desliza">
+                <table class="tabla-formas">
+                    <thead><tr><th></th><th>Como instrumento transpositor</th><th>Como instrumento no transpositor</th></tr></thead>
+                    <tbody>
+                        <tr><td>La postura de Do de la guitarra se llama…</td><td><b>Do</b> (aunque suene Fa)</td><td><b>Fa</b> (lo que suena)</td></tr>
+                        <tr><td>Es como…</td><td>Pensar que es una guitarra con cejilla en el 5</td><td>Pensar que es un instrumento distinto, con sus notas</td></tr>
+                        <tr><td>Lo bueno</td><td>Si sabes guitarra, ya sabes guitalele (y casi ukelele): mismas posturas,
+                            mismos nombres, mismos diagramas.</td><td>Lo que tocas es lo que suena: puedes tocar con un piano, con
+                            el coro o con otro guitarrista mirando el mismo cancionero.</td></tr>
+                        <tr><td>Lo malo</td><td>Para tocar con otros hay que transportar: si la canción pone Fa, tú tienes que
+                            tocar tu «Do». Y la teoría (escalas, tonalidades) se lía.</td><td>Si vienes de la guitarra, tienes que
+                            aprenderte otros nombres para las mismas posturas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Ahora mismo, en este portal, el guitalele y el ukelele se escriben con las <b>notas reales</b> (como
+                instrumentos no transpositores): lo que pone es lo que suena. Pero la idea es que, más adelante, puedas
+                elegir verlos también «con nombres de guitarra», para quien venga de la guitarra y prefiera pensar en ellos
+                como en una guitarra con cejilla.</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="cuales">
+            <h2 data-corto="¿Cuáles son transpositores?">¿Qué instrumentos son transpositores? <span class="nivel m">M</span></h2>
+            <p>Sobre todo, muchos instrumentos de viento. La razón principal es práctica: en una misma familia (los
+                clarinetes, los saxos…), la misma posición de los dedos se llama siempre igual, aunque cada instrumento suene
+                en un tono distinto. Así un saxofonista puede pasar del saxo alto al tenor sin aprender a tocar de nuevo.
+                Igual que tú con la cejilla, vaya.</p>
+            <div class="tabla-desliza">
+                <table class="tabla-transpositores">
+                    <thead><tr><th>Están en…</th><th>Cuando tocan un Do, suena…</th><th>Por ejemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><b>Sib</b></td><td>un Sib, un tono más grave</td><td>clarinete, trompeta, fliscorno, saxo soprano</td></tr>
+                        <tr><td><b>Sib</b> (más grave)</td><td>un Sib, una octava y un tono más grave</td><td>saxo tenor, clarinete bajo, bombardino (en clave de sol)</td></tr>
+                        <tr><td><b>Mib</b></td><td>un Mib, una sexta mayor más grave</td><td>saxo alto</td></tr>
+                        <tr><td><b>Mib</b> (más grave)</td><td>un Mib, una octava y una sexta más grave</td><td>saxo barítono</td></tr>
+                        <tr><td><b>Mib</b> (agudo)</td><td>un Mib, una tercera menor más aguda</td><td>clarinete requinto</td></tr>
+                        <tr><td><b>Fa</b></td><td>un Fa, una quinta más grave</td><td>trompa, corno inglés</td></tr>
+                        <tr><td><b>La</b></td><td>un La, una tercera menor más grave</td><td>clarinete en La</td></tr>
+                        <tr><td><b>Sol</b></td><td>un Sol, una cuarta más grave</td><td>flauta contralto</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Y los que <b>no</b> son transpositores (lo que leen es lo que suena): el piano, la flauta travesera, el oboe,
+                el violín, la viola, el violonchelo, el trombón (normalmente), la voz… y la guitarra sin cejilla (con el matiz
+                de la octava).</p>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="coro">
+            <h2 data-corto="En el coro">Para el coro: cuando se apunta un clarinete <span class="nivel m">M</span></h2>
+            <p>Esto pasa: alguien del coro toca el clarinete o el saxo y quiere acompañar. Si le pasas el cancionero tal cual,
+                va a sonar en otro tono. Hay que pasarle la canción <b>transportada</b>, al revés de lo que hace su
+                instrumento:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-transpositores">
+                    <thead><tr><th>Instrumento</th><th>Hay que escribirle la música…</th><th>Si la canción está en Do, lee en…</th></tr></thead>
+                    <tbody>
+                        <tr><td>Clarinete, trompeta, saxo soprano (Sib)</td><td>un tono más aguda</td><td><b>Re</b></td></tr>
+                        <tr><td>Saxo tenor (Sib)</td><td>un tono más aguda (y una octava)</td><td><b>Re</b></td></tr>
+                        <tr><td>Saxo alto (Mib)</td><td>una sexta mayor más aguda (o una tercera menor más grave)</td><td><b>La</b></td></tr>
+                        <tr><td>Trompa (Fa)</td><td>una quinta más aguda</td><td><b>Sol</b></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Con los acordes es igual: si la canción tiene Do, Lam, Fa y Sol y quieres pasársela a un clarinete, le
+                escribes Re, Sim, Sol y La. Pronto tendrás una herramienta para trasponer canciones que hará la cuenta por
+                ti. Mientras, un truco: piensa en la cejilla. Escribir para un clarinete en Sib es como si él llevara puesta
+                una cejilla «hacia abajo» de dos trastes, así que tú le subes la canción dos trastes.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="geometria-ritmo.html" class="anterior">← E2 · La geometría del ritmo</a>
+            <a href="index.html" class="siguiente">Toda la teoría →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/transpositor.js"></script>
+        <script>
+            // Guitarra, ukelele y bajo: las mismas posturas y el mismo mapa de graves
+            const PAREJAS_FAMILIA = {
+                ukelele: [
+                    { inst: "guitarra", trastes: [-1, -1, 0, 2, 3, 2], raiz: 2, texto: "Re en guitarra" },
+                    { inst: "ukelele", trastes: [0, 2, 3, 2], raiz: 7, texto: "Sol en ukelele" },
+                    { inst: "guitarra", trastes: [-1, -1, 0, 0, 0, 3], raiz: 7, texto: "Sol en guitarra (cuerdas 4-1)" },
+                    { inst: "ukelele", trastes: [0, 0, 0, 3], raiz: 0, texto: "Do en ukelele" }
+                ],
+                bajo: [
+                    { inst: "guitarra", trastes: [3, 2, 0, 0, 0, 3], raiz: 7, texto: "Sol en guitarra" },
+                    { inst: "bajo", trastes: [3, -1, -1, -1], raiz: 7, texto: "Sol en el bajo: 4ª, traste 3" },
+                    { inst: "guitarra", trastes: [-1, 3, 2, 0, 1, 0], raiz: 0, texto: "Do en guitarra" },
+                    { inst: "bajo", trastes: [-1, 3, -1, -1], raiz: 0, texto: "Do en el bajo: 3ª, traste 3" }
+                ]
+            };
+            document.addEventListener("DOMContentLoaded", () => {
+                document.querySelectorAll("[data-familia]").forEach(caja => {
+                    PAREJAS_FAMILIA[caja.dataset.familia].forEach(d => {
+                        const fig = document.createElement("figure");
+                        fig.className = "diagrama-info diagrama-sonoro" + (d.trastes.length === 4 ? " cuatro" : "");
+                        fig.tabIndex = 0;
+                        fig.title = "Escuchar";
+                        const bajo = d.inst === "bajo";
+                        fig.appendChild(dibujarDiagrama({ trastes: d.trastes }, { instrumento: d.inst, raiz: d.raiz, tipo: "", modo: "intervalos", desdeCejuela: bajo, sinMudas: bajo }));
+                        const pie = document.createElement("figcaption");
+                        pie.textContent = d.texto;
+                        fig.appendChild(pie);
+                        fig.addEventListener("click", () => tocarPosicion({ trastes: d.trastes }, d.inst));
+                        caja.appendChild(fig);
+                    });
+                });
+            });
+        </script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

@@ -5,7 +5,7 @@
    de música escrita en formato ABC dentro de la página:
      <div class="partitura"><pre class="abc">X:1 ...</pre></div>
    Con data-tab="no" solo se dibuja el pentagrama. La
-   tablatura es la del instrumento elegido (menú G/U/L):
+   tablatura es la del instrumento elegido (menú del instrumento):
    - Guitarra y guitarlele: escritas como la guitarra.
    - Ukelele: abcjs no admite el Sol agudo, así que se dibuja
      con el Sol grave; en las cuerdas Do, Mi y La los trastes
@@ -17,8 +17,11 @@
 (function () {
     const TABLATURAS = {
         guitarra:   { instrument: "guitar", label: "Guitarra", tuning: ["E,", "A,", "D", "G", "B", "e"] },
-        guitarlele: { instrument: "guitar", label: "Guitarlele", tuning: ["A,", "D", "G", "c", "e", "a"] },
-        ukelele:    { instrument: "violin", label: "Ukelele", tuning: ["G,", "C", "E", "A"] }
+        guitarlele: { instrument: "guitar", label: "Guitalele", tuning: ["A,", "D", "G", "c", "e", "a"] },
+        ukelele:    { instrument: "violin", label: "Ukelele", tuning: ["G,", "C", "E", "A"] },
+        mandolina:  { instrument: "mandolin", label: "Mandolina", tuning: ["G,", "D", "A", "e"] },
+        bouzuki:    { instrument: "violin", label: "Bouzuki", tuning: ["G,", "D", "A", "d"] },  // una octava por encima, como se escribe
+        laud:       { instrument: "guitar", label: "Laúd", tuning: ["^G,", "^C", "^F", "B", "e", "a"] }       // como la bandurria (el laúd suena una octava más grave)
     };
 
     function crear(caja) {
@@ -47,7 +50,8 @@
         if (!lienzo) return;
         const instrumento = typeof preferenciaActual === "function" ? preferenciaActual("instrumento") : "guitarra";
         const opciones = { responsive: "resize", add_classes: true, paddingtop: 0, paddingbottom: 0 };
-        if (caja.dataset.tab !== "no") opciones.tablature = [TABLATURAS[instrumento] || TABLATURAS.guitarra];
+        // en el bajo no hay tablatura (las melodías quedan demasiado agudas para él)
+        if (caja.dataset.tab !== "no" && instrumento !== "bajo") opciones.tablature = [TABLATURAS[instrumento] || TABLATURAS.guitarra];
         lienzo.replaceChildren();
         caja.obra = ABCJS.renderAbc(lienzo, caja.abc, opciones)[0];
     }

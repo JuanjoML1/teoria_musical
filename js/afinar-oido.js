@@ -27,6 +27,22 @@
         ukelele: {
             cuerdas: { 1: ["La", "A", 69], 2: ["Mi", "E", 64], 3: ["Do", "C", 60], 4: ["Sol", "G", 67] },
             parejas: [[3, 4, 2], [2, 5, 1], [4, 2, 1]]
+        },
+        mandolina: { // por quintas: todas en el traste 7
+            cuerdas: { 1: ["Mi", "E", 76], 2: ["La", "A", 69], 3: ["Re", "D", 62], 4: ["Sol", "G", 55] },
+            parejas: [[4, 7, 3], [3, 7, 2], [2, 7, 1]]
+        },
+        laud: {      // por cuartas: todas en el traste 5
+            cuerdas: { 1: ["La", "A", 69], 2: ["Mi", "E", 64], 3: ["Si", "B", 59], 4: ["Fa#", "F#", 54], 5: ["Do#", "C#", 49], 6: ["Sol#", "G#", 44] },
+            parejas: [[6, 5, 5], [5, 5, 4], [4, 5, 3], [3, 5, 2], [2, 5, 1]]
+        },
+        bouzuki: {   // Sol-Re y Re-La son quintas (traste 7); La-Re es una cuarta (traste 5)
+            cuerdas: { 1: ["Re", "D", 62], 2: ["La", "A", 57], 3: ["Re", "D", 50], 4: ["Sol", "G", 43] },
+            parejas: [[4, 7, 3], [3, 7, 2], [2, 5, 1]]
+        },
+        bajo: {      // en el bajo, todas en el traste 5
+            cuerdas: { 1: ["Sol", "G", 43], 2: ["Re", "D", 38], 3: ["La", "A", 33], 4: ["Mi", "E", 28] },
+            parejas: [[4, 5, 3], [3, 5, 2], [2, 5, 1]]
         }
     };
 

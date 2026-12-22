@@ -38,6 +38,22 @@
             { n: 1, midi: 69 },
             { n: 2, midi: 64 },
             { n: 3, midi: 60 }
+        ],
+        mandolina: [ // la 3ª (Re) y la 4ª (Sol)
+            { n: 3, midi: 62 },
+            { n: 4, midi: 55 }
+        ],
+        laud: [      // la 5ª (Do#) y la 6ª (Sol#)
+            { n: 5, midi: 49 },
+            { n: 6, midi: 44 }
+        ],
+        bouzuki: [   // la 3ª (Re) y la 4ª (Sol)
+            { n: 3, midi: 50 },
+            { n: 4, midi: 43 }
+        ],
+        bajo: [      // la 3ª (La) y la 4ª (Mi): las mismas notas que la 5ª y la 6ª de la guitarra
+            { n: 3, midi: 33 },
+            { n: 4, midi: 28 }
         ]
     };
     let CUERDAS = CUERDAS_DE.guitarra;
@@ -59,7 +75,7 @@
         CUERDAS = CUERDAS_DE[INSTRUMENTO] || CUERDAS_DE.guitarra;
         const esUke = INSTRUMENTO === "ukelele";
         // data-acordes="no": solo notas (sin el acorde con cejilla de cada traste)
-        const conAcordes = caja.dataset.acordes !== "no" && !esUke;
+        const conAcordes = caja.dataset.acordes !== "no" && !esUke && INSTRUMENTO !== "bajo" && !(INSTRUMENTOS[INSTRUMENTO] && INSTRUMENTOS[INSTRUMENTO].calculado);
         // Colores propios del instrumento (data-verdes-ukelele...) o, si no hay, los generales
         const sufijo = INSTRUMENTO.charAt(0).toUpperCase() + INSTRUMENTO.slice(1);
         const color = nombre => caja.dataset[nombre + sufijo] ?? (INSTRUMENTO === "guitarra" ? caja.dataset[nombre] : "");

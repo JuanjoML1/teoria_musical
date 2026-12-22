@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes con cejilla IV: Sol y Do · Teoría musical</title>
+        <meta name="description" content="Las formas de Sol y de Do con cejilla, en guitarra y guitalele.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
+            <h1>Acordes con cejilla IV: Sol y Do</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Las cejillas raras, para dedos valientes.</p>
+            <p data-solo="guitarra guitarlele ukelele bajo">Vamos a terminar con las cejillas raras. Solo nos queda hablar de dos acordes abiertos: Sol y Do mayores.</p>
+            <p data-solo="laud mandolina bouzuki">Vamos a terminar con las cejillas. Solo nos queda una forma: la de Mi, mayor
+                y menor.</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b>, <b>laúd</b> y
+                <b>mando/bouzuki</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>,
+                <b>M</b>…) y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="mi" data-solo="laud mandolina bouzuki">
+            <h2 data-corto="Formas de Mi y Mim">Las formas de Mi y Mim con cejilla <span class="nivel a">A</span></h2>
+            <p data-solo="laud">El Mi del laúd (x 3 2 0 0 2) y el Mim (x 3 1 0 0 2) tienen al aire la 3ª y la 2ª. Al subirlos,
+                esas dos cuerdas las pisa el dedo 1, y el resto de dedos se corren uno. Ojo, que aquí ya se usan los cuatro:
+                es la más exigente de todas. Fa es Micej1, Fa# es Micej2… La tónica está en la 5ª cuerda, como en la
+                forma de Re.</p>
+            <p data-solo="mandolina">El Mi (1 2 2 0) solo tiene al aire la 1ª cuerda; el Mim (0 2 2 0), la 4ª y la 1ª. Al
+                subirlos, esas cuerdas las pisa el dedo 1 (en el menor, una cejilla de las cuatro cuerdas) y el resto de
+                dedos se corren uno. Fa es Micej1, Fa# es Micej2… La tónica está en la 3ª cuerda, como en la forma de Re.</p>
+            <p data-solo="bouzuki">En el bouzuki irlandés, el Mi (1 2 2 2) no tiene ninguna cuerda al aire: se sube tal cual,
+                con la cejilla pequeña del dedo 3 en la 3ª, la 2ª y la 1ª. El Mim (0 2 2 2) solo tiene al aire la 4ª, que
+                al subirlo pisa el dedo 1. La tónica está en la 3ª cuerda, como en la forma de Re.</p>
+            <div class="juego-acordes" data-juego="cejilla4" data-grupo="solydo"></div>
+        </section>
+        <section class="apartado" id="solydo" data-solo="guitarra guitarlele ukelele bajo">
+            <h2 data-corto="Sol y Do">Las formas de Sol y de Do <span class="nivel a">A</span></h2>
+            <p>¿Y se les puede poner cejilla? Pues claro, ¿por qué no? Eso sí, con cuidado. Requieren posturas de la mano muy
+                abiertas, que a mí me cuestan mucho. ¿Cómo lo hacemos entonces? Pues nos vamos a olvidar de algunas cuerdas, y
+                listo. Los acordes de Sol con cejilla se parecen a un La, y los de Do se parecen a un Re. Mira:</p>
+            <div class="juego-acordes" data-juego="cejilla4" data-grupo="solydo"></div>
+            <p class="nota-tabla" data-solo="ukelele">Estas cejillas son posturas de guitarra. Esta página es para guitarra y guitalele.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="cejilla-3.html" class="anterior">← Acordes con cejilla III: Re</a>
+            <a href="septima-mayor.html" class="siguiente">Acordes de séptima mayor →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-2.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

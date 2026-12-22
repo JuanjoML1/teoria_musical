@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Encuentra la nota · Teoría musical</title>
+        <meta name="description" content="Ejercicio para aprenderse las notas del mástil: te dicen una nota y la buscas, en guitarra, ukelele, guitalele o bajo.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Practica</p>
+            <h1>Encuentra la nota</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Te digo una nota y tú la buscas en el mástil. Así, hasta que te sepas todas sin pensar.</p>
+            <p>Pulsa en el mástil donde esté la nota que te pido. Con «Una vez» basta con encontrarla en un sitio; con
+                «Todas», tienes que encontrarla en todos los sitios de las cuerdas y trastes que elijas. Empieza con pocas
+                cuerdas, pocos trastes y solo las notas naturales, y ve ampliando. Si te atascas, «Pasar» te enseña dónde
+                estaba. El instrumento lo eliges con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>…).</p>
+        </div>
+
+        <section class="apartado" id="ejercicio">
+            <h2 data-corto="Ejercicio">Ejercicio</h2>
+            <div class="encuentra-nota"></div>
+            <p>Un truco: no te aprendas las notas una a una. Apréndete primero las de las cuerdas al aire y los trastes 5,
+                7 y 12 (en el 12 se repiten las de las cuerdas al aire), y busca las demás desde ahí. Las notas de las
+                cuerdas graves las tienes explicadas en <a href="../instrumento/lo-basico.html#mastil">Lo básico</a>.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación">
+            <a href="../index.html" class="anterior">← Portada</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/encuentra-nota.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes de dominante suspendidos · Teoría musical</title>
+        <meta name="description" content="Los acordes 7sus4 y 7sus2 en guitarra, ukelele y guitalele.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html">Sigue tocando</a></p>
+            <h1>Acordes de dominante suspendidos</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">La séptima y el sus, a la vez.</p>
+            <p>Si ya te sabes los <a href="dominante-1.html">acordes de séptima</a> y los <a href="sus-add.html">suspendidos</a>,
+                esto es juntarlos: acordes de séptima en los que la tercera se cambia por la cuarta (7sus4) o por la segunda
+                (7sus2).</p>
+            <p class="aviso-nivel">Esta página vale para <b>guitarra</b>, <b>ukelele</b>, <b>guitalele</b>, <b>laúd</b> y
+                <b>mando/bouzuki</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>L</b>,
+                <b>M</b>…) y los acordes cambian solos. Pulsa cualquier diagrama para oír cómo suena.</p>
+        </div>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="7sus4">
+            <h2 data-corto="7sus4">Dominantes de cuarta suspendida (7sus4) <span class="nivel m">M</span></h2>
+            <p>En realidad, estos ya podrías sacarlos tú. Se trata de «mover el dedo» que hace que el acorde sea de séptima
+                mientras «mueves el dedo» que hace que sea sus4. Venga, vale. Me has convencido. Te dejo por aquí cómo los toco
+                yo:</p>
+            <div class="juego-acordes" data-juego="domsus" data-grupo="7sus4"></div>
+            <p class="nota-tabla" data-solo="mandolina bouzuki">Un regalo: el La7sus4 se toca sin poner ningún dedo. Las
+                cuatro cuerdas al aire.</p>
+            <p class="nota-tabla" data-solo="laud">Un regalo: el Si7sus4 se toca con dos dedos y cuatro cuerdas al aire.</p>
+            <details class="saber-mas">
+                <summary>Para saber más: de qué están hechos <span class="nivel m">M</span></summary>
+                <p>Estructura: <b>1 – 4 – 5 – b7</b>.</p>
+                <label class="interruptor-intervalos"><input type="checkbox" class="ver-intervalos" data-grupo="7sus4">
+                    Ver en los diagramas los grados (1, 3, 5…) en vez de los dedos</label>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+        <section class="apartado" id="7sus2">
+            <h2 data-corto="7sus2">Dominantes de segunda suspendida (7sus2) <span class="nivel m">M</span></h2>
+            <p>Pues por completarlos. Estos aparecen muy muy poquito. Pero por poder, se pueden tocar. Vamos allá:</p>
+            <div class="juego-acordes" data-juego="domsus" data-grupo="7sus2"></div>
+            <p class="nota-tabla" data-solo="ukelele">En el ukelele estos casi no se usan, así que aquí no los pongo. Si los necesitas, prueba en el <a href="../acordes.html">diccionario de acordes</a>.</p>
+            <details class="saber-mas">
+                <summary>Para saber más: de qué están hechos <span class="nivel m">M</span></summary>
+                <p>Estructura: <b>1 – 2 – 5 – b7</b>.</p>
+                <label class="interruptor-intervalos"><input type="checkbox" class="ver-intervalos" data-grupo="7sus2">
+                    Ver en los diagramas los grados (1, 3, 5…) en vez de los dedos</label>
+            </details>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="sus-add.html" class="anterior">← Acordes suspendidos, add9 y add11</a>
+            <a href="acordes-abiertos-2.html" class="siguiente">Acordes abiertos II: alternativas →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../datos/acordes-toca.js"></script>
+        <script src="../datos/acordes-toca-2.js"></script>
+        <script src="../datos/acordes-toca-cuerdas.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/acordes-abiertos.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+
+</html>

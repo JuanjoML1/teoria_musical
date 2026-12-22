@@ -104,6 +104,15 @@ const TIPOS = {
     "7(b9/13)":    { i: [0, 4, 7, 10, 1, 9], nombre: "séptima con novena menor y trecena" },
     "7(#5/9)":     { i: [0, 4, 8, 10, 2], nombre: "séptima con quinta aumentada y novena" },
     "7(#11)":      { i: [0, 4, 7, 10, 6], nombre: "séptima con oncena aumentada" },
+    // Arpegios de «El universo de los arpegios» (Ateneo Jazz) que no estaban
+    "maj7(b5)":    { i: [0, 4, 6, 11], nombre: "séptima mayor con quinta bemol" },
+    "maj9(#11)":   { i: [0, 4, 7, 11, 2, 6], nombre: "novena mayor con oncena aumentada" },
+    "maj9(#11/13)": { i: [0, 4, 7, 11, 2, 6, 9], nombre: "novena mayor con oncena aumentada y trecena" },
+    "aug(addb9)":  { i: [0, 4, 8, 1], nombre: "aumentado con novena menor" },
+    "m11(b13)":    { i: [0, 3, 7, 10, 2, 5, 8], nombre: "menor oncena con trecena menor" },
+    "m13":         { i: [0, 3, 7, 10, 2, 5, 9], nombre: "menor trecena" },
+    "9(11/13)":    { i: [0, 4, 7, 10, 2, 5, 9], nombre: "novena con oncena y trecena" },
+    "9(#11/13)":   { i: [0, 4, 7, 10, 2, 6, 9], nombre: "novena con oncena aumentada y trecena" },
     // Tríadas de los modos y otras (Formación de acordes)
     "(lyd)":       { i: [0, 6, 7], nombre: "tríada lidia" },
     "(phr)":       { i: [0, 1, 7], nombre: "tríada frigia" },
@@ -143,7 +152,7 @@ function nombreIntervalo(semitonos, tipo) {
     const tieneTercera = f.includes(3) || f.includes(4);
     switch (s) {
         case 0: return "1";
-        case 1: return tieneSeptima ? "b9" : "b2";
+        case 1: return tieneSeptima || tipo.includes("b9") ? "b9" : "b2";
         case 2: return tieneTercera || tieneSeptima ? "9" : "2";
         case 3: return f.includes(4) ? "#9" : "b3";
         case 4: return "3";
@@ -213,8 +222,13 @@ function escribirCifrado(acorde, notacion = "latino") {
    ----------------------------------------------------- */
 const INSTRUMENTOS = {
     guitarra:   { nombre: "Guitarra",   afinacion: [40, 45, 50, 55, 59, 64] },               // Mi La Re Sol Si Mi
-    guitarlele: { nombre: "Guitarlele", afinacion: [45, 50, 55, 60, 64, 69], desdeGuitarra: 5 },  // La Re Sol Do Mi La
-    ukelele:    { nombre: "Ukelele",    afinacion: [67, 60, 64, 69], desdeGuitarra: 5, cuerdas: [2, 3, 4, 5] } // Sol Do Mi La
+    guitarlele: { nombre: "Guitalele", afinacion: [45, 50, 55, 60, 64, 69], desdeGuitarra: 5 },  // La Re Sol Do Mi La
+    ukelele:    { nombre: "Ukelele",    afinacion: [67, 60, 64, 69], desdeGuitarra: 5, cuerdas: [2, 3, 4, 5] }, // Sol Do Mi La
+    bajo:       { nombre: "Bajo",       afinacion: [28, 33, 38, 43], soloNotas: true },
+    // Cuerdas dobles (órdenes): cada orden cuenta como una cuerda. Sus acordes los calcula el motor.
+    mandolina:  { nombre: "Mando/bouzuki", afinacion: [55, 62, 69, 76], calculado: true, caja: 7 },   // Sol Re La Mi (por quintas; el bouzuki, una octava más grave)
+    bouzuki:    { nombre: "Bouzuki irlandés", afinacion: [43, 50, 57, 62], calculado: true, caja: 7 },   // Sol Re La Re (irlandés, GDAD)
+    laud:       { nombre: "Laúd", afinacion: [44, 49, 54, 59, 64, 69], calculado: true }   // Sol# Do# Fa# Si Mi La, por cuartas (la bandurria, una octava más aguda)                 // Mi La Re Sol (una octava por debajo de las 4 graves de la guitarra)
 };
 
 function notasDe(trastes, afinacion) {
@@ -350,30 +364,66 @@ function transportarForma(forma, raiz) {
 
 // Dedos aproximados para posiciones sin digitación: del traste más bajo al
 // más alto; si no llegan los cuatro dedos, el 1 hace cejilla en el traste más bajo
+// Reparte los dedos como lo haría una mano: cada dedo en un solo traste (varias cuerdas solo si es
+// una cejilla: mismo traste y cuerdas seguidas, todas pisadas), a traste más alto dedo más alto, y
+// de todas las formas posibles la más natural (la que menos abre o aprieta la mano).
+// Si no hay manera con cuatro dedos, devuelve imposible: true.
 function asignarDedos(trastes) {
     const notas = trastes.map((t, c) => ({ t, c })).filter(x => x.t > 0)
         .sort((a, b) => a.t - b.t || a.c - b.c);
     const dedos = trastes.map(() => 0);
     if (!notas.length) return { dedos };
-    let cejilla;
     const minimo = notas[0].t;
-    const enMinimo = notas.filter(x => x.t === minimo);
-    let resto = notas;
-    let dedo = 1;
-    const huecos = enMinimo.length >= 2 &&
-        trastes.slice(enMinimo[0].c, enMinimo[enMinimo.length - 1].c + 1).some(t => t < 0);
-    if (notas.length > 4 && enMinimo.length >= 2 && !huecos) {
-        enMinimo.forEach(x => dedos[x.c] = 1);
-        cejilla = { traste: minimo, desde: enMinimo[0].c, hasta: enMinimo[enMinimo.length - 1].c };
-        resto = notas.filter(x => x.t !== minimo);
-        dedo = 2;
-    }
-    resto.forEach(x => {
-        const salto = x.t - minimo;
-        dedo = Math.max(dedo, Math.min(4, 1 + salto));
-        dedos[x.c] = Math.min(4, dedo);
-        dedo++;
-    });
+    let mejor = null, mejorCoste = Infinity;
+    const asig = new Array(notas.length);
+    const cabeEnCejilla = (a, b, t) => {        // cuerdas a..b, todas pisadas en el traste t o más arriba
+        const [i, j] = a < b ? [a, b] : [b, a];
+        for (let c = i; c <= j; c++) if (!(trastes[c] >= t)) return false;
+        return true;
+    };
+    (function rec(k) {
+        if (k === notas.length) {
+            // una cejilla tapa todo lo que hay debajo en su traste: esas cuerdas van con el mismo dedo
+            for (let i = 0; i < notas.length; i++) for (let j = i + 1; j < notas.length; j++) {
+                if (asig[i] !== asig[j]) continue;
+                const [c1, c2] = notas[i].c < notas[j].c ? [notas[i].c, notas[j].c] : [notas[j].c, notas[i].c];
+                if (notas.some((x, m) => x.t === notas[i].t && x.c > c1 && x.c < c2 && asig[m] !== asig[i])) return;
+            }
+            // coste: diferencia entre lo que separan los dedos y lo que separan los trastes
+            let coste = (asig[0] - 1) * 2;     // mejor el índice en el traste más bajo
+            const hayMasArriba = notas.some(x => x.t > minimo);
+            for (let i = 1; i < notas.length; i++) {
+                const dt = notas[i].t - notas[i - 1].t, dd = asig[i] - asig[i - 1];
+                if (dt > 0) coste += Math.abs(dd - dt) + (dd > dt ? 0.5 : 0);
+                // mismo traste: en el más bajo, si hay notas más arriba, mejor cejilla con el índice
+                else if (notas[i].t === minimo && hayMasArriba) coste += dd === 0 && asig[i] === 1 ? 0 : 0.8;
+                else coste += dd === 0 ? 0.6 : 0.2;
+            }
+            if (coste < mejorCoste) { mejorCoste = coste; mejor = asig.slice(); }
+            return;
+        }
+        const nota = notas[k];
+        for (let d = 1; d <= 4; d++) {
+            let vale = true;
+            for (let i = 0; i < k && vale; i++) {
+                const otra = notas[i];
+                if (asig[i] === d) {
+                    // el mismo dedo: solo como cejilla (mismo traste, cuerdas seguidas pisadas)
+                    if (otra.t !== nota.t || !cabeEnCejilla(otra.c, nota.c, nota.t)) vale = false;
+                } else if (otra.t < nota.t && asig[i] > d) vale = false;      // a traste más alto, dedo más alto
+            }
+            if (!vale) continue;
+            asig[k] = d;
+            rec(k + 1);
+        }
+    })(0);
+    if (!mejor) return { dedos: trastes.map(t => (t > 0 ? 1 : 0)), imposible: true };
+    notas.forEach((x, i) => { dedos[x.c] = mejor[i]; });
+    // cejilla: el índice en varias cuerdas del traste más bajo
+    const conIndice = notas.filter((x, i) => mejor[i] === 1 && x.t === minimo);
+    const cejilla = conIndice.length >= 2
+        ? { traste: minimo, desde: Math.min(...conIndice.map(x => x.c)), hasta: Math.max(...conIndice.map(x => x.c)) }
+        : undefined;
     return { dedos, cejilla };
 }
 
@@ -484,7 +534,8 @@ function posicionesGuitarra(raiz, tipo, bajo = null) {
         const formaDe = f.forma ? { prefijo: "forma de ", ...nombreLetraCaged(f.forma) } : null;
         const cuerdas = t.trastes.filter(x => x >= 0).length;
         res.push({
-            trastes: t.trastes, dedos: t.dedos || aprox.dedos, cejilla: t.cejilla || (aprox && aprox.cejilla),
+            // si la forma de los apuntes no trae dedos y no se puede con cuatro, va sin números de dedo
+            trastes: t.trastes, dedos: t.dedos || (aprox.imposible ? t.trastes.map(() => 0) : aprox.dedos), cejilla: t.cejilla || (aprox && !aprox.imposible && aprox.cejilla),
             dedosAprox: !!aprox, revisar: f.revisar, sinTonica: f.sinTonica,
             titulo: f.inversion ? formaDe : (caged || formaDe || f.nota || null),
             detalle: f.inversion
@@ -517,7 +568,7 @@ function notasEsenciales(tipo) {
 
 // Generador de respaldo: busca digitaciones cómodas (máximo 4 trastes
 // de apertura) que contengan las notas esenciales del acorde
-function generarPosiciones(acorde, afinacion, maximo = 6) {
+function generarPosiciones(acorde, afinacion, maximo = 6, minimoNotas = 4) {
     const muchas = afinacion.length > 4;   // en guitarra se pueden apagar cuerdas graves
     const f = TIPOS[acorde.tipo].i;
     const permitidas = new Set(f.map(i => (acorde.raiz + i) % 12));
@@ -545,7 +596,13 @@ function generarPosiciones(acorde, afinacion, maximo = 6) {
                 if (muchas) {
                     // solo se apagan cuerdas graves, suenan al menos 4 y el bajo es la tónica
                     const primera = actual.findIndex(t => t >= 0);
-                    if (actual.slice(primera).some(t => t < 0) || suenan.length < 4) return;
+                    if (suenan.length < minimoNotas) return;
+                    if (minimoNotas >= 4) { if (actual.slice(primera).some(t => t < 0)) return; }
+                    else {
+                        // en tres cuerdas: un bloque de cuerdas seguidas, sin huecos
+                        const ultima = actual.length - 1 - [...actual].reverse().findIndex(t => t >= 0);
+                        if (actual.slice(primera, ultima + 1).some(t => t < 0)) return;
+                    }
                     if (ns[0] !== (conBajo ? acorde.bajo : acorde.raiz)) return;
                 } else if (conBajo && Math.min(...suenan) % 12 !== acorde.bajo) return;   // ukelele: la nota más grave
                 const pis = actual.filter(t => t > 0);
@@ -562,8 +619,58 @@ function generarPosiciones(acorde, afinacion, maximo = 6) {
     const vistos = new Set();
     return res.sort((a, b) => a.coste - b.coste)
         .filter(p => { const k = p.trastes.join(","); if (vistos.has(k)) return false; vistos.add(k); return true; })
+        .map(p => ({ trastes: p.trastes, ...asignarDedos(p.trastes), dedosAprox: true, generado: true, grupo: "calculada", titulo: null, detalle: "" }))
+        .filter(p => !p.imposible)
+        .slice(0, maximo);
+}
+
+// Acordes en el bajo: la nota más grave es la del bajo del acorde (la fundamental
+// o la de después de la barra), sin cuerdas apagadas entre las que suenan,
+// y con las notas que definen el acorde (si son 3 o más, al menos 3 notas)
+function posicionesBajo(acorde, maximo = 10, apertura = 3) {
+    const afinacion = INSTRUMENTOS.bajo.afinacion;
+    const f = TIPOS[acorde.tipo].i;
+    const conBajo = acorde.bajo !== null && acorde.bajo !== undefined;
+    const notaGrave = conBajo ? acorde.bajo : acorde.raiz;
+    const permitidas = new Set(f.map(i => (acorde.raiz + i) % 12));
+    permitidas.add(notaGrave);
+    const esenciales = notasEsenciales(acorde.tipo).map(i => (acorde.raiz + i) % 12);
+    if (!esenciales.includes(notaGrave)) esenciales.push(notaGrave);
+    const minimo = Math.min(3, new Set(f).size + (conBajo && !f.includes(((acorde.bajo - acorde.raiz) % 12 + 12) % 12) ? 1 : 0));
+    const res = [];
+    for (let inicio = 0; inicio <= 10; inicio++) {
+        const opciones = afinacion.map(a => {
+            const o = [-1];
+            if (inicio <= 1) o.push(0);
+            for (let t = Math.max(1, inicio); t <= inicio + apertura && t <= TRASTE_MAXIMO; t++) o.push(t);
+            return o.filter(t => t < 0 || permitidas.has((a + t) % 12));
+        });
+        const actual = new Array(afinacion.length);
+        (function rec(c) {
+            if (c === afinacion.length) {
+                const idx = actual.map((t, i) => t >= 0 ? i : -1).filter(i => i >= 0);
+                if (idx.length < minimo || idx.length < 2) return;
+                if (idx[idx.length - 1] - idx[0] + 1 !== idx.length) return;          // sin huecos
+                const suenan = idx.map(i => afinacion[i] + actual[i]);
+                const ns = suenan.map(x => x % 12);
+                if (ns[0] !== notaGrave || Math.min(...suenan) !== suenan[0]) return;
+                if (!esenciales.every(e => ns.includes(e))) return;
+                const pis = actual.filter(t => t > 0);
+                if (pis.length && Math.max(...pis) - Math.min(...pis) > apertura) return;
+                const coste = (pis.length ? Math.min(...pis) : 0) * 1.5 + pis.length - idx.length * 0.5;
+                res.push({ trastes: actual.slice(), coste });
+                return;
+            }
+            for (const t of opciones[c]) { actual[c] = t; rec(c + 1); }
+        })(0);
+    }
+    const vistos = new Set();
+    return res.sort((a, b) => a.coste - b.coste)
+        .filter(p => { const k = p.trastes.join(","); if (vistos.has(k)) return false; vistos.add(k); return true; })
+        .map(p => ({ trastes: p.trastes, ...asignarDedos(p.trastes), dedosAprox: true, generado: true, grupo: "bajo", titulo: null, detalle: "" }))
+        .filter(p => !p.imposible)
         .slice(0, maximo)
-        .map(p => ({ trastes: p.trastes, ...asignarDedos(p.trastes), dedosAprox: true, generado: true, grupo: "calculada", titulo: null, detalle: "" }));
+        .sort((a, b) => minTraste(a.trastes) - minTraste(b.trastes));
 }
 
 function formaDeGuitarra(raiz, tipo) {
@@ -572,6 +679,16 @@ function formaDeGuitarra(raiz, tipo) {
 }
 
 function posiciones(acorde, instrumento = "guitarra") {
+    if (INSTRUMENTOS[instrumento] && INSTRUMENTOS[instrumento].calculado) {
+        // Mandolina y bouzuki: las posiciones más cómodas cerca de la cejuela, con todas las cuerdas
+        return generarPosiciones(acorde, INSTRUMENTOS[instrumento].afinacion, 10)
+            .sort((a, b) => minTraste(a.trastes) - minTraste(b.trastes))
+            .map(p => ({ ...p, grupo: "instrumento" }));
+    }
+    if (instrumento === "bajo") {
+        const lista = posicionesBajo(acorde);
+        return lista.length ? lista : posicionesBajo(acorde, 10, 4);   // si no sale nada, la mano un traste más abierta
+    }
     const inst = INSTRUMENTOS[instrumento];
     const desplazamiento = inst.desdeGuitarra || 0;
     const raizGuitarra = ((acorde.raiz - desplazamiento) % 12 + 12) % 12;
@@ -597,7 +714,8 @@ function posiciones(acorde, instrumento = "guitarra") {
             const k = t.join(",");
             if (vistos.has(k)) return;
             vistos.add(k);
-            const { dedos, cejilla } = asignarDedos(t);
+            const { dedos, cejilla, imposible } = asignarDedos(t);
+            if (imposible) return;
             uke.push({ ...p, trastes: t, dedos, cejilla, derivado: true, titulo: null, detalle: "", dedosAprox: true,
                 formaGuitarra: formaDeGuitarra(raizGuitarra, acorde.tipo) });
         });
@@ -625,6 +743,8 @@ function posiciones(acorde, instrumento = "guitarra") {
 
     // Si no queda ninguna, se calculan (por debajo del traste 12)
     if (!lista.length && instrumento !== "ukelele") lista = generarPosiciones(acorde, inst.afinacion);
+    // Último recurso (tríadas con notas muy juntas, como la lidia o la frigia): en tres cuerdas
+    if (!lista.length && instrumento !== "ukelele") lista = generarPosiciones(acorde, inst.afinacion, 6, 3);
 
     lista = lista.map(p => ({ ...p, estado: estadoInversion(p.trastes, inst.afinacion, acorde.raiz, acorde.tipo) }));
 

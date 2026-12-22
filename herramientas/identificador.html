@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Identificador de acordes · Teoría musical</title>
-        <meta name="description" content="Pisa unas notas en el mástil de la guitarra, el ukelele o el guitarlele y te dice qué acorde es.">
+        <meta name="description" content="Pisa unas notas en el mástil de la guitarra, el ukelele o el guitalele y te dice qué acorde es.">
         <link rel="stylesheet" href="../css/colores.css">
         <link rel="stylesheet" href="../css/estilo.css">
         <link rel="stylesheet" href="../css/estilo-texto.css">
@@ -28,7 +28,7 @@
             <h1>Identificador de acordes</h1>
         </div>
 
-        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
         <div id="instrumento-lateral" role="group" aria-label="Instrumento">
             <p class="menu-titulo">Instrumento</p>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
@@ -40,7 +40,7 @@
                 <small>Sol Do Mi La</small>
             </button>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
-                <span>L · Guitarlele</span>
+                <span>E · Guitalele</span>
                 <small>La Re Sol Do Mi La</small>
             </button>
         </div>
@@ -50,7 +50,7 @@
         <section class="apartado ayuda-identificador">
             <h3>Cómo se usa</h3>
             <ul>
-                <li>Elige el instrumento con el botón <b>G</b>/<b>U</b>/<b>L</b>.</li>
+                <li>Elige el instrumento con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>…).</li>
                 <li><b>En el mástil:</b> pisa las notas como si tocaras el acorde. Al empezar, todas las cuerdas están
                     mudas (×): pulsa a la izquierda para dejarlas al aire. También puedes escribir la posición, de la
                     cuerda más grave a la 1ª: <code>320003</code> es un Sol y <code>x32010</code> un Do. Si un traste
@@ -72,9 +72,7 @@
                 ya es otro (un power chord o un sus).</p>
         </section>
 
-        <footer>
-            Teoría musical · Juanjo Moreno
-        </footer>
+        <footer></footer>
 
         <script src="../js/barra_lateral.js"></script>
         <script src="../js/preferencias.js"></script>
@@ -82,6 +80,7 @@
         <script src="../js/motor-acordes.js"></script>
         <script src="../js/sonido.js"></script>
         <script src="../js/identificador.js"></script>
+        <script src="../js/pie.js"></script>
     </body>
 
 </html>

@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Afinador · Teoría musical</title>
-        <meta name="description" content="Afinador de guitarra, ukelele y guitarlele con el micrófono del móvil u ordenador.">
+        <meta name="description" content="Afinador de guitarra, ukelele y guitalele con el micrófono del móvil u ordenador.">
         <link rel="stylesheet" href="../css/colores.css">
         <link rel="stylesheet" href="../css/estilo.css">
         <link rel="stylesheet" href="../css/estilo-texto.css">
@@ -28,7 +28,7 @@
             <h1>Afinador</h1>
         </div>
 
-        <!-- Menú G/U/L: instrumento (lo abre y cierra barra_lateral.js) -->
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
         <div id="instrumento-lateral" role="group" aria-label="Instrumento">
             <p class="menu-titulo">Instrumento</p>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
@@ -40,7 +40,7 @@
                 <small>Sol Do Mi La</small>
             </button>
             <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
-                <span>L · Guitarlele</span>
+                <span>E · Guitalele</span>
                 <small>La Re Sol Do Mi La</small>
             </button>
         </div>
@@ -50,7 +50,7 @@
         <section class="apartado ayuda-afinador">
             <h3>Cómo se usa</h3>
             <ol>
-                <li>Elige el instrumento con el botón <b>G</b>/<b>U</b>/<b>L</b>.</li>
+                <li>Elige el instrumento con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>…).</li>
                 <li>Pulsa <b>Empezar</b> y deja que el navegador use el micrófono.</li>
                 <li>Toca una cuerda al aire. El afinador busca solo la cuerda más cercana; si quieres, fija una con los
                     botones de abajo.</li>
@@ -58,20 +58,29 @@
                     más y vuelve a subir: afinar siempre tensando hace que se desafine menos.</li>
                 <li>Cuando se enciende la luz verde (●), ¡a por la siguiente!</li>
             </ol>
+            <h3>Afinaciones raras</h3>
+            <ul>
+                <li>Si afinas toda la guitarra más grave (por ejemplo, un tono más grave, como si tocaras con «cejilla
+                    −2»), elige la afinación en <b>Afinación</b>: el modo <b>Por cuerdas</b> te guiará con esas notas.</li>
+                <li>Para cualquier otra afinación (Re abierto, Sol abierto, Drop D…), usa el modo <b>Cromático</b>: no
+                    piensa en cuerdas, solo te dice qué nota suena (con su octava: Mi2 es el Mi grave de la guitarra) y
+                    cuánto le falta.</li>
+                <li>El <b>La</b> de referencia es 440 Hz. Si tocas con un piano o una grabación que está un poco más alta
+                    o más baja, cámbialo.</li>
+            </ul>
             <p>Y recuerda: la clavija que tienes que girar es la de la cuerda que estás afinando. 😉 Si quieres aprender a
                 afinar sin afinador, mira <a href="../instrumento/lo-basico.html#afinar">Lo básico de tu instrumento</a>.</p>
             <p class="nota-tecnica">El micrófono solo funciona en la página publicada (https). Nada de lo que escucha sale
                 de tu móvil u ordenador.</p>
         </section>
 
-        <footer>
-            Teoría musical · Juanjo Moreno
-        </footer>
+        <footer></footer>
 
         <script src="../js/barra_lateral.js"></script>
         <script src="../js/preferencias.js"></script>
         <script src="../js/pagina.js"></script>
         <script src="../js/afinador.js"></script>
+        <script src="../js/pie.js"></script>
     </body>
 
 </html>

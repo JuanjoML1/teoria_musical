@@ -3,7 +3,7 @@
    Identificador de acordes: pisas notas en el mástil (o
    eliges notas sueltas) y te dice qué acorde es.
    - Mástil de guitarra, ukelele o guitarlele según el menú
-     G/U/L, con la 1ª cuerda arriba y la más grave abajo.
+     del instrumento, con la 1ª cuerda arriba y la más grave abajo.
    - Pulsa un traste para pisarlo (otra vez para quitarlo);
      a la izquierda del mástil, cuerda al aire o muda.
    - También se puede escribir la posición: "x 3 2 0 1 0".
@@ -141,7 +141,7 @@
     /* ---------- Componente ---------- */
     function crear(caja) {
         const instrumentoActual = () =>
-            ["guitarra", "ukelele", "guitarlele"].find(i => document.body.classList.contains("instrumento-" + i)) || "guitarra";
+            Object.keys(INSTRUMENTOS).find(i => document.body.classList.contains("instrumento-" + i)) || "guitarra";
         let inst = instrumentoActual();
         let afin = INSTRUMENTOS[inst].afinacion;
         let trastes = afin.map(() => -1);

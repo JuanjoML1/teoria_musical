@@ -96,6 +96,41 @@ const JUEGOS_ACORDES = {
         }
     },
 
+    // ---------- Acordes menores de séptima ----------
+    menores7: {
+        guitarra: {
+            menores7: [
+                { acorde: "Dm7", trastes: "x x 0 2 1 1", dedos: "- - - 3 1 2", foto: "rem7.jpg" },
+                { acorde: "Em7", nota: "(1)", trastes: "0 2 0 0 0 0", dedos: "- 2 - - - -", foto: "mim7-1.jpg" },
+                { acorde: "Em7", nota: "(2)", trastes: "0 2 2 0 3 0", dedos: "- 1 2 - 3 -", foto: "mim7-2.jpg" },
+                { acorde: "Em7", nota: "(3)", trastes: "0 2 0 0 3 0", dedos: "- 1 - - 3 -", foto: "mim7-3.jpg" },
+                { acorde: "Am7", nota: "(1)", trastes: "x 0 2 0 1 0", dedos: "- - 2 - 1 -", foto: "lam7-1.jpg" },
+                { acorde: "Am7", nota: "(2)", trastes: "x 0 2 2 1 3", dedos: "- - 2 3 1 4", foto: "lam7-2.jpg" },
+                { acorde: "Am7", nota: "(3)", trastes: "x 0 2 0 1 3", dedos: "- - 2 - 1 4", foto: "lam7-3.jpg" }
+            ]
+        },
+        // Mismas posturas que la guitarra, con las notas que suenan de verdad
+        guitarlele: {
+            menores7: [
+                { acorde: "Dm7", nota: "(1)", trastes: "x 0 2 0 1 0", dedos: "- - 2 - 1 -", foto: "lam7-1.jpg" },
+                { acorde: "Dm7", nota: "(2)", trastes: "x 0 2 2 1 3", dedos: "- - 2 3 1 4", foto: "lam7-2.jpg" },
+                { acorde: "Dm7", nota: "(3)", trastes: "x 0 2 0 1 3", dedos: "- - 2 - 1 4", foto: "lam7-3.jpg" },
+                { acorde: "Gm7", trastes: "x x 0 2 1 1", dedos: "- - - 3 1 2", foto: "rem7.jpg" },
+                { acorde: "Am7", nota: "(1)", trastes: "0 2 0 0 0 0", dedos: "- 2 - - - -", foto: "mim7-1.jpg" },
+                { acorde: "Am7", nota: "(2)", trastes: "0 2 2 0 3 0", dedos: "- 1 2 - 3 -", foto: "mim7-2.jpg" },
+                { acorde: "Am7", nota: "(3)", trastes: "0 2 0 0 3 0", dedos: "- 1 - - 3 -", foto: "mim7-3.jpg" }
+            ]
+        },
+        // Cuerdas: 4ª (Sol) 3ª (Do) 2ª (Mi) 1ª (La)
+        ukelele: {
+            menores7: [
+                { acorde: "Dm7", trastes: "2 2 1 3", dedos: "2 3 1 4" },
+                { acorde: "Em7", trastes: "0 2 0 2", dedos: "- 1 - 2" },
+                { acorde: "Am7", trastes: "0 0 0 0", dedos: "- - - -" }
+            ]
+        }
+    },
+
     // ---------- Acordes con cejilla II: un mismo acorde de tres formas ----------
     cejilla2: {
         guitarra: {
