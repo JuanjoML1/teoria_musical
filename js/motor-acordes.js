@@ -228,7 +228,7 @@ const INSTRUMENTOS = {
     // Cuerdas dobles (órdenes): cada orden cuenta como una cuerda. Sus acordes los calcula el motor.
     mandolina:  { nombre: "Mando/bouzuki", afinacion: [55, 62, 69, 76], calculado: true, caja: 7 },   // Sol Re La Mi (por quintas; el bouzuki, una octava más grave)
     bouzuki:    { nombre: "Bouzuki irlandés", afinacion: [43, 50, 57, 62], calculado: true, caja: 7 },   // Sol Re La Re (irlandés, GDAD)
-    laud:       { nombre: "Laúd", afinacion: [44, 49, 54, 59, 64, 69], calculado: true }   // Sol# Do# Fa# Si Mi La, por cuartas (la bandurria, una octava más aguda)                 // Mi La Re Sol (una octava por debajo de las 4 graves de la guitarra)
+    laud:       { nombre: "Laúd/bandurria", afinacion: [44, 49, 54, 59, 64, 69], calculado: true }   // Sol# Do# Fa# Si Mi La, por cuartas (la bandurria, una octava más aguda)                 // Mi La Re Sol (una octava por debajo de las 4 graves de la guitarra)
 };
 
 function notasDe(trastes, afinacion) {

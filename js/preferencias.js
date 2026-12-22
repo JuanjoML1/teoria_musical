@@ -85,7 +85,7 @@ const OPCIONES = {
         { valor: "bajo", letra: "B", titulo: "Instrumento: bajo", menu: "B · Bajo", afinacion: "Mi La Re Sol" },
         { valor: "mandolina", letra: "M", titulo: "Instrumento: mando/bouzuki", menu: "M · Mando/bouzuki", afinacion: "Sol Re La Mi" },
         { valor: "bouzuki", letra: "I", titulo: "Instrumento: bouzuki irlandés", menu: "I · Bouzuki irlandés", afinacion: "Sol Re La Re" },
-        { valor: "laud", letra: "L", titulo: "Instrumento: laúd", menu: "L · Laúd", afinacion: "Sol# Do# Fa# Si Mi La" }
+        { valor: "laud", letra: "L", titulo: "Instrumento: laúd/bandurria", menu: "L · Laúd/bandurria", afinacion: "Sol# Do# Fa# Si Mi La" }
     ]
 };
 // Para añadir un instrumento: una línea aquí (con menu y afinacion) y su afinación en INSTRUMENTOS

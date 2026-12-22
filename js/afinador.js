@@ -164,7 +164,7 @@
                 sel.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
                 historial.length = 0;
             }));
-            const nombreInst = { guitarra: "guitarra", ukelele: "ukelele", guitarlele: "guitalele", bajo: "bajo", mandolina: "mando/bouzuki", bouzuki: "bouzuki irlandés", laud: "laúd" }[instrumento] || "guitarra";
+            const nombreInst = { guitarra: "guitarra", ukelele: "ukelele", guitarlele: "guitalele", bajo: "bajo", mandolina: "mando/bouzuki", bouzuki: "bouzuki irlandés", laud: "laúd/bandurria" }[instrumento] || "guitarra";
             caja.dataset.instrumento = nombreInst;
             const afin = $(".afinador-afinacion");
             if (afin) afin.textContent = op.modo === "cromatico"
@@ -270,7 +270,7 @@
             } else {
                 // mandolina/bouzuki y bandurria/laúd: las mismas notas en dos octavas
                 // mando/bouzuki (el bouzuki, una octava más grave) y laúd (la bandurria, una más aguda)
-                const octava = { "mando/bouzuki": -12, "laúd": 12 }[caja.dataset.instrumento] || 0;
+                const octava = { "mando/bouzuki": -12, "laúd/bandurria": 12 }[caja.dataset.instrumento] || 0;
                 const candidatas = octava ? [...CUERDAS, ...CUERDAS.map(c => ({ ...c, midi: c.midi + octava }))] : CUERDAS;
                 objetivo = candidatas.reduce((a, b) => Math.abs(b.midi - midiReal) < Math.abs(a.midi - midiReal) ? b : a);
                 // lejos de cualquier cuerda: se enseña la nota cromática

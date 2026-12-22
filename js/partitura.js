@@ -21,7 +21,7 @@
         ukelele:    { instrument: "violin", label: "Ukelele", tuning: ["G,", "C", "E", "A"] },
         mandolina:  { instrument: "mandolin", label: "Mandolina", tuning: ["G,", "D", "A", "e"] },
         bouzuki:    { instrument: "violin", label: "Bouzuki", tuning: ["G,", "D", "A", "d"] },  // una octava por encima, como se escribe
-        laud:       { instrument: "guitar", label: "Laúd", tuning: ["^G,", "^C", "^F", "B", "e", "a"] }       // como la bandurria (el laúd suena una octava más grave)
+        laud:       { instrument: "guitar", label: "Laúd/bandurria", tuning: ["^G,", "^C", "^F", "B", "e", "a"] }       // como la bandurria (el laúd suena una octava más grave)
     };
 
     function crear(caja) {
