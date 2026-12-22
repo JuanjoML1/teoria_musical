@@ -190,3 +190,26 @@ document.addEventListener("DOMContentLoaded", () => {
         aplicarPreferencia("instrumento", o.dataset.instrumento);
     }));
 });
+
+/* ---------- Al recargar, volver al mismo sitio (sin ir bajando) ----------
+   El navegador recoloca la página antes de que se pinten los diagramas, el pie, etc.;
+   cuando aparecen, la «ancla de desplazamiento» empuja la página un poco hacia abajo
+   y, recarga tras recarga, se va acumulando. Así que lo hacemos a mano: se guarda
+   dónde estabas al salir y se vuelve ahí cuando la página ya está entera. */
+(function () {
+    if (!("scrollRestoration" in history)) return;
+    history.scrollRestoration = "manual";
+    const clave = "teoria-scroll:" + location.pathname;
+    window.addEventListener("pagehide", () => {
+        try { sessionStorage.setItem(clave, String(Math.round(window.scrollY))); } catch (e) { /* nada */ }
+    });
+    window.addEventListener("load", () => {
+        if (location.hash) return;              // con #ancla manda el ancla
+        let y = null;
+        try { y = sessionStorage.getItem(clave); } catch (e) { /* nada */ }
+        if (y === null) return;
+        const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type !== "reload" && nav.type !== "back_forward") return;   // solo al recargar o volver
+        requestAnimationFrame(() => window.scrollTo(0, Number(y)));
+    });
+})();
