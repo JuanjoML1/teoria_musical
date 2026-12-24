@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>La escala mayor en el mástil · Teoría musical</title>
+        <meta name="description" content="Las siete posiciones de la escala mayor (jónica, dórica, frigia, lidia, mixolidia, eólica y locria) en tu instrumento, cómo elegir una y todo el mástil.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#solista-1">Sigue tocando</a></p>
+            <h1>La escala mayor en el mástil</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Siete posiciones para no quedarte sin trastes.</p>
+            <p>¿Has pensado qué pasa si tocamos una canción que está en Mi mayor con la escala de antes? ¡No nos entran los
+                dedos! ¡No podemos tocar en el traste −1! Para eso existen más posiciones: la escala mayor tiene siete
+                notas, así que la podemos tocar empezando en siete notas distintas.</p>
+            <p class="aviso-nivel">Esta página vale para todos los instrumentos: elige el tuyo con el botón del
+                instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>B</b>, <b>M</b>, <b>L</b>…) y los diagramas cambian solos. La tónica
+                de la escala mayor va <b>en rojo</b>, y la de su relativo menor, <b>con aro rojo</b>. En nivel
+                <em>Aprendiz</em> (📖) los diagramas llevan los grados de la escala en vez de los dedos. Pulsa ▶ para oír cada
+                posición.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="posiciones">
+            <h2 data-corto="Las siete posiciones">Las siete posiciones <span class="nivel b">B</span></h2>
+            <p>Hay gente que a estas «posiciones» (palabra clave, va a aparecer mucho) las numera, sin más, y habla de la
+                «posición I» o de la «posición VI». A mí no me gusta: los números no me aportan nada, se me olvidan y los
+                confundo. Yo les pongo nombres que me digan algo, aunque sean raros: <b>jónica, dórica, frigia, lidia,
+                mixolidia, eólica y locria</b>. Son palabrejas que vienen de los griegos de hace muchos años, ¡pero con
+                ellas te vas a entender con buena parte del mundo musical!</p>
+            <p>Más adelante aprenderás una cosa que se llama <a href="../entiende/index.html">modos</a>. Y verás qué lío
+                más divertido, porque los nombres de las posiciones son los de los modos, pero no son lo mismo.</p>
+            <p>Cada posición empieza, en tu cuerda más grave, en una nota de la escala, pisada con el índice: la jónica
+                empieza en la tónica, la dórica en la segunda nota, la frigia en la tercera… Y van «en fila»: cada una
+                empieza más o menos donde acaba la anterior, hasta cerrar el círculo con la locria y la jónica (una octava
+                más arriba). Elige la tónica y mira dónde cae cada una:</p>
+            <div class="sol-posiciones" data-escala="mayor" data-tonica="Sol"></div>
+            <p class="regla">Mayor: apunta con la jónica. Menor: apunta con la eólica</p>
+            <p>Lo más sencillo para empezar: busca la tónica de tu tonalidad en la cuerda más grave y coloca ahí la
+                posición jónica, con el índice. <span data-solo="guitarra ukelelet bajo">Si tocas en Sol mayor, la jónica va
+                en los trastes 3 a 7, porque el traste 3 de la cuerda más grave es un Sol.</span> Si la tonalidad es menor,
+                apunta con la posición <b>eólica</b>.<span data-solo="guitarra ukelelet bajo"> La menor natural estará en los
+                trastes 5 a 8, porque el La está en el traste 5 de la cuerda más grave.</span></p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="consejos">
+            <h2 data-corto="Consejillos">Unos consejillos <span class="nivel b">B</span></h2>
+            <ul>
+                <li>Hay posiciones más «abiertas», que ocupan cinco trastes, y otras más compactas, de cuatro. <span
+                    data-solo="guitarra guitarlele ukelelet">En la guitarra, las de cinco son la jónica, la lidia y la
+                    mixolidia (las de los tres modos mayores), y las de cuatro, la dórica, la frigia, la eólica y la locria
+                    (las de los modos menores).</span></li>
+                <li>Las notas incómodas, las que obligan a estirar, no son «si las tocas te corto los dedos». No. Algunas
+                    pueden ser cómodas según lo que toques. Si una nota la tienes también en la cuerda de al lado sin
+                    estirar, tócala donde mejor te venga.</li>
+                <li>Como pasaba con la primera escala, esto no es un lugar fijo del mástil: lo mueves según la tonalidad en
+                    la que estés.</li>
+            </ul>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="elegir">
+            <h2 data-corto="¿En qué posición toco?">¿En qué posición toco? <span class="nivel m">M</span></h2>
+            <p>Supongamos que quieres tocar en <b>Re mayor</b>. ¿En qué posición y en qué traste? Muy sencillo: busca una
+                nota Re en el mástil, la que quieras (pulsa Re arriba y mira dónde salen los puntos rojos). Coge tu
+                preferida (yo, siempre que puedo, una de mitad del mástil) y busca una posición que tenga un punto rojo en
+                esa cuerda. Si haces coincidir ese punto rojo con el Re, estarás tocando en Re mayor.<span
+                data-solo="guitarra ukelelet"> Por ejemplo, con el Re del traste 5 de la 5ª cuerda: tienes la frigia, la
+                lidia y la mixolidia.</span></p>
+            <p>Con esto ya puedes tocar sobre cualquier canción <b>diatónica</b>, es decir, que no hace nada fuera de la
+                tonalidad mayor. ¿Y cómo de habitual es eso? ¿Puedes tocar ya sobre cualquier canción que tengas en el móvil?
+                Durante el 80 % de la canción, sí, pero casi seguro que esa canción que tanto te gusta tiene alguna «cosilla
+                rara».</p>
+            <h3>Todo el mástil</h3>
+            <p>Si juntas las siete posiciones, sale esto: todas las notas de la escala en el mástil. Las posiciones son
+                solo trocitos de este mapa.</p>
+            <div class="sol-mastil" data-escala="mayor" data-tonica="Sol"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="briconsejos">
+            <h2 data-corto="Mis briconsejos">Mis briconsejos <span class="nivel m">M</span></h2>
+            <ul>
+                <li>Hay tonalidades muy incómodas en una posición concreta.<span data-solo="guitarra ukelelet"> Por ejemplo,
+                    Mi mayor en posición jónica: o tocas cuerdas al aire (que al principio lía bastante) o te vas hasta el
+                    traste 12. Yo, en ese caso, toco en la posición frigia, empezando en los trastes 4 y 5 de la 6ª cuerda
+                    (Sol# y La).</span> Busca la que te resulte cómoda.</li>
+                <li>Los primeros trastes son muy anchos y los más agudos, chiquititos. Para mí, lo más cómodo es tocar hacia
+                    la mitad del mástil.</li>
+                <li>No tienes que quedarte en una única posición: puedes (DEBES, de hecho) ir cambiando de posición según
+                    tocas. Ojo: no estás cambiando ni de tonalidad ni de modo. Aunque toques en posición frigia, puedes estar
+                    tocando perfectamente en mayor.</li>
+                <li>No todas las notas suenan igual de bien. Hay algunas con las que hay que tener cuidado y no quedarse
+                    mucho, sino usarlas de apoyo para ir a otra nota (si conociste <i>Humor amarillo</i>, las podríamos llamar
+                    «notas zamburguesa»). La más clara es la <b>sensible</b> (el 7º grado, medio tono por debajo de la
+                    tónica): siempre quiere ir a la tónica. ¡Y estas «zamburguesas» son, justamente, las notas que le sobran a
+                    la escala mayor para ser <a href="solista-3.html">pentatónica</a>!</li>
+            </ul>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="solista-1.html" class="anterior">← Tus dos primeras escalas</a>
+            <a href="solista-3.html" class="siguiente">La pentatónica →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/solista.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

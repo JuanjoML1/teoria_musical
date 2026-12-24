@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Círculo de quintas · Teoría musical</title>
+        <meta name="description" content="El círculo de quintas interactivo: las notas de cualquier escala mayor o menor, sus alteraciones, sus relativos y sus acordes.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Lo básico</a></p>
+            <h1>Círculo de quintas</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Ojo, que viene un truco maravilloso.</p>
+            <p>De repente vas a saber cómo es cualquier escala mayor, cuántas alteraciones tiene y cuáles, cuál es su
+                relativa, qué acordes tiene… y un montón de cosas más. Todo con un dibujo. Pulsa cualquier tonalidad del
+                círculo para verla (y oírla).</p>
+        </div>
+        <div class="filtro-nivel"></div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="orden" data-nivel="B">
+            <h2 data-corto="Notas por quintas">¿Y si las notas no están bien ordenadas? <span class="nivel b">B</span></h2>
+            <p>Este truco se llama <b>círculo de quintas</b>. Vamos a colocar las notas de un modo distinto: por quintas
+                (justas), es decir, contando de cinco en cinco. Empezamos en Fa y contamos cinco:</p>
+            <p class="regla">Fa – Do – Sol – Re – La – Mi – Si</p>
+            <p>¿Lo tenemos? Pues vamos a ponerlo, como dice su nombre, en círculo. Y no nos quedamos con esas siete notas:
+                seguimos «contando quintas» hasta dar la vuelta completa (de Si, quinta arriba, Fa#; luego Do#…):</p>
+            <div class="bb-circulo" data-anillos="1"></div>
+            <p>Estupendo. Monísimo. ¿Y ahora qué? Vamos a ver unos cuantos trucos que se pueden hacer con él.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="escala-mayor" data-nivel="B">
+            <h2 data-corto="Notas de una escala mayor">Las notas de una escala mayor <span class="nivel b">B</span></h2>
+            <p class="regla">Lee el círculo desde la nota que está a la izquierda de tu tónica</p>
+            <p>Si queremos saber las notas de una escala mayor (de una tonalidad mayor), lo único que tenemos que hacer es
+                leer siete casillas del círculo, empezando por la que está a la izquierda de nuestra tónica.</p>
+            <p>¡Vamos a probarlo con La mayor! A la izquierda de La está Re. Y desde ahí leemos siete: Re – La – Mi – Si –
+                Fa# – Do# – Sol#. O, mejor ordenado: <b>La – Si – Do# – Re – Mi – Fa# – Sol#</b>. ¿Y así de fácil? Pues sí, ya
+                está. Fíjate en que son justo las casillas que se colorean al pulsar una tonalidad, y un poco más a la
+                derecha.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="escala-menor" data-nivel="B">
+            <h2 data-corto="Notas de una escala menor">Las notas de una escala menor <span class="nivel b">B</span></h2>
+            <p>¿Recuerdas lo que era el <a href="campo-armonico.html#relativos">relativo</a> de una escala menor? Aquello de
+                los tres semitonos de distancia… Llegamos a la conclusión de que una escala y su relativa tienen las mismas
+                notas, lo que nos permite encontrar las notas de una escala menor casi al instante: con tener las de su
+                relativa mayor, está hecho.</p>
+            <p>De hecho, podemos añadir al círculo una segunda capa con los relativos menores:</p>
+            <div class="bb-circulo" data-anillos="2"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="pentatonicas" data-nivel="B">
+            <h2 data-corto="Pentatónicas">Las notas de una escala pentatónica <span class="nivel b">B</span></h2>
+            <p>Si desde una nota cogemos las <b>cinco primeras casillas</b> en el sentido de las agujas del reloj, tenemos
+                las notas de la escala <a href="escalas.html#pentatonica">pentatónica mayor</a> de esa tonalidad. Por
+                ejemplo, la pentatónica mayor de Do tiene Do, Sol, Re, La y Mi, o sea, Do – Re – Mi – Sol – La.</p>
+            <p>¿Y la pentatónica menor? Mismo truco de antes: buscamos su relativa mayor y cogemos sus notas. Para la
+                pentatónica menor de La, cogemos su relativa, Do, y la pentatónica mayor de Do, que tiene las mismas
+                notas.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="cuartas" data-nivel="M">
+            <h2 data-corto="Círculo de cuartas">El círculo de cuartas <span class="nivel m">M</span></h2>
+            <p>El círculo de quintas se forma con quintas justas. Venga, un poco más de memoria: ¿qué salía al
+                <a href="intervalos.html#inversion">invertir</a> una quinta justa? El intervalo y su inverso suman nueve, y
+                el inverso de un justo es otro justo… ¡una cuarta justa! Así que, si leemos el círculo de quintas al revés
+                (en sentido contrario a las agujas del reloj), tenemos el <b>círculo de cuartas</b>.</p>
+            <p>¿Y para qué nos vale? Para algo muy práctico: un acorde de séptima (de dominante) suena genial justo antes de
+                un salto de cuarta ascendente. Es decir:</p>
+            <p class="regla">Si vas al acorde de la izquierda, puedes ponerle séptima al tuyo</p>
+            <p>Si estás en Sol y vas a Do (la casilla de su izquierda), puedes tocar Sol7 sin miedo. ¿Pero no era de cuartas?
+                ¡Qué más da! Depende solo del sentido de giro. Escucha Sol7 → Do: <button type="button" class="bb-suena" data-notas="55 59 62 65" data-sep="0.03">▶</button> <button type="button" class="bb-suena" data-notas="48 55 60 64" data-sep="0.03">▶</button></p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="tonalidades" data-nivel="M">
+            <h2 data-corto="Tonalidades">Ampliando el círculo: tonalidades <span class="nivel m">M</span></h2>
+            <p>Y no solo eso: si ponemos debajo de cada tónica el acorde disminuido de su sensible, el círculo queda
+                así:</p>
+            <div class="bb-circulo" data-anillos="3"></div>
+            <p>Cuando veas las funciones armónicas te darás cuenta de lo útil que es. Tomando Do como tónica, tienes debajo
+                las otras dos tónicas de la tonalidad (Lam y Mim, en el mismo color), a la izquierda las dos subdominantes (Fa
+                y Rem), y los dos acordes de dominante (Sol y Siº) en los dos huecos que quedan. Y si giras este patrón (pulsa
+                otra tonalidad), tienes los acordes de cualquier tonalidad mayor, y a partir de su relativa, los de cualquier
+                tonalidad menor. ¡Son los siete acordes del <a href="campo-armonico.html#triadas">campo armónico</a>!</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="alteraciones" data-nivel="B">
+            <h2 data-corto="Alteraciones">Las alteraciones de una tonalidad <span class="nivel b">B</span></h2>
+            <p>Por último, podemos saber cuántas alteraciones tiene cualquier escala mayor, y en qué notas. Sabemos que Do
+                mayor no tiene ninguna, y que Sol mayor tiene una, en Fa. Pues a partir de ahí podemos «contar» hacia la
+                derecha: Re mayor tiene dos (Fa y Do), La mayor tres (Fa, Do y Sol), Mi mayor cuatro (Fa, Do, Sol y Re), y
+                así seguimos. Los sostenidos aparecen en este orden:</p>
+            <p class="regla">Sostenidos: Fa – Do – Sol – Re – La – Mi – Si</p>
+            <p>Hacia la izquierda, con saber que Fa mayor tiene un bemol, en Si, nos vale. A partir de ahí, Sib mayor tiene
+                dos, Mib tres, etcétera. ¿Y en qué orden? Al revés que los sostenidos:</p>
+            <p class="regla">Bemoles: Si – Mi – La – Re – Sol – Do – Fa</p>
+            <p>Fácil, ¿no? Vamos con Mi mayor: contamos desde Do: Do (0), Sol (1), Re (2), La (3), Mi (4). ¡Cuatro
+                alteraciones! ¿En qué notas? Contamos de nuevo, desde Fa: Fa, Do, Sol y Re. La escala de Mi mayor es
+                <b>Mi – Fa# – Sol# – La – Si – Do# – Re#</b>. ¡Así es súper fácil!</p>
+            <p>Tienes el círculo también como <a href="../../herramientas/circulo-quintas.html">herramienta</a>, para
+                tenerlo a mano.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="inversiones.html" class="anterior">← Inversiones</a>
+            <a href="index.html" class="siguiente">Lo básico →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/basico.js"></script>
+        <script src="../../js/pie.js"></script>
+    </body>
+</html>

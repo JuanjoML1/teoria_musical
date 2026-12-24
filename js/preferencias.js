@@ -85,9 +85,28 @@ const OPCIONES = {
         { valor: "bajo", letra: "B", titulo: "Instrumento: bajo", menu: "B · Bajo", afinacion: "Mi La Re Sol" },
         { valor: "mandolina", letra: "M", titulo: "Instrumento: mando/bouzuki", menu: "M · Mando/bouzuki", afinacion: "Sol Re La Mi" },
         { valor: "bouzuki", letra: "I", titulo: "Instrumento: bouzuki irlandés", menu: "I · Bouzuki irlandés", afinacion: "Sol Re La Re" },
-        { valor: "laud", letra: "L", titulo: "Instrumento: laúd/bandurria", menu: "L · Laúd/bandurria", afinacion: "Sol# Do# Fa# Si Mi La" }
+        { valor: "laud", letra: "L", titulo: "Instrumento: laúd/bandurria", menu: "L · Laúd/bandurria", afinacion: "Sol# Do# Fa# Si Mi La" },
+        // No sale en el menú: es el ukelele con el interruptor «transpositor» encendido
+        { valor: "ukelelet", letra: "U", titulo: "Instrumento: ukelele (transpositor)", oculto: true }
     ]
 };
+
+/* ---------- Transpositor (ukelele y guitalele) ----------
+   Encendido, los acordes se llaman como en la guitarra: la forma de Re de la guitarra es «Re»
+   aunque en el ukelele suene Sol. El guitalele transpositor es, a todos los efectos, la guitarra;
+   el ukelele transpositor, la guitarra sin sus dos cuerdas graves.
+   instrumentoReal(): el que está elegido en el menú (para afinar, por ejemplo).
+   preferenciaActual("instrumento"): con el que se calculan acordes, textos, etc. */
+const CON_TRANSPOSITOR = { ukelele: "ukelelet", guitarlele: "guitarra" };
+function transpositorEncendido() { return leerPreferencia("transpositor") === "si"; }
+function instrumentoReal() {
+    const guardado = leerPreferencia("instrumento");
+    const validos = OPCIONES.instrumento.filter(o => !o.oculto).map(o => o.valor);
+    return validos.includes(guardado) ? guardado : "guitarra";
+}
+function instrumentoEfectivo(real) {
+    return transpositorEncendido() && CON_TRANSPOSITOR[real] ? CON_TRANSPOSITOR[real] : real;
+}
 // Para añadir un instrumento: una línea aquí (con menu y afinacion) y su afinación en INSTRUMENTOS
 // (motor-acordes.js). El botón del menú del instrumento se añade solo en las páginas que no lo tengan.
 
@@ -96,6 +115,7 @@ const OPCIONES = {
    por otro camino sale un aviso arriba. Para activar una página, quita el instrumento de su lista. */
 const NO_DISPONIBLE = {
     "instrumento/acordes-con-bajo.html": ["mandolina", "bouzuki"],
+    "instrumento/caged.html": ["bajo", "mandolina", "bouzuki", "laud"],
 };
 
 function claveNoDisponible(url) {
@@ -137,29 +157,67 @@ function marcarNoDisponibles(instrumento) {
     } else if (aviso) aviso.remove();
 }
 
+// En las páginas con acordes, un aviso arriba cuando el transpositor está encendido
+function avisoTranspositor(real, efectivo) {
+    let aviso = document.getElementById("aviso-transpositor");
+    if (efectivo === real || !document.querySelector(".juego-acordes, .acordes-abiertos, .diagrama-sonoro, .mueve-cejillas")) {
+        if (aviso) aviso.remove();
+        return;
+    }
+    if (!aviso) {
+        aviso = document.createElement("p");
+        aviso.id = "aviso-transpositor";
+        aviso.className = "aviso-bajo aviso-pagina";
+        const primero = document.querySelector("section.apartado");
+        if (primero) primero.before(aviso); else document.body.prepend(aviso);
+    }
+    const raiz = typeof RAIZ_SITIO === "string" ? RAIZ_SITIO : (location.pathname.match(/\/(instrumento|entiende|practica|herramientas)\//) ? "../" : "");
+    aviso.innerHTML = (real === "guitarlele"
+        ? "<b>Guitalele transpositor:</b> todo se lee como en la guitarra: formas, nombres y explicaciones. Suena una cuarta más agudo (la forma de Do suena Fa)."
+        : "<b>Ukelele transpositor:</b> los acordes se llaman como en la guitarra y tocas sus cuatro cuerdas agudas. Suena una cuarta más agudo (la forma de Do suena Fa).")
+        + ` <a href="${raiz}entiende/transpositores-cuerda.html">¿Qué es esto?</a>`;
+}
+
 function preferenciaActual(nombre) {
+    if (nombre === "instrumento") return instrumentoEfectivo(instrumentoReal());
     const guardado = leerPreferencia(nombre);
     const lista = OPCIONES[nombre];
     return lista.some(o => o.valor === guardado) ? guardado : lista[0].valor;
 }
 
 function aplicarPreferencia(nombre, valor) {
+    // En el instrumento, valor es el del menú; la clase de <body> es la del instrumento con el que se calcula
+    const real = valor;
+    if (nombre === "instrumento") valor = instrumentoEfectivo(real);
     OPCIONES[nombre].forEach(o => document.body.classList.remove(nombre + "-" + o.valor));
     document.body.classList.add(nombre + "-" + valor);
 
     const btn = document.getElementById("btn-" + nombre);
     if (btn) {
-        const op = OPCIONES[nombre].find(o => o.valor === valor);
-        btn.textContent = op.letra;
-        btn.title = op.titulo + (nombre === "instrumento" ? ". Pulsa para elegir" : "");
+        const op = OPCIONES[nombre].find(o => o.valor === real);
+        const trans = nombre === "instrumento" && valor !== real;
+        btn.textContent = op.letra + (trans ? "ᵀ" : "");
+        btn.title = op.titulo + (trans ? " (transpositor)" : "") + (nombre === "instrumento" ? ". Pulsa para elegir" : "");
         btn.setAttribute("aria-label", btn.title);
     }
-    // Opción marcada en el menú de instrumento
+    // Opción marcada en el menú de instrumento, y el interruptor del transpositor
     if (nombre === "instrumento") {
+        document.body.classList.toggle("con-transpositor", valor !== real);
         document.querySelectorAll(".opcion-instrumento").forEach(o =>
-            o.setAttribute("aria-pressed", o.dataset.instrumento === valor ? "true" : "false"));
+            o.setAttribute("aria-pressed", o.dataset.instrumento === real ? "true" : "false"));
+        const bt = document.getElementById("btn-transpositor");
+        if (bt) {
+            bt.hidden = !CON_TRANSPOSITOR[real];             // solo con ukelele o guitalele
+            bt.classList.toggle("activo", valor !== real);
+            bt.setAttribute("aria-pressed", valor !== real ? "true" : "false");
+            bt.title = valor !== real
+                ? "Transpositor encendido: los acordes se llaman como en la guitarra. Pulsa para llamarlos por lo que suenan"
+                : "Transpositor apagado: los acordes se llaman por lo que suenan. Pulsa para llamarlos como en la guitarra";
+            bt.setAttribute("aria-label", bt.title);
+        }
+        marcarNoDisponibles(valor);
+        avisoTranspositor(real, valor);
     }
-    if (nombre === "instrumento") marcarNoDisponibles(valor);
     document.dispatchEvent(new CustomEvent("preferencia", { detail: { nombre, valor } }));
 }
 
@@ -175,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Instrumento: opciones del menú lateral (las que falten en el HTML se añaden aquí)
     const menu = document.getElementById("instrumento-lateral");
     if (menu) OPCIONES.instrumento.forEach(op => {
-        if (!op.menu || menu.querySelector(`[data-instrumento="${op.valor}"]`)) return;
+        if (op.oculto || !op.menu || menu.querySelector(`[data-instrumento="${op.valor}"]`)) return;
         const b = document.createElement("button");
         b.type = "button";
         b.className = "btn-indice opcion-instrumento";
@@ -184,11 +242,82 @@ document.addEventListener("DOMContentLoaded", () => {
         b.addEventListener("click", () => document.body.click());   // cierra el menú, como las demás
         menu.appendChild(b);
     });
-    aplicarPreferencia("instrumento", preferenciaActual("instrumento"));
+    // Interruptor del transpositor (ukelele y guitalele), en la barra de arriba junto al instrumento
+    const btnInst = document.getElementById("btn-instrumento");
+    if (btnInst && !document.getElementById("btn-transpositor")) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.id = "btn-transpositor";
+        b.className = "btn-letra";
+        b.textContent = "⇄";
+        b.addEventListener("click", () => {
+            guardarPreferencia("transpositor", transpositorEncendido() ? "no" : "si");
+            aplicarPreferencia("instrumento", instrumentoReal());
+        });
+        btnInst.after(b);
+    }
+    aplicarPreferencia("instrumento", instrumentoReal());
     document.querySelectorAll(".opcion-instrumento").forEach(o => o.addEventListener("click", () => {
         guardarPreferencia("instrumento", o.dataset.instrumento);
         aplicarPreferencia("instrumento", o.dataset.instrumento);
     }));
+});
+
+/* ---------- Profundidad: básico / medio / avanzado (páginas de teoría) ----------
+   Un botón con barritas (como la cobertura del móvil) en la barra de arriba, solo en
+   las páginas con apartados marcados con data-nivel="B|M|A". Se elige una vez y vale
+   para todo el portal. Los apartados de más nivel no desaparecen: se quedan plegados
+   en una línea que se abre al pulsarla. */
+const NIVEL_NUM = { B: 1, M: 2, A: 3 };
+const NOMBRE_PROFUNDIDAD = ["", "básico", "medio", "avanzado"];
+function profundidadActual() {
+    const v = Number(leerPreferencia("profundidad"));
+    return v >= 1 && v <= 3 ? v : 3;
+}
+function barritas(n) {
+    return `<span class="barritas" aria-hidden="true">${[1, 2, 3].map(k => `<i class="${k <= n ? "llena" : ""}"></i>`).join("")}</span>`;
+}
+function aplicarProfundidad(avisar = true) {
+    const max = profundidadActual();
+    document.querySelectorAll("section[data-nivel]").forEach(s => {
+        const oculta = NIVEL_NUM[s.dataset.nivel] > max && !s.dataset.abierta;
+        s.classList.toggle("plegada-nivel", oculta);
+        let aviso = s.previousElementSibling && s.previousElementSibling.classList.contains("aviso-nivel-plegado") ? s.previousElementSibling : null;
+        if (oculta && !aviso) {
+            const h = s.querySelector("h2");
+            const titulo = h ? (h.dataset.corto || h.textContent.replace(/\s+[BMA]\s*$/, "").trim()) : "Apartado";
+            aviso = document.createElement("button");
+            aviso.type = "button";
+            aviso.className = "aviso-nivel-plegado";
+            aviso.innerHTML = `${barritas(NIVEL_NUM[s.dataset.nivel])}<span>${titulo}</span><small>nivel ${NOMBRE_PROFUNDIDAD[NIVEL_NUM[s.dataset.nivel]]} · ver</small>`;
+            aviso.addEventListener("click", () => { s.dataset.abierta = "1"; aplicarProfundidad(false); });
+            s.before(aviso);
+        }
+        if (aviso) aviso.hidden = !oculta;
+    });
+    const b = document.getElementById("btn-profundidad");
+    if (b) {
+        b.innerHTML = barritas(max);
+        b.title = `Profundidad: ${NOMBRE_PROFUNDIDAD[max]} (pulsa para cambiar)`;
+        b.setAttribute("aria-label", b.title);
+    }
+    if (avisar) document.dispatchEvent(new CustomEvent("preferencia", { detail: { nombre: "profundidad", valor: max } }));
+}
+document.addEventListener("DOMContentLoaded", () => {
+    if (!document.querySelector("section[data-nivel], .ficha-acorde, .chuleta-acordes")) return;
+    const ref = document.getElementById("btn-nivel");
+    if (ref && !document.getElementById("btn-profundidad")) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.id = "btn-profundidad";
+        b.addEventListener("click", () => {
+            guardarPreferencia("profundidad", String(profundidadActual() % 3 + 1));
+            document.querySelectorAll("section[data-abierta]").forEach(s => delete s.dataset.abierta);
+            aplicarProfundidad();
+        });
+        ref.after(b);
+    }
+    aplicarProfundidad();
 });
 
 /* ---------- Al recargar, volver al mismo sitio (sin ir bajando) ----------

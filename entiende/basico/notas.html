@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Las notas · Teoría musical</title>
+        <meta name="description" content="Los nombres de las notas en cada sistema, la distancia entre ellas, las alteraciones y la enarmonía.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Lo básico</a></p>
+            <h1>Las notas</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Antes de hacer música, hay que saber cómo se llaman las cosas.</p>
+            <p>Las notas se pueden escribir de muchas formas: principalmente, en un pentagrama o por su nombre. En todo
+                este viaje vamos a intentar no utilizar casi ningún pentagrama, así que vamos a ver sus nombres, cuánto
+                hay entre una y otra, y cómo se alteran.</p>
+            <p class="aviso-nivel">Los apartados llevan su nivel: <span class="nivel b">B</span> básico,
+                <span class="nivel m">M</span> medio, <span class="nivel a">A</span> avanzado. Los recuadros «Para saber
+                más» se abren solos en nivel <em>Aprendiz</em> (botón 📖).</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="nombres" data-nivel="B">
+            <h2 data-corto="Nombres">Nombres de las notas <span class="nivel b">B</span></h2>
+            <p>Las siete notas las conocemos como Do, Re, Mi, Fa, Sol, La y Si desde pequeños, pero esto es solo en una
+                parte del mundo (las notas son las mismas: solo cambia el nombre). Mira la tabla: ¡hay muchos sistemas distintos! Sobre todo, nos va a interesar conocer la
+                <b>notación latina</b> (la que ya conoces) y la <b>notación inglesa</b>, que es la que vas a ver en casi
+                todos los cancioneros, en las tablaturas y en internet.</p>
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado">
+                    <thead><tr><th>Latino</th><th>Inglés</th><th>Alemán</th><th>Francés</th><th>Chino</th></tr></thead>
+                    <tbody>
+                        <tr><td>Do</td><td>C</td><td>C</td><td>Ut / Do</td><td>上 shàng</td></tr>
+                        <tr><td>Re</td><td>D</td><td>D</td><td>Re</td><td>尺 chě</td></tr>
+                        <tr><td>Mi</td><td>E</td><td>E</td><td>Mi</td><td>工 gōng</td></tr>
+                        <tr><td>Fa</td><td>F</td><td>F</td><td>Fa</td><td>凡 fán</td></tr>
+                        <tr><td>Sol</td><td>G</td><td>G</td><td>Sol</td><td>六 liù</td></tr>
+                        <tr><td>La</td><td>A</td><td>A</td><td>La</td><td>五 wǔ</td></tr>
+                        <tr class="destacada"><td>Sib</td><td>Bb</td><td>B</td><td>Sib</td><td>乙 yǐ</td></tr>
+                        <tr class="destacada"><td>Si</td><td>B</td><td>H</td><td>Si / Ti</td><td>乙 yǐ</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="nota-tabla">Ojo con los alemanes: su «B» es nuestro Sib, y nuestro Si es su «H».</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="distancias" data-nivel="B">
+            <h2 data-corto="Distancias">Distancia entre las notas <span class="nivel b">B</span></h2>
+            <p>La distancia entre notas se mide en <b>tonos</b>. Entre cada nota y la siguiente hay siempre un tono
+                entero, salvo entre <b>Mi – Fa</b> y <b>Si – Do</b>, donde solo hay medio tono (o un <b>semitono</b>).</p>
+            <p class="regla">Las notas que terminan en «i» solo tienen medio tono por encima</p>
+            <p>¡Un truco! Es el caso de Mi y Si, que acaban en «i» las dos. ¡Recuérdalo! En el piano se ve muy bien: entre
+                Mi y Fa, y entre Si y Do, no hay tecla negra. Pulsa las teclas para oírlas, y marca «alteraciones» para ver
+                cómo se llaman las negras.</p>
+            <div class="piano" data-octava="4"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="alteraciones" data-nivel="B">
+            <h2 data-corto="Alteraciones">Alteraciones: sostenido, bemol y becuadro <span class="nivel b">B</span></h2>
+            <p>Las <b>alteraciones</b> modifican las notas en un semitono. Hay tres tipos:</p>
+            <ul class="definiciones">
+                <li><b>Sostenido (♯ o #):</b> sube la nota medio tono, es decir, un Re# es un Re medio tono más alto.
+                    Teniendo en cuenta esto, hay dos notas con sostenido que no parece que tengan sentido (Mi# y Si#), ya que
+                    pasan a ser Fa y Do.</li>
+                <li><b>Bemol (♭ o b):</b> baja la nota medio tono, es decir, un Solb es un Sol medio tono más bajo. Ocurre
+                    lo mismo que con el sostenido: Dob y Fab no tienen ningún sentido a priori, ya que en realidad son Si y
+                    Mi.</li>
+                <li><b>Becuadro (♮):</b> aparece mucho menos que las otras dos. Si por alguna razón (ya veremos cuáles)
+                    hemos dicho que todos los Sol son Sol#, por ejemplo, el becuadro neutraliza esa norma. Es como decir que
+                    la nota que lo lleva no tiene alteración.</li>
+            </ul>
+            <p>Existen otras dos alteraciones que, aunque se usan mucho menos, también pueden aparecer: el <b>doble
+                bemol</b> (𝄫 o bb), que baja la nota dos semitonos, y el <b>doble sostenido</b> (𝄪, x o ##), que la sube
+                otros dos. Un Do𝄪 suena exactamente igual que un Re, y un Sol𝄫 igual que un Fa.</p>
+            <p>Con todas las notas alteradas, entre un Do y el siguiente hay <b>doce semitonos</b> (y recuerda: un tono
+                son dos semitonos). Escucha la diferencia: <button type="button" class="bb-suena" data-notas="62" data-sep="0">▶</button> Re, <button type="button" class="bb-suena" data-notas="63" data-sep="0">▶</button> Re#, <button type="button" class="bb-suena" data-notas="61" data-sep="0">▶</button> Reb.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="enarmonia" data-nivel="B">
+            <h2 data-corto="Enarmonía">Enarmonía y… ¿notas absurdas? <span class="nivel b">B</span></h2>
+            <p>También ocurre que algunas notas suenan igual aunque tengan distinto nombre, como La# y Sib. Estas notas se
+                llaman <b>notas enarmónicas</b> (Do#-Reb, Solb-Fa#…).</p>
+            <p>Aprovechando esto de la enarmonía, hay notas que no tiene mucho sentido escribir. ¿Quién escribiría un Dob,
+                por ejemplo, pudiendo escribir simplemente Si? Ya veremos que en algunos casos sí tendrá sentido (en
+                cuanto lleguemos a las <a href="escalas.html#mayor">escalas</a>), pero de momento estas «notas absurdas»
+                (Mi#, Dob…) no van a aparecer.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="conceptos" data-nivel="B">
+            <h2 data-corto="Nota, acorde, escala">Nota, acorde, escala y tonalidad <span class="nivel b">B</span></h2>
+            <p>A ver, un momento: primera parada técnica. Hay que llamar a las cosas por su nombre. Hay varios conceptos
+                que tienen «nombre de nota», pero que no son lo mismo. Cuando hablemos de «Sol», por ejemplo, nos podemos
+                estar refiriendo a cuatro cosas distintas:</p>
+            <ul class="definiciones">
+                <li><b>Nota Sol:</b> un único sonido. Es lo que suena cuando pisas una cuerda en un traste, o una tecla en
+                    un piano. Varias notas que suenan una detrás de otra forman una <em>melodía</em>. <button type="button" class="bb-suena" data-notas="67" data-sep="0">▶</button></li>
+                <li><b>Acorde de Sol:</b> tres o más notas que suenan a la vez, y la más importante es Sol. (Si suenan solo
+                    dos, en teoría no es un acorde, pero a veces también lo llamaremos así.) <button type="button" class="bb-suena" data-notas="55 59 62 67" data-sep="0.03">▶</button></li>
+                <li><b>Escala de Sol:</b> un conjunto de notas con un sonido característico, empezando en Sol. Son las notas
+                    disponibles en un momento dado: puedes tocarlas todas o solo tres. Cuando una melodía nos suena árabe o
+                    china, estamos oyendo una escala con esa sonoridad. <button type="button" class="bb-suena" data-notas="55 57 59 60 62 64 66 67" data-sep="0.28">▶</button></li>
+                <li><b>Tonalidad de Sol:</b> el «territorio» en el que se mueve una canción: sus notas y sus acordes «de
+                    casa». Si una canción está en Sol, gira alrededor del acorde de Sol y sus acordes son los de Sol.</li>
+            </ul>
+            <details class="saber-mas">
+                <summary>Para saber más: las dos tonalidades <span class="nivel m">M</span></summary>
+                <p>Hay dos conceptos que se llaman «tonalidad»:</p>
+                <ul>
+                    <li>La tonalidad como <b>sistema tonal</b>: un conjunto de reglas del juego de la música. Estar en una
+                        tonalidad implica fijarse menos en las notas concretas y más en la relación entre los acordes. Muchas
+                        veces una tonalidad abarca varias escalas: en una tonalidad menor podemos construir acordes con las
+                        escalas menor natural, menor armónica y menor melódica, e incluso meter algo de pentatónica menor.</li>
+                    <li>La tonalidad como <b>armadura</b> de una partitura: los sostenidos y bemoles que hay al principio de
+                        cada pentagrama, es decir, las notas que podemos usar «sin hacer cosas raras».</li>
+                </ul>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="ritmo" data-nivel="B">
+            <h2 data-corto="¿Y el ritmo?">¿Y el ritmo? <span class="nivel b">B</span></h2>
+            <p>No vamos a complicarnos la vida con el ritmo, prometido. Pero sí hace falta ver algo para saber organizarnos
+                el tiempo: las figuras (redondas, blancas, negras, corcheas…), el tempo, los compases de 2/4, 3/4 y 4/4,
+                qué tiempos son fuertes y cuáles débiles, y los compases compuestos como el 6/8. Lo tienes todo, con su
+                sonido, en <a href="../ritmos-1.html">Entiende los ritmos I</a> y <a href="../ritmos-2.html">Entiende los
+                ritmos II</a>.</p>
+            <p>Solo una cosa más, que se confunde mucho: la <b>nota</b> es la altura del sonido (Do, Re, Mi, Fa…), y la
+                <b>figura</b> es su duración.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="index.html" class="anterior">← Lo básico</a>
+            <a href="intervalos.html" class="siguiente">Intervalos →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/piano.js"></script>
+        <script src="../../js/basico.js"></script>
+        <script src="../../js/pie.js"></script>
+    </body>
+</html>

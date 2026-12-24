@@ -807,7 +807,8 @@ a.no-disponible {
 /* ---------- Enlaces: como botoncitos, sin subrayar ----------
    Solo los enlaces de texto (los que no tienen clase) dentro del contenido;
    las tarjetas, los menús y los botones conservan su estilo. */
-:where(.entradilla, .apartado, .bloque) :not(.enlace-herramienta) > a:not([class]) {
+:where(.entradilla, .apartado, .bloque) :not(.enlace-herramienta) > a:not([class]),
+:where(.aviso-pagina) > a:not([class]) {
     color: var(--estribillo);
     text-decoration: none;
     background: color-mix(in srgb, var(--estribillo) 9%, transparent);
@@ -819,10 +820,76 @@ a.no-disponible {
     transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 :where(.entradilla, .apartado, .bloque) :not(.enlace-herramienta) > a:not([class]):hover,
-:where(.entradilla, .apartado, .bloque) :not(.enlace-herramienta) > a:not([class]):focus-visible {
+:where(.entradilla, .apartado, .bloque) :not(.enlace-herramienta) > a:not([class]):focus-visible,
+:where(.aviso-pagina) > a:not([class]):hover,
+:where(.aviso-pagina) > a:not([class]):focus-visible {
     background: color-mix(in srgb, var(--estribillo) 22%, transparent);
     border-color: var(--estribillo);
 }
 /* Miga de pan y pie: sin caja, solo color; subrayado al pasar por encima */
 .miga a, footer a { text-decoration: none; color: var(--estribillo); }
 .miga a:hover, footer a:hover { text-decoration: underline; }
+
+/* Interruptor del transpositor (ukelele y guitalele), junto al botón del instrumento */
+#btn-transpositor[hidden] { display: none; }
+#btn-transpositor { opacity: 0.55; }
+#btn-transpositor.activo { opacity: 1; background: var(--estribillo); color: var(--bg); border-radius: 6px; }
+
+/* Campo armónico (campo-armonico.html) */
+.ca-rejilla { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0.6em 0; }
+.ca-acorde { position: relative; width: 104px; }
+.ca-sonar {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%;
+    padding: 8px 4px; border: 1px solid var(--linea-clara); border-radius: 8px;
+    background: var(--bg); color: var(--texto); font: inherit; cursor: pointer;
+}
+.ca-sonar:hover { border-color: var(--estribillo); }
+.ca-grado { font-size: 0.8em; font-weight: bold; color: var(--estribillo); }
+.ca-nombre { font-size: 1.1em; font-weight: bold; }
+.ca-en { font-size: 0.78em; opacity: 0.65; min-height: 1em; }
+.ca-notas { font-size: 0.7em; opacity: 0.75; text-align: center; }
+.ca-dic { position: absolute; top: 3px; right: 5px; font-size: 0.75em; text-decoration: none; opacity: 0.6; }
+.ca-dic:hover { opacity: 1; }
+.ca-resumen { text-align: center; font-size: 0.92em; }
+.ca-fila { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--linea-clara); }
+.ca-fila:first-child { border-top: none; }
+.ca-fila-grado { flex: 0 0 4.2em; font-weight: bold; color: var(--estribillo); }
+.ca-fila-grado small { display: block; font-weight: normal; color: var(--texto); opacity: 0.7; }
+.ca-chips { display: flex; flex-wrap: wrap; }
+.ca-nada { opacity: 0.5; font-size: 0.9em; }
+
+/* Profundidad (botón de barritas de la barra de arriba, preferencias.js) */
+.filtro-nivel { display: none !important; }
+section.plegada-nivel { display: none; }
+.barritas { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
+.barritas i { display: block; width: 4px; border-radius: 1px; background: currentColor; opacity: 0.25; }
+.barritas i:nth-child(1) { height: 6px; }
+.barritas i:nth-child(2) { height: 11px; }
+.barritas i:nth-child(3) { height: 16px; }
+.barritas i.llena { opacity: 1; }
+#btn-profundidad { color: var(--estribillo); }
+.aviso-nivel-plegado {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; max-width: var(--ancho-texto); margin: 0.8em auto; padding: 8px 12px;
+    border: 1px dashed var(--linea-clara); border-radius: 8px;
+    background: transparent; color: var(--texto); font: inherit; text-align: left; cursor: pointer;
+}
+.aviso-nivel-plegado:hover { border-color: var(--estribillo); }
+.aviso-nivel-plegado .barritas { color: var(--estribillo); height: 13px; }
+.aviso-nivel-plegado .barritas i:nth-child(1) { height: 5px; }
+.aviso-nivel-plegado .barritas i:nth-child(2) { height: 9px; }
+.aviso-nivel-plegado .barritas i:nth-child(3) { height: 13px; }
+.aviso-nivel-plegado span:not(.barritas) { font-weight: bold; }
+.aviso-nivel-plegado small { margin-left: auto; opacity: 0.65; white-space: nowrap; }
+.aviso-nivel-plegado[hidden] { display: none; }
+
+/* Tónica del relativo (Solista: el amarillo y el azul de los apuntes) */
+.diagrama .punto.relativa, .mapa-arpegio .punto.relativa { fill: var(--estribillo); }
+.diagrama .aire.relativa { stroke: var(--estribillo); stroke-width: 2.2; }
+.diagrama .punto.relativa + text, .mapa-arpegio .punto.relativa + text { fill: var(--bg); }
+
+/* Tónica del relativo menor (Solista): la tónica mayor va rellena en rojo, la del relativo, con aro rojo */
+.diagrama .punto.relativa, .mapa-arpegio .punto.relativa { fill: var(--bg); stroke: var(--acorde-gr); stroke-width: 3; }
+.diagrama .aire.relativa { stroke: var(--acorde-gr); stroke-width: 2.2; stroke-dasharray: 2 2; }
+.diagrama .punto.relativa + text, .mapa-arpegio .punto.relativa + text { fill: var(--acorde-gr) !important; }
+.diagrama .punto.gris { fill: none; stroke: var(--texto); stroke-width: 1.6; opacity: 0.35; }

@@ -246,6 +246,7 @@ function mapaMastil(acorde, instrumento, { todas, modo }) {
         for (let t = 0; t <= 12; t++) {
             const m = afin[c] + t, pc = pcDe(m);
             const esRaiz = pc === acorde.raiz;
+            const esRel = !esRaiz && acorde.relativa !== undefined && pc === pcDe(acorde.raiz + acorde.relativa);
             if (!(esRaiz || (todas && pcsAcorde.includes(pc)))) continue;
             const x = t === 0 ? c0 - 16 : c0 + col * (t - 0.5);
             const g = svgEl("g", { class: "nota-mapa", tabindex: 0, role: "button" });
@@ -254,7 +255,7 @@ function mapaMastil(acorde, instrumento, { todas, modo }) {
                 : acorde.etiquetaNota ? acorde.etiquetaNota(pc) : (typeof deletrear === "function"
                     ? deletrear(nombreNota(acorde.raiz, "latino", acorde.bemol ?? null), acorde.raiz, pc - acorde.raiz, nombreIntervalo(pc - acorde.raiz, acorde.tipo))
                     : nombreNota(pc, "latino", acorde.bemol ?? null));
-            g.appendChild(svgEl("circle", { cx: x, cy: y, r: t === 0 ? 11 : 13, class: "punto" + (esRaiz ? " raiz" : "") }));
+            g.appendChild(svgEl("circle", { cx: x, cy: y, r: t === 0 ? 11 : 13, class: "punto" + (esRaiz ? " raiz" : esRel ? " relativa" : "") }));
             const largo = etiqueta.length;
             g.appendChild(svgEl("text", { x, y: y + 4, class: "etiqueta" + (largo > 2 ? " larga" : (largo > 1 ? " media" : "")) }, etiqueta));
             g.appendChild(svgEl("title", {}, `${n - c}ª cuerda, ${t ? "traste " + t : "al aire"}`));

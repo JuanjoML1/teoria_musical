@@ -23,6 +23,7 @@
 .pagina-contenido .entradilla,
 .pagina-contenido .apartado,
 .pagina-contenido .anterior-siguiente,
+.pagina-contenido .aviso-pagina,
 .pagina-contenido #barra-fija > * {
     max-width: var(--ancho-texto);
     margin-left: auto;
@@ -889,7 +890,8 @@ body.instrumento-guitarlele [data-solo~="guitarlele"],
 body.instrumento-bajo [data-solo~="bajo"],
 body.instrumento-mandolina [data-solo~="mandolina"],
 body.instrumento-bouzuki [data-solo~="bouzuki"],
-body.instrumento-laud [data-solo~="laud"] {
+body.instrumento-laud [data-solo~="laud"],
+body.instrumento-ukelelet [data-solo~="ukelelet"] {
     display: revert !important;
 }
 
@@ -1128,7 +1130,9 @@ body.instrumento-laud [data-solo~="laud"] {
 
 /* El ukelele tiene 4 cuerdas: su diagrama es más estrecho, que no crezca de alto */
 body.instrumento-ukelele .diagrama-sonoro .diagrama,
-body.instrumento-ukelele .cambios-ahora .diagrama {
+body.instrumento-ukelele .cambios-ahora .diagrama,
+body.instrumento-ukelelet .diagrama-sonoro .diagrama,
+body.instrumento-ukelelet .cambios-ahora .diagrama {
     width: 78%;
     margin: 0 auto;
 }
@@ -1347,7 +1351,8 @@ body.dark .tabla-figuras img { filter: invert(1); }
     margin: 0 auto;
 }
 
-body.instrumento-ukelele .mueve-tarjeta .diagrama-sonoro { width: 120px; }
+body.instrumento-ukelele .mueve-tarjeta .diagrama-sonoro,
+body.instrumento-ukelelet .mueve-tarjeta .diagrama-sonoro { width: 120px; }
 
 .mueve-cuenta {
     margin: 6px 0 0;
@@ -1572,7 +1577,8 @@ body.dark .chuleta-trastes .marca {
 }
 
 .ficha-instrumento .diagrama-sonoro { width: 130px; }
-body.instrumento-ukelele .ficha-instrumento .diagrama-sonoro { width: 105px; }
+body.instrumento-ukelele .ficha-instrumento .diagrama-sonoro,
+body.instrumento-ukelelet .ficha-instrumento .diagrama-sonoro { width: 105px; }
 .ficha-diccionario { font-size: 0.85em; }
 .ficha-sin { margin: 0; font-size: 0.85em; opacity: 0.75; }
 
@@ -1639,7 +1645,8 @@ body.instrumento-ukelele .ficha-instrumento .diagrama-sonoro { width: 105px; }
 
 .secuencia-acorde figcaption { font-weight: bold; }
 .secuencia-acorde.activa { border: 2px solid var(--estribillo); }
-body.instrumento-ukelele .secuencia-acorde .diagrama-sonoro { width: 80%; }
+body.instrumento-ukelele .secuencia-acorde .diagrama-sonoro,
+body.instrumento-ukelelet .secuencia-acorde .diagrama-sonoro { width: 80%; }
 
 /* Selector de nota: dos grupos pegados (Do…Si) y (♭ ♮ ♯) */
 .grupo-botones {
@@ -2797,6 +2804,7 @@ body.instrumento-ukelele .secuencia-acorde .diagrama-sonoro { width: 80%; }
     border-radius: 6px;
     background: var(--bg-listas);
 }
+.aviso-pagina { box-sizing: border-box; }
 .acorde-bajo .cuerpo-acorde { grid-template-columns: minmax(90px, 140px) 1fr; align-items: center; }
 .nota-bajo { margin: 0; font-size: 1.05em; }
 .nota-bajo b { font-size: 1.3em; color: var(--estribillo); }
@@ -2858,3 +2866,196 @@ body.dark .en-punto text { fill: #121212; }
 .afinador-la input { width: 4.2em; }
 .afinador.modo-cromatico .afinador-desplazamiento,
 .afinador.modo-cromatico .selector-cuerda { display: none; }
+
+/* -----------------------------------------------------
+   Entiende 1 · Lo básico (basico.js)
+   ----------------------------------------------------- */
+.bb-intervalo, .bb-escala, .bb-campo, .bb-circulo, .bb-tabla-mayores {
+    margin: 1em 0 1.4em;
+}
+.bb-intervalo, .bb-escala, .bb-campo, .bb-circulo {
+    padding: 12px 14px;
+    border: 1px solid var(--linea-clara);
+    border-left: 4px solid var(--estribillo);
+    border-radius: 8px;
+    background: var(--bg-listas);
+}
+.bb-selector { margin: 0 0 0.5em; max-width: none; }
+.bb-selector .grupo-botones button { margin-bottom: 2px; }
+.bb-resultado { margin: 0.6em 0 0.2em; font-size: 1.1em; }
+.bb-detalle { margin: 0 0 0.6em; font-size: 0.92em; opacity: 0.85; }
+.bb-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 0.5em; }
+.bb-boton, .bb-suena {
+    padding: 4px 12px;
+    border: 1px solid var(--estribillo);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--estribillo);
+    font: inherit;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+.bb-boton:hover, .bb-suena:hover { background: color-mix(in srgb, var(--estribillo) 14%, var(--bg)); }
+.bb-suena { padding: 1px 8px; font-size: 0.8em; line-height: 1.4; }
+.bb-enlace { font-size: 0.9em; }
+
+/* Escala: notas con los pasos entre ellas */
+.bb-escala-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; margin: 0.4em 0; }
+.bb-nota {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 3.2em; padding: 4px 6px;
+    border: 1px solid var(--linea-clara); border-radius: 8px;
+    background: var(--bg); color: var(--texto); font: inherit; cursor: pointer;
+}
+.bb-nota.alterada { border-color: var(--estribillo); }
+.bb-nota.alterada .bb-nombre { color: var(--estribillo); }
+.bb-nombre { font-weight: bold; }
+.bb-grado { font-size: 0.75em; opacity: 0.7; }
+.bb-paso { min-width: 1.4em; text-align: center; font-size: 0.78em; font-weight: bold; opacity: 0.6; }
+.bb-paso.semitono { color: var(--acorde-gr); opacity: 1; }
+.bb-paso.hueco { color: var(--estribillo); opacity: 1; }
+.bb-pie-escala { margin: 0.4em 0 0; font-size: 0.9em; }
+.bb-aviso { color: var(--acorde-gr); }
+
+/* Tabla de las quince escalas mayores */
+.apartado table.bb-tabla-escalas th, .apartado table.bb-tabla-escalas td { padding: 0.35em 0.6em; text-align: center; }
+.apartado table.bb-tabla-escalas tbody th { text-align: left; white-space: nowrap; }
+.bb-tabla-escalas td.alterada { color: var(--estribillo); font-weight: bold; }
+.bb-tabla-escalas .bb-cuantas { opacity: 0.75; white-space: nowrap; }
+
+/* Campo armónico */
+.bb-campo-rejilla { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0.6em 0; }
+.bb-campo-rejilla .bb-acorde { width: 104px; }
+.bb-campo .bb-pie-escala { text-align: center; }
+.bb-acorde {
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 8px 4px; border: 1px solid var(--linea-clara); border-radius: 8px;
+    background: var(--bg); color: var(--texto); font: inherit; cursor: pointer;
+}
+.bb-acorde:hover { border-color: var(--estribillo); }
+.bb-grado-acorde { font-size: 0.8em; font-weight: bold; color: var(--estribillo); }
+.bb-nombre-acorde { font-size: 1.15em; font-weight: bold; }
+.bb-en { font-size: 0.8em; opacity: 0.65; }
+.bb-notas-acorde { font-size: 0.72em; opacity: 0.75; }
+
+/* Círculo de quintas */
+.bb-circulo-svg { display: block; width: 100%; max-width: 420px; margin: 0.4em auto; }
+.bb-sector { fill: var(--bg); stroke: var(--linea-clara); stroke-width: 1.2; cursor: pointer; transition: fill 0.15s; }
+.bb-sector.anillo-1 { fill: color-mix(in srgb, var(--texto) 5%, var(--bg)); }
+.bb-sector.anillo-2 { fill: color-mix(in srgb, var(--texto) 10%, var(--bg)); cursor: default; }
+.bb-sector.anillo-0:hover, .bb-sector.anillo-1:hover { fill: color-mix(in srgb, var(--estribillo) 12%, var(--bg)); }
+.bb-sector.tonica { fill: color-mix(in srgb, var(--estribillo) 55%, var(--bg)); }
+.bb-sector.subdominante { fill: color-mix(in srgb, var(--estribillo) 25%, var(--bg)); }
+.bb-sector.dominante { fill: var(--estribillo); }
+.bb-texto { pointer-events: none; text-anchor: middle; dominant-baseline: central; fill: var(--texto); font-weight: bold; }
+.bb-texto.anillo-0 { font-size: 17px; }
+.bb-texto.anillo-1 { font-size: 13px; }
+.bb-texto.anillo-2 { font-size: 10.5px; }
+.bb-texto.dominante, .bb-texto.tonica { fill: var(--bg); }
+.bb-circulo-info p { margin: 0.25em 0; font-size: 0.93em; }
+.bb-circulo-titulo { font-size: 1.05em !important; }
+.bb-leyenda { opacity: 0.85; }
+.bb-ley { display: inline-block; width: 0.9em; height: 0.9em; margin: 0 2px 0 10px; border-radius: 3px; vertical-align: -0.1em; border: 1px solid var(--linea-clara); }
+.bb-ley:first-child { margin-left: 0; }
+.bb-ley.tonica { background: color-mix(in srgb, var(--estribillo) 55%, var(--bg)); }
+.bb-ley.subdominante { background: color-mix(in srgb, var(--estribillo) 25%, var(--bg)); }
+.bb-ley.dominante { background: var(--estribillo); }
+.bb-enarmonica { margin-left: 8px; padding: 0 8px; font-size: 0.8em; }
+
+/* Escalera de especies de intervalo */
+.bb-escaleras { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 40px; margin: 1em 0; }
+.bb-escalera { display: flex; flex-direction: column; align-items: center; }
+.bb-peldano { min-width: 9em; padding: 6px 10px; border-radius: 6px; background: var(--estribillo); color: var(--bg); font-weight: bold; text-align: center; }
+.bb-peldano.base { outline: 3px solid color-mix(in srgb, var(--estribillo) 35%, transparent); }
+.bb-flecha { padding: 2px 0; font-size: 0.8em; opacity: 0.7; }
+
+/* Tabla de pentatónicas: grados tachados */
+.apartado table.bb-penta td, .apartado table.bb-penta th { padding: 0.35em 0.5em; text-align: center; }
+.bb-penta td.fuera { text-decoration: line-through; color: var(--acorde-gr); opacity: 0.8; }
+.bb-penta td.no { opacity: 0.35; }
+
+/* Una propuesta para organizar la armonía: cajas que se contienen */
+.bb-cajas { margin: 1em auto; max-width: 560px; }
+.bb-caja {
+    padding: 8px 10px 10px; border: 2px solid var(--estribillo); border-radius: 14px;
+    background: color-mix(in srgb, var(--estribillo) 6%, transparent);
+}
+.bb-caja > .bb-caja-titulo { display: block; margin-bottom: 6px; font-weight: bold; font-size: 0.9em; text-align: center; }
+.bb-caja .bb-caja { margin-top: 2px; }
+.bb-caja.aqui { background: color-mix(in srgb, var(--estribillo) 22%, transparent); }
+.apartado table.bb-pasos th, .apartado table.bb-pasos td { padding: 0.3em 0.4em; }
+.apartado table.bb-pasos tbody th { text-align: left; font-size: 0.85em; white-space: nowrap; }
+.bb-pasos td.bb-paso-t { font-size: 0.78em; opacity: 0.65; }
+.bb-pasos td.bb-paso-t b, .bb-pasos td b { color: var(--estribillo); opacity: 1; }
+.apartado table.bb-sus td { min-width: 5.5em; }
+.bb-tabla-cifrado-bajo td { font-size: 0.9em; }
+.regla.sin-mayus { text-transform: none; letter-spacing: 0; }
+.bb-selector .grupo-botones { display: inline-flex; flex-wrap: wrap; row-gap: 3px; }
+
+/* Fuentes: libros propuestos (aún no los tengo) */
+.bibliografia li.propuesta::after,
+.etiqueta-propuesta {
+    display: inline-block;
+    padding: 0 0.5em;
+    border: 1px solid var(--estribillo);
+    border-radius: 0.8em;
+    color: var(--estribillo);
+    font-size: 0.72em;
+    font-weight: bold;
+    vertical-align: 0.1em;
+}
+.bibliografia li.propuesta::after { content: "propuesta"; margin-left: 0.5em; }
+.nota-fuentes { margin: -0.3em 0 0.3em; font-size: 0.9em; opacity: 0.8; }
+
+/* Solista (solista.js) */
+.sol-posiciones, .sol-mastil { margin: 1em 0 1.4em; }
+.sol-selector { margin: 0 0 0.6em; max-width: none; }
+.sol-selector .grupo-botones { display: inline-flex; flex-wrap: wrap; row-gap: 3px; }
+.sol-rejilla { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sol-posicion { position: relative; width: 190px; margin: 0; padding: 8px 8px 10px; text-align: center; }
+.sol-posicion figcaption { display: flex; flex-direction: column; align-items: center; margin-bottom: 2px; }
+.sol-posicion .sol-nombre { font-weight: bold; font-size: 0.95em; }
+.sol-posicion .sol-trastes { font-size: 0.8em; opacity: 0.7; }
+.sol-posicion .diagrama { width: 100%; max-width: 170px; height: auto; }
+.sol-posicion .btn-escuchar.pequeno { position: absolute; right: 8px; bottom: 8px; }
+.sol-pie { text-align: center; font-size: 0.9em; }
+.sol-ley { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; vertical-align: -0.1em; margin: 0 2px 0 10px; }
+.sol-ley.raiz { background: var(--acorde-gr); }
+.sol-ley.relativa { border: 3px solid var(--acorde-gr); box-sizing: border-box; }
+.sol-cuenta { margin: 1em 0; padding: 12px 14px; border: 1px solid var(--linea-clara); border-left: 4px solid var(--estribillo); border-radius: 8px; background: var(--bg-listas); }
+.sol-cuenta label { display: block; margin: 0.3em 0; }
+.sol-cuenta select { font: inherit; padding: 2px 6px; }
+.sol-resultado { margin: 0.6em 0 0; font-size: 1.05em; }
+
+/* En el móvil, los dos botones de navegación se reparten el ancho (y el texto pasa a dos líneas) */
+@media (max-width: 600px) {
+    .anterior-siguiente .anterior { white-space: normal; flex: 1 1 0; }
+    .anterior-siguiente .siguiente { flex: 1 1 0; }
+}
+
+/* Notas añadidas a una posición (blue notes, notas de paso: solista.js) */
+.diagrama .punto.extra { fill: #8e44ad; }
+.diagrama .punto.extra + text { fill: #fff; }
+.diagrama .aire.extra { fill: #8e44ad; }
+.sol-ley.extra { background: #8e44ad; }
+.sol-frase { display: block; margin: 0 auto 0.6em; }
+
+/* Rítmico II (ritmico.js) */
+.rt-selector { margin: 0 0 1em; padding: 6px 0; background: var(--bg); max-width: none; }
+.rt-selector .grupo-botones { display: inline-flex; flex-wrap: wrap; row-gap: 3px; }
+.rt-caged, .rt-familia, .rt-inversiones { margin: 1em 0 1.4em; }
+.rt-rejilla { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.rt-tarjeta { width: 150px; margin: 0; padding: 8px 8px 6px; text-align: center; }
+.rt-tarjeta figcaption { display: flex; flex-direction: column; align-items: center; margin-bottom: 2px; min-height: 2.6em; }
+.rt-tarjeta .rt-nombre { font-weight: bold; font-size: 0.95em; }
+.rt-tarjeta .rt-detalle { font-size: 0.75em; opacity: 0.7; }
+.rt-tarjeta .diagrama { width: 100%; max-width: 130px; height: auto; }
+.rt-pie { display: flex; justify-content: center; gap: 10px; align-items: center; }
+.rt-pie a { text-decoration: none; }
+.rt-vacia p { font-size: 0.85em; opacity: 0.7; }
+.rt-fila-inversion h4 { margin: 0.8em 0 0.3em; text-align: center; }
+.rt-simetria { border-collapse: collapse; margin: 0.6em auto 1em; }
+.rt-simetria td, .rt-simetria th { padding: 4px 12px; border: 1px solid var(--linea-clara); text-align: center; }
+.rt-simetria th { background: var(--bg-listas); }
+.tabla-scroll { overflow-x: auto; max-width: 100%; }
+.diagrama .punto.extra.suave { opacity: 0.45; }

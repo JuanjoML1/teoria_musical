@@ -54,7 +54,8 @@
     }
 
     function instrumentoActual() {
-        return typeof preferenciaActual === "function" ? preferenciaActual("instrumento") : "guitarra";
+        // se afina el instrumento de verdad, aunque esté encendido el transpositor
+        return typeof instrumentoReal === "function" ? instrumentoReal() : typeof preferenciaActual === "function" ? preferenciaActual("instrumento") : "guitarra";
     }
 
     function pintar(caja) {

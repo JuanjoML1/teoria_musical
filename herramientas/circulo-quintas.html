@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Círculo de quintas · Teoría musical</title>
+        <meta name="description" content="Círculo de quintas interactivo: notas, alteraciones, relativos y acordes de cada tonalidad.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › Herramientas</p>
+            <h1>Círculo de quintas</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Tonalidades, relativos y armaduras de un vistazo.</p>
+            <p>Pulsa una tonalidad (mayor, fuera; menor, dentro) y verás sus notas, cuántas alteraciones tiene, su relativa y
+                sus acordes, coloreados por función: tónica, subdominante y dominante. Pulsa otra vez Fa#/Solb o Reb/Do#
+                para cambiar de enarmónica. Si quieres saber cómo funciona, lo tienes explicado en
+                <a href="../entiende/basico/circulo-quintas.html">Entiende: el círculo de quintas</a>.</p>
+        </div>
+        <section class="apartado" id="circulo">
+            <h2 data-corto="Círculo">Círculo de quintas</h2>
+            <div class="bb-circulo" data-anillos="3"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="../index.html" class="anterior">← Portada</a>
+            <a href="../index.html" class="siguiente">Portada →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/basico.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

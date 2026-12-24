@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Dominantes extendidos · Teoría musical</title>
+        <meta name="description" content="Dominantes con tensiones naturales, alteradas y semialteradas: de novena, de trecena, 7(b9), 7(#9)…">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#ritmico-2">Sigue tocando</a></p>
+            <h1>Dominantes extendidos</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+
+        <div class="entradilla">
+            <p class="lema">Los acordes que más tensiones admiten.</p>
+            <p>Los acordes de dominante son, sin duda, los que más tensiones admiten. Pueden aparecer las tensiones diatónicas,
+                pero también las que no lo son, porque, aunque suenen disonantes, los acordes de dominante ya son disonantes de por
+                sí.</p>
+            <p class="aviso-nivel">Elige tu instrumento con el botón (<b>G</b>, <b>U</b>, <b>E</b>…) y la nota con los
+                botones de «Tónica»: todos los diagramas de la página cambian a la vez. Pulsa ▶ para oír cada postura y 📘 para
+                abrirla en el diccionario de acordes, donde tienes todas las demás.</p>
+            <p data-solo="mandolina bouzuki laud bajo">En tu instrumento estas posturas no salen de los apuntes de
+                guitarra: las calcula el diccionario, buscando las más cómodas cerca de la cejuela.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="naturales">
+            <h2 data-corto="Naturales">Tensiones naturales <span class="nivel a">A</span></h2>
+            <p>Dentro de este apartado vamos a ver los acordes de novena y de trecena. Un detalle importante: no es lo mismo un acorde CON novena (add9) que un acorde DE novena (9). El DE novena incluye la séptima menor, y por lo tanto es de dominante.</p>
+            <div class="rt-selector" data-raiz="Do"></div>
+            <div class="rt-familia" data-tipos="7 9 11 13 13(9) 13sus4 13sus4(9) 7add6"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="alterados">
+            <h2 data-corto="Alterados">Tensiones alteradas <span class="nivel a">A</span></h2>
+            <p>Estos acordes de dominante tienen la novena o la quinta alterada (o ambas). Son mucho más disonantes y deberías estudiar dónde puedes utilizarlos.</p>
+            <div class="rt-familia" data-tipos="7(#5) 7(#5/b9) 7(#5/#9) 7(b5) 7(b5/b9) 7(b5/#9) 9(b5) 7(b9) 7(#9)"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="semialterados">
+            <h2 data-corto="Semialterados">Tensiones semialteradas <span class="nivel a">A</span></h2>
+            <p>A veces, las dominantes que aparecen pueden tensionarse en algunas notas, pero no en todas. Lo más habitual es que aparezcan tensiones como la b9/13, como ocurre en la escala mixta.</p>
+            <div class="rt-familia" data-tipos="7(b9/13) 7(#5/9) 7(#11)"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="disminuidos-aumentados.html" class="anterior">← Disminuidos y aumentados</a>
+            <a href="inversiones-triadas.html" class="siguiente">Inversiones de tríadas →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/ritmico.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

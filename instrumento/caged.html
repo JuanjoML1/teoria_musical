@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>El sistema CAGED · Teoría musical</title>
+        <meta name="description" content="Cinco acordes abiertos, C, A, G, E y D, movidos con cejilla, para encontrar cualquier acorde en todo el mástil.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#ritmico-2">Sigue tocando</a></p>
+            <h1>El sistema CAGED</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+
+        <div class="entradilla">
+            <p class="lema">¡Hay vida más allá del traste cuatro!</p>
+            <p>Ya conoces los acordes principales. Los básicos, los de siempre. Pero no sales del traste 4, ¿verdad? Vamos a
+                movernos por todo el mástil utilizando sólo cinco acordes: <b>C, A, G, E y D</b>.</p>
+            <p class="aviso-nivel">Elige tu instrumento con el botón (<b>G</b>, <b>U</b>, <b>E</b>…) y la nota con los
+                botones de «Tónica»: todos los diagramas de la página cambian a la vez. Pulsa ▶ para oír cada postura y 📘 para
+                abrirla en el diccionario de acordes, donde tienes todas las demás.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="idea">
+            <h2 data-corto="La idea">La idea <span class="nivel m">M</span></h2>
+            <p>Vamos a jugar a mover, con cejilla, los acordes que hemos dicho. En el mástil de la guitarra, los acordes aparecen por el orden que da nombre al sistema: <b>C-A-G-E-D</b> (y vuelta a empezar).</p>
+            <p>Por ejemplo, sabemos tocar un Do (C), el de toda la vida. El sistema nos dice que el siguiente Do que podemos tocar tiene «forma de A», porque es la letra siguiente (de hecho, es <b>Lacej3</b>). Y el siguiente es como un Sol, pero con cejilla (<b>Solcej5</b>). Y luego un Mi (<b>Micej8</b>), y por último un Re (<b>Recej10</b>). A partir de ahí, otra vez el Do, una octava más arriba.</p>
+            <p>Sólo eso. Investiga. Puede que no te parezca muy útil, pero créeme: lo es. Intenta darle una oportunidad.</p>
+            <p data-solo="ukelele">En el ukelele pasa lo mismo, pero con las cuatro cuerdas agudas de esas formas: como el
+                ukelele está afinado una cuarta por encima, las formas se llaman de otra manera. Las de C, A, G, E y D de la guitarra
+                son, en el ukelele, las de <b>F, D, C, A y G</b>: el mismo ciclo, empezando por otro sitio.</p>
+            <p data-solo="guitarlele">En el guitalele las formas son las mismas que en la guitarra, pero como está afinado una
+                cuarta por encima suenan con otro nombre: la forma de Do de la guitarra es tu Fa, la de La es tu Re, etc. El orden no
+                cambia.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="mayores">
+            <h2 data-corto="Las cinco formas">Las cinco formas de un acorde mayor <span class="nivel m">M</span></h2>
+            <div class="rt-selector" data-raiz="Do"></div>
+            <div class="rt-caged" data-tipo=""></div>
+            <p>Debajo de las cinco formas tienes el mapa del mástil con todas las notas del acorde: fíjate en cómo cada forma
+                «encaja» con la siguiente, compartiendo notas. Así, desde cualquier sitio del mástil, siempre tienes un Do a mano.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="menores">
+            <h2 data-corto="Y con menores">Y con los menores, igual <span class="nivel m">M</span></h2>
+            <p>Funciona igual con los acordes menores: Cm, Am, Gm, Em y Dm, movidos con cejilla. Algunas formas (la de Do menor
+                y la de Sol menor) son incómodas; no pasa nada, quédate con las que te salgan.</p>
+            <div class="rt-caged" data-tipo="m" data-sin-mapa></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="index.html#ritmico-2" class="anterior">← Sigue tocando</a>
+            <a href="acordes-jazz.html" class="siguiente">Acordes de jazz →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/ritmico.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

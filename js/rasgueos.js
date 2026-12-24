@@ -38,7 +38,7 @@
    ===================================================== */
 
 (function () {
-    const POR_DEFECTO = { guitarra: ["E", "A"], guitarlele: ["A", "D"], ukelele: ["C", "F"] };
+    const POR_DEFECTO = { guitarra: ["E", "A"], guitarlele: ["A", "D"], ukelele: ["C", "F"], ukelelet: ["G", "C"] };
     let sonando = null;   // el reproductor que está sonando (solo uno a la vez)
 
     function instrumentoActual() {

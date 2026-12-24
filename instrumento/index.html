@@ -48,9 +48,10 @@
 
         <div class="entradilla">
             <p class="lema">Todo lo que hay para tocar, en orden.</p>
-            <p>Si estás empezando, sigue la <b>ruta</b>: los temas están numerados en el orden en el que conviene verlos,
-                y cada uno se apoya en los anteriores. Si buscas algo concreto, usa los botones para ver solo un tema
-                (acordes, cejillas, ritmos…) o el buscador. Todo vale para <b>guitarra</b>, <b>ukelele</b> y
+            <p>Está organizado en dos caminos: el <b>instrumento rítmico</b> (acordes y rasgueos, para acompañar) y el
+                <b>instrumento solista</b> (escalas y melodías, para solear), cada uno en dos niveles. Dentro de cada
+                bloque, los temas están numerados en el orden en el que conviene verlos. Usa los botones para ver solo un
+                bloque, o busca lo que quieras. Todo vale para <b>guitarra</b>, <b>ukelele</b> y
                 <b>guitalele</b>: elige el tuyo con el botón del instrumento (<b>G</b>, <b>U</b>, <b>E</b>…).</p>
             <p class="leyenda">
                 <span class="nivel b">B</span> básico
@@ -59,136 +60,249 @@
             </p>
         </div>
 
-        <div class="filtros-teoria" role="group" aria-label="Temas">
-            <button type="button" data-tema="">La ruta</button>
-            <button type="button" data-tema="empezar">Empezar</button>
-            <button type="button" data-tema="acordes">Acordes</button>
-            <button type="button" data-tema="cejillas">Cejillas</button>
-            <button type="button" data-tema="ritmos">Ritmos</button>
-            <button type="button" data-tema="power">Power chords</button>
-        </div>
+        <div class="filtros-teoria" role="group" aria-label="Temas"></div>
         <div class="buscador-teoria">
-            <input type="search" id="buscador-teoria" placeholder="Buscar: cejilla, séptima, rasgueo, sus4…">
+            <input type="search" id="buscador-teoria" placeholder="Buscar: cejilla, séptima, rasgueo, pentatónica…">
         </div>
         <p id="sin-resultados" class="oculto">No hay nada con eso… todavía.</p>
 
         <!-- ===============================================
-             La ruta: una tarjeta por tema, en el orden recomendado.
-             data-tema: los temas a los que pertenece (para los botones).
-             El número de paso se pone solo, por orden.
+             Cada bloque es una sección con su h2 y su rejilla de tarjetas, en el
+             orden recomendado (el número de paso se pone solo).
+             Los botones de arriba salen solos de los h2 (data-corto).
              Para añadir un tema: copia una tarjeta en su sitio.
              Si aún no está hecho: class="tarjeta pronto" y sin href.
              =============================================== -->
 
-        <section class="apartado ruta-toca" id="ruta">
+        <section class="apartado tema-teoria ruta-toca" id="empezar">
+            <h2 data-corto="Empezar">Para empezar</h2>
+            <p>Lo primero, toques lo que toques.</p>
             <div class="rejilla">
-                <a class="tarjeta" href="lo-basico.html" data-tema="empezar" data-clave="afinar afinador diagrama empezar cifrado mástil tablatura">
+                <a class="tarjeta" href="lo-basico.html" data-clave="afinar afinador diagrama empezar cifrado mástil tablatura">
                     <span class="icono">👣</span>
                     <strong>Lo básico de tu instrumento</strong>
                     <span class="desc">Cifrado, afinar, el mástil, cómo se escribe un acorde y las tablaturas.</span>
                     <span class="niveles"><span class="nivel b">B</span></span>
                 </a>
-                <a class="tarjeta" href="acordes-abiertos-1.html" data-tema="empezar acordes" data-clave="acordes abiertos mayores menores cambios de acorde misa">
+            </div>
+        </section>
+
+        <section class="apartado tema-teoria ruta-toca" id="ritmico-1">
+            <h2 data-corto="Rítmico I">Instrumento rítmico I</h2>
+            <p>Acordes y rasgueos para acompañar canciones: de los primeros acordes abiertos a las cejillas y los acordes de séptima.</p>
+            <div class="rejilla">
+                <a class="tarjeta" href="acordes-abiertos-1.html" data-clave="acordes abiertos mayores menores cambios de acorde misa">
                     <span class="icono">🤚</span>
                     <strong>Acordes abiertos I</strong>
                     <span class="desc">Los primeros acordes mayores y menores, y cómo cambiar de uno a otro.</span>
                     <span class="niveles"><span class="nivel b">B</span></span>
                 </a>
-                <a class="tarjeta" href="ritmos-1.html" data-tema="empezar ritmos" data-clave="ritmo rasgueo metrónomo el ritmo tres por cuatro seis por ocho vals balada">
+                <a class="tarjeta" href="ritmos-1.html" data-clave="ritmo rasgueo metrónomo el ritmo tres por cuatro seis por ocho vals balada">
                     <span class="icono">🎵</span>
                     <strong>Ritmos I</strong>
                     <span class="desc">Los primeros rasgueos, con reproductor para tocar a la vez.</span>
                     <span class="niveles"><span class="nivel b">B</span></span>
                 </a>
-                <a class="tarjeta" href="cejilla-1.html" data-tema="cejillas acordes" data-clave="cejilla acordes con cejilla fa si sib barra">
+                <a class="tarjeta" href="cejilla-1.html" data-clave="cejilla acordes con cejilla fa si sib barra">
                     <span class="icono">☝️</span>
                     <strong>Acordes con cejilla I</strong>
                     <span class="desc">Qué es una cejilla y los primeros acordes con ella.</span>
                     <span class="niveles"><span class="nivel b">B</span></span>
                 </a>
-                <a class="tarjeta" href="dominante-1.html" data-tema="acordes" data-clave="dominante séptima 7 acordes de séptima mixolidio">
+                <a class="tarjeta" href="dominante-1.html" data-clave="dominante séptima 7 acordes de séptima mixolidio">
                     <span class="icono">⚡</span>
                     <strong>Acordes de dominante I</strong>
                     <span class="desc">Los acordes de séptima: Do7, Re7, Mi7…</span>
                     <span class="niveles"><span class="nivel b">B</span></span>
                 </a>
-                <a class="tarjeta" href="menores-7.html" data-tema="acordes" data-clave="menores de séptima m7 lam7 mim7 rem7 sustituir">
+                <a class="tarjeta" href="menores-7.html" data-clave="menores de séptima m7 lam7 mim7 rem7 sustituir">
                     <span class="icono">🌗</span>
                     <strong>Acordes menores de séptima</strong>
                     <span class="desc">Ni tan tristes como los menores ni tan alegres como los mayores.</span>
                     <span class="niveles"><span class="nivel b">B</span></span>
                 </a>
-                <a class="tarjeta" href="cejilla-2.html" data-tema="cejillas acordes" data-clave="cejilla cualquier acorde mueve esas cejillas calculadora traste forma de mi forma de la">
+                <a class="tarjeta" href="cejilla-2.html" data-clave="cejilla cualquier acorde mueve esas cejillas calculadora traste forma de mi forma de la">
                     <span class="icono">🧮</span>
                     <strong>Acordes con cejilla II</strong>
                     <span class="desc">Cualquier acorde mayor o menor con cejilla. Mueve esas cejillas.</span>
                     <span class="niveles"><span class="nivel b">B</span></span>
                 </a>
-                <a class="tarjeta" href="ritmos-2.html" data-tema="ritmos" data-clave="semicorcheas síncopa anticipación golpe apagado chas chuck bajo rasgueo vals">
+                <a class="tarjeta" href="ritmos-2.html" data-clave="semicorcheas síncopa anticipación golpe apagado chas chuck bajo rasgueo vals">
                     <span class="icono">🥁</span>
                     <strong>Ritmos II</strong>
                     <span class="desc">Semicorcheas, síncopas, el golpe apagado y bajo-rasgueo.</span>
                     <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span></span>
                 </a>
-                <a class="tarjeta" href="power-chords-1.html" data-tema="power acordes" data-clave="power chords quintas c5 e5 a5 rock metal">
+                <a class="tarjeta" href="power-chords-1.html" data-clave="power chords quintas c5 e5 a5 rock metal">
                     <span class="icono">🤘</span>
                     <strong>Power chords I: quintas</strong>
                     <span class="desc">Dos notas, una posición y todo el rock por delante.</span>
                     <span class="niveles"><span class="nivel b">B</span></span>
                 </a>
-                <a class="tarjeta" href="sus-add.html" data-tema="acordes" data-clave="suspendidos sus2 sus4 add9 add11 novena oncena">
+                <a class="tarjeta" href="sus-add.html" data-clave="suspendidos sus2 sus4 add9 add11 novena oncena">
                     <span class="icono">🪂</span>
                     <strong>Acordes suspendidos, add9 y add11</strong>
                     <span class="desc">Los sus2, sus4, add9 y add11: acordes que parecen melodía.</span>
                     <span class="niveles"><span class="nivel m">M</span></span>
                 </a>
-                <a class="tarjeta" href="dominante-sus.html" data-tema="acordes" data-clave="dominante suspendido 7sus4 7sus2">
+                <a class="tarjeta" href="dominante-sus.html" data-clave="dominante suspendido 7sus4 7sus2">
                     <span class="icono">🎈</span>
                     <strong>Acordes de dominante suspendidos</strong>
                     <span class="desc">Los 7sus4 y 7sus2.</span>
                     <span class="niveles"><span class="nivel m">M</span></span>
                 </a>
-                <a class="tarjeta" href="acordes-abiertos-2.html" data-tema="acordes" data-clave="acordes abiertos alternativas otras posiciones">
+                <a class="tarjeta" href="acordes-abiertos-2.html" data-clave="acordes abiertos alternativas otras posiciones">
                     <span class="icono">🖐️</span>
                     <strong>Acordes abiertos II: alternativas</strong>
                     <span class="desc">Otras formas de tocar los acordes que ya conoces.</span>
                     <span class="niveles"><span class="nivel m">M</span></span>
                 </a>
-                <a class="tarjeta" href="acordes-con-bajo.html" data-tema="acordes" data-clave="acordes con bajo inversiones primera segunda tercera inversión bajo alterado slash">
+                <a class="tarjeta" href="acordes-con-bajo.html" data-clave="acordes con bajo inversiones primera segunda tercera inversión bajo alterado slash">
                     <span class="icono">🔻</span>
                     <strong>Acordes con bajo</strong>
                     <span class="desc">Inversiones (Re/Fa#, Lam7/Sol…) y acordes con bajo alterado.</span>
                     <span class="niveles"><span class="nivel m">M</span></span>
                 </a>
-                <a class="tarjeta" href="power-chords-2.html" data-tema="power acordes" data-clave="power chords terceras cuartas sextas">
+                <a class="tarjeta" href="power-chords-2.html" data-clave="power chords terceras cuartas sextas">
                     <span class="icono">🎸</span>
                     <strong>Power chords II: terceras y cuartas</strong>
                     <span class="desc">Más acordes de dos notas que no son acordes.</span>
                     <span class="niveles"><span class="nivel m">M</span></span>
                 </a>
-                <a class="tarjeta" href="cejilla-3.html" data-tema="cejillas acordes" data-clave="cejilla forma de re primera inversión">
+                <a class="tarjeta" href="cejilla-3.html" data-clave="cejilla forma de re primera inversión">
                     <span class="icono">🤞</span>
                     <strong>Acordes con cejilla III: Re</strong>
                     <span class="desc">La forma de Re con cejilla, y las primeras inversiones que salen de ella.</span>
                     <span class="niveles"><span class="nivel m">M</span></span>
                 </a>
-                <a class="tarjeta" href="cejilla-4.html" data-tema="cejillas acordes" data-clave="cejilla forma de sol forma de do">
+                <a class="tarjeta" href="cejilla-4.html" data-clave="cejilla forma de sol forma de do">
                     <span class="icono">🖖</span>
                     <strong>Acordes con cejilla IV: Sol y Do</strong>
                     <span class="desc">Las cejillas raras, para dedos valientes.</span>
                     <span class="niveles"><span class="nivel a">A</span></span>
                 </a>
-                <a class="tarjeta" href="septima-mayor.html" data-tema="acordes" data-clave="séptima mayor maj7 menor séptima mayor mmaj7 jazz bossa">
+                <a class="tarjeta" href="septima-mayor.html" data-clave="séptima mayor maj7 menor séptima mayor mmaj7 jazz bossa">
                     <span class="icono">✨</span>
                     <strong>Acordes de séptima mayor</strong>
                     <span class="desc">Los maj7 y los menores con séptima mayor: color de jazz y bossa.</span>
                     <span class="niveles"><span class="nivel m">M</span></span>
                 </a>
-                <a class="tarjeta pronto" data-tema="ritmos" data-clave="estilos rumba pop rock reggae bossa">
+            </div>
+        </section>
+
+        <section class="apartado tema-teoria ruta-toca" id="ritmico-2">
+            <h2 data-corto="Rítmico II">Instrumento rítmico II</h2>
+            <p>Un paso más: estilos, el sistema CAGED, acordes de jazz e inversiones por todo el mástil.</p>
+            <div class="rejilla">
+                <a class="tarjeta pronto" data-clave="estilos rumba pop rock reggae bossa">
                     <span class="icono">💃</span>
                     <strong>Ritmos III: estilos</strong>
                     <span class="desc">Rumba, pop, rock, reggae, bossa…</span>
                     <span class="niveles"><span class="nivel m">M</span></span>
+                </a>
+                <a class="tarjeta" href="caged.html" data-clave="caged mástil formas posiciones">
+                    <span class="icono">🧭</span>
+                    <strong>El sistema CAGED</strong>
+                    <span class="desc">Cinco formas para encontrar cualquier acorde en todo el mástil.</span>
+                    <span class="niveles"><span class="nivel m">M</span></span>
+                </a>
+                <a class="tarjeta" href="acordes-jazz.html" data-clave="jazz m9 maj9 m11 6/9 tensiones genéricos">
+                    <span class="icono">🎷</span>
+                    <strong>Acordes de jazz</strong>
+                    <span class="desc">Menores de séptima, mayores y suspendidos con tensiones: los acordes genéricos.</span>
+                    <span class="niveles"><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta" href="disminuidos-aumentados.html" data-clave="disminuido aumentado simétrico dim7">
+                    <span class="icono">🔺</span>
+                    <strong>Disminuidos y aumentados</strong>
+                    <span class="desc">Los acordes simétricos: cuatro acordes en uno.</span>
+                    <span class="niveles"><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta" href="dominantes-extendidos.html" data-clave="dominante tensiones alteradas 7b9 7#9 13">
+                    <span class="icono">⚡</span>
+                    <strong>Dominantes extendidos</strong>
+                    <span class="desc">Dominantes con tensiones naturales, alteradas y semialteradas.</span>
+                    <span class="niveles"><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta" href="inversiones-triadas.html" data-clave="inversiones tríadas mástil">
+                    <span class="icono">🔄</span>
+                    <strong>Inversiones de tríadas</strong>
+                    <span class="desc">Mayores, menores, disminuidas y aumentadas por todo el mástil.</span>
+                    <span class="niveles"><span class="nivel m">M</span></span>
+                </a>
+                <a class="tarjeta" href="inversiones-tetradas.html" data-clave="inversiones tétradas drop">
+                    <span class="icono">🔁</span>
+                    <strong>Inversiones de tétradas</strong>
+                    <span class="desc">maj7, m7, 7 y m7b5, en sus cuatro inversiones.</span>
+                    <span class="niveles"><span class="nivel a">A</span></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="apartado tema-teoria ruta-toca" id="solista-1">
+            <h2 data-corto="Solista I">Instrumento solista I</h2>
+            <p>Las primeras escalas para hacer melodías y solos: la escala mayor y la pentatónica.</p>
+            <div class="rejilla">
+                <a class="tarjeta" href="solista-1.html" data-clave="escala mayor primeras escalas mover">
+                    <span class="icono">🎼</span>
+                    <strong>Tus dos primeras escalas</strong>
+                    <span class="desc">La escala mayor en dos posiciones, y cómo moverla a cualquier tono.</span>
+                    <span class="niveles"><span class="nivel b">B</span></span>
+                </a>
+                <a class="tarjeta" href="solista-2.html" data-clave="escala mayor mástil posiciones">
+                    <span class="icono">🗺️</span>
+                    <strong>La escala mayor en el mástil</strong>
+                    <span class="desc">Todas las posiciones de la escala mayor, unidas.</span>
+                    <span class="niveles"><span class="nivel b">B</span><span class="nivel m">M</span></span>
+                </a>
+                <a class="tarjeta" href="solista-3.html" data-clave="pentatónica mayor menor posiciones">
+                    <span class="icono">🖐️</span>
+                    <strong>La pentatónica</strong>
+                    <span class="desc">Quitando notas a la escala mayor: la pentatónica mayor y la menor en el mástil.</span>
+                    <span class="niveles"><span class="nivel b">B</span></span>
+                </a>
+                <a class="tarjeta" href="solista-4.html" data-clave="modos progresiones modales posiciones">
+                    <span class="icono">🧩</span>
+                    <strong>Progresiones modales</strong>
+                    <span class="desc">Sumar modos y posiciones para tocar sobre una progresión.</span>
+                    <span class="niveles"><span class="nivel a">A</span></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="apartado tema-teoria ruta-toca" id="solista-2">
+            <h2 data-corto="Solista II">Instrumento solista II</h2>
+            <p>Blues, pentatónicas sobre progresiones, dos notas a la vez y arpegios.</p>
+            <div class="rejilla">
+                <a class="tarjeta" href="blues.html" data-clave="blues escala blue note hexáfona eneáfona">
+                    <span class="icono">🎸</span>
+                    <strong>Escalas de blues</strong>
+                    <span class="desc">La pentatónica de blues, la hexáfona y la eneáfona.</span>
+                    <span class="niveles"><span class="nivel m">M</span></span>
+                </a>
+                <a class="tarjeta" href="resoluciones-blues.html" data-clave="resoluciones blues eneáfona frases">
+                    <span class="icono">🔂</span>
+                    <strong>Las resoluciones de blues</strong>
+                    <span class="desc">Seis formas de resolver con la eneáfona.</span>
+                    <span class="niveles"><span class="nivel m">M</span></span>
+                </a>
+                <a class="tarjeta" href="pentatonicas-progresiones.html" data-clave="pentatónica tonal modal progresiones">
+                    <span class="icono">🌗</span>
+                    <strong>Pentatónicas en progresiones</strong>
+                    <span class="desc">Pentatonismo tonal y modal: qué pentatónica sobre cada acorde.</span>
+                    <span class="niveles"><span class="nivel m">M</span><span class="nivel a">A</span></span>
+                </a>
+                <a class="tarjeta pronto" data-clave="double stops sextas octavas">
+                    <span class="icono">✌️</span>
+                    <strong>Dos notas a la vez</strong>
+                    <span class="desc">Double stops, sextas, octavas y power chords para solear.</span>
+                    <span class="niveles"><span class="nivel m">M</span></span>
+                </a>
+                <a class="tarjeta" href="../arpegios.html" data-clave="arpegios jazz maj7 m7 m7b5 dim7">
+                    <span class="icono">🎯</span>
+                    <strong>Arpegios de jazz</strong>
+                    <span class="desc">Mayores, menores, 7, maj7, m7, m7b5, dim7 y aumentados, en el diccionario de arpegios.</span>
+                    <span class="niveles"><span class="nivel m">M</span><span class="nivel a">A</span></span>
                 </a>
             </div>
         </section>
@@ -202,6 +316,7 @@
         <script src="../js/barra_lateral.js"></script>
         <script src="../js/preferencias.js"></script>
         <script src="../js/pagina.js"></script>
+        <script src="../js/entiende.js"></script>
         <script src="../js/sigue-tocando.js"></script>
         <script src="../js/pie.js"></script>
     </body>

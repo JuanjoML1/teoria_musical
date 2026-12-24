@@ -161,7 +161,7 @@ function mostrar(acorde, { desdeBuscador = false } = {}) {
     const cont = document.getElementById("resultados");
     cont.replaceChildren();
     if (!listaActual.length) {
-        mensaje(instrumento === "ukelele"
+        mensaje(instrumento === "ukelele" || instrumento === "ukelelet"
             ? "En cuatro cuerdas no caben todas las notas esenciales de este acorde. Prueba en guitarra o guitalele."
             : "No hay posiciones para este acorde en este instrumento (todavía).");
         return;

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Pentatónicas en progresiones · Teoría musical</title>
+        <meta name="description" content="Pentatonismo tonal y modal: qué pentatónicas y escalas de blues encajan en una progresión o sobre cada acorde.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#solista-2">Sigue tocando</a></p>
+            <h1>Pentatónicas en progresiones</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+
+        <div class="entradilla">
+            <p class="lema">De la escala suelta a la progresión.</p>
+            <p>Igual que con los acordes pasábamos de sabernos un acorde suelto a tocar una progresión, ahora vamos a dar ese salto
+                con las pentatónicas. Para esto conviene que conozcas los modos (lo tienes en
+                <a href="solista-4.html">Progresiones modales</a>).</p>
+            <p>Hay dos enfoques: buscar una pentatónica que valga para toda la progresión (<b>tonal</b>) o elegir una para cada
+                acorde (<b>modal</b>). En los dos, donde vale una pentatónica vale también su escala de blues (la hexáfona).</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="tonal">
+            <h2 data-corto="Pentatonismo tonal">Pentatonismo tonal <span class="nivel m">M</span></h2>
+            <p>Este enfoque se basa en encontrar una escala pentatónica que encaje en toda la progresión. ¿Cuáles entran? Reglas básicas: puedes tocar las pentatónicas (y las hexáfonas de blues) de:</p>
+            <ul>
+                <li><b>La tónica de la progresión</b>: la pentatónica mayor si la tónica es mayor, y la menor si es menor. Ejemplo:
+                    una progresión en La dórico empieza en La menor, y entran La pentatónica menor y La menor de blues.</li>
+                <li><b>La tónica de la armadura</b> (del jónico asociado) de la que sale el modo. Ejemplo: La dórico tiene las notas
+                    de Sol mayor, así que Sol pentatónica mayor y Sol mayor de blues encajan también.</li>
+                <li><b>El quinto grado de esa armadura.</b> Ejemplo: el quinto grado de Sol mayor es Re, así que Re pentatónica mayor
+                    y Re mayor de blues encajan también.</li>
+            </ul>
+            <p>Como resumen, en una progresión en cada modo podemos tocar estas escalas (por ejemplo, en La; con cada pentatónica, su
+                escala de blues):</p>
+            <div class="tabla-scroll"><table class="rt-simetria">
+                <tr><th>La dórico</th><th>La frigio</th><th>La eólico</th><th>La jónico</th><th>La lidio</th><th>La mixolidio</th></tr>
+                <tr><td>La pent. menor</td><td>La pent. menor</td><td>La pent. menor</td><td>La pent. mayor</td><td>La pent. mayor</td><td>La pent. mayor</td></tr>
+                <tr><td>Sol pent. mayor</td><td>Fa pent. mayor</td><td>Do pent. mayor</td><td>Mi pent. mayor</td><td>Mi pent. mayor</td><td>Re pent. mayor</td></tr>
+                <tr><td>Re pent. mayor</td><td>Do pent. mayor</td><td>Sol pent. mayor</td><td>—</td><td>Si pent. mayor</td><td>—</td></tr>
+            </table></div>
+            <p>En el jónico y el mixolidio la tercera fila se repite (el quinto grado de La mayor es Mi, que ya está; y el de Re mayor es La, la propia tónica).</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="modal">
+            <h2 data-corto="Pentatonismo modal">Pentatonismo modal <span class="nivel a">A</span></h2>
+            <p>Este otro enfoque no tiene en cuenta toda la progresión, sino cada acorde de forma individual. Según el tipo de cada acorde, tocaremos la pentatónica (o hexáfona de blues) mayor o menor:</p>
+            <div class="tabla-scroll"><table class="rt-simetria">
+                <tr><th>Escala</th><th>Tipo de acorde</th></tr>
+                <tr><td>Pentatónica menor / menor de blues</td><td>m · 7 alterados</td></tr>
+                <tr><td>Pentatónica mayor / mayor de blues</td><td>M (maj7) · 7 sin alterar</td></tr>
+                <tr><td><a href="blues.html#disminuida">Pentatónica disminuida</a> (ascendente y descendente)</td><td>m7b5 · º7</td></tr>
+            </table></div>
+            <p>Entonces, por ejemplo, en esta progresión usaremos estas escalas:</p>
+            <div class="tabla-scroll"><table class="rt-simetria">
+                <tr><th>Lam7</th><th>Re7</th><th>Sim7</th><th>Mi7(b9)</th></tr>
+                <tr><td>La pent. menor / La menor de blues</td><td>Re pent. mayor / Re mayor de blues</td><td>Si pent. menor / Si menor de blues</td><td>Mi pent. menor / Mi menor de blues</td></tr>
+            </table></div>
+            <p>Las posiciones de todas ellas, en <a href="solista-3.html">La pentatónica</a> y en <a href="blues.html">Escalas de blues</a>; y la tabla de qué escala va sobre cada acorde, más completa, en el <a href="../escalas.html">diccionario de escalas</a>.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="resoluciones-blues.html" class="anterior">← Las resoluciones de blues</a>
+            <a href="index.html#solista-2" class="siguiente">Sigue tocando →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/solista.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

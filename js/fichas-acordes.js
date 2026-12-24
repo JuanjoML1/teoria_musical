@@ -39,7 +39,7 @@
         const sufijo = alt > 0 ? "#" : (alt < 0 ? "b" : "");
         return [LETRAS[letra] + sufijo, LETRAS_EN[letra] + sufijo, letra, alt];
     }
-    let nivelMaximo = 3;
+    let nivelMaximo = typeof profundidadActual === "function" ? profundidadActual() : 3;
     const RAIZ = (typeof RAIZ_SITIO === "string") ? RAIZ_SITIO : "../../";
 
     function tipoDe(id) {
@@ -240,6 +240,10 @@
         caja.querySelectorAll("a[data-nivel-ficha]").forEach(a => a.addEventListener("click", () => {
             const n = NIVELES[a.dataset.nivelFicha];
             if (n > nivelMaximo) { nivelMaximo = n; aplicarNivel(); }
+            // y si su apartado está plegado por la profundidad, se abre
+            const ficha = document.getElementById(a.getAttribute("href").slice(1));
+            const sec = ficha && ficha.closest("section.plegada-nivel");
+            if (sec && typeof aplicarProfundidad === "function") { sec.dataset.abierta = "1"; aplicarProfundidad(false); }
         }));
     }
 
@@ -407,8 +411,6 @@
     }
 
     function aplicarNivel() {
-        document.querySelectorAll("[data-nivel]").forEach(s =>
-            s.classList.toggle("oculto", NIVELES[s.dataset.nivel] > nivelMaximo));
         document.querySelectorAll(".ficha-acorde[data-id]").forEach(f => {
             const t = tipoDe(f.dataset.id);
             if (t) f.classList.toggle("oculto", NIVELES[t.nivel] > nivelMaximo);
@@ -442,21 +444,11 @@
                 caja.querySelector(".raiz-alts").appendChild(b);
             });
         });
-        document.querySelectorAll(".filtro-nivel").forEach(caja => {
-            caja.innerHTML = `<span class="selector-etiqueta">Ver:</span>`;
-            [[1, "Básico"], [2, "Medio"], [3, "Avanzado"]].forEach(([n, texto]) => {
-                const b = document.createElement("button");
-                b.type = "button";
-                b.dataset.nivel = n;
-                b.textContent = texto;
-                b.addEventListener("click", () => { nivelMaximo = n; aplicarNivel(); });
-                caja.appendChild(b);
-            });
-        });
         pintarTodo();
         aplicarNivel();
     });
     document.addEventListener("preferencia", e => {
+        if (e.detail.nombre === "profundidad") { nivelMaximo = e.detail.valor; aplicarNivel(); return; }
         if (e.detail.nombre !== "instrumento") return;
         document.querySelectorAll(".ficha-acorde:not(.inv-resultado)").forEach(pintarFicha);
         document.querySelectorAll(".explorador-inversiones").forEach(pintarInversiones);

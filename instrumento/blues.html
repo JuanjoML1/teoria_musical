@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Escalas de blues · Teoría musical</title>
+        <meta name="description" content="La pentatónica de blues, la hexáfona (con la quinta bemol), la pentatónica disminuida y la eneáfona, en todas las posiciones.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#solista-2">Sigue tocando</a></p>
+            <h1>Escalas de blues</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+
+        <div class="entradilla">
+            <p class="lema">Cuando dominemos la escala mayor, vamos a dominar (de verdad) el mundo pentatónico.</p>
+            <p>Si has intentado tocar algún blues alguna vez con la escala pentatónica mayor, habrás visto que suena bien, pero no
+                suena a blues. ¿Por qué? Pues porque, aunque el acorde de fondo sea mayor, y debería tocarse una escala mayor sobre
+                él, el blues tiene otras reglas.</p>
+            <p>Para seguir, deberías saber tocar (o por lo menos que te suenen) las posiciones de la escala mayor y de la
+                pentatónica: lo tienes en <a href="solista-2.html">La escala mayor en el mástil</a> y en
+                <a href="solista-3.html">La pentatónica</a>.</p>
+            <p>Un apunte chorra: para mí los sufijos «-fona» y «-tónica» son equivalentes. Hay gente que defiende que las
+                pentatónicas deberían llamarse «pentáfonas», porque tienen cinco sonidos y no cinco tónicas. Yo las llamo como me las
+                aprendí: pentatónicas, pero las de seis notas, hexáfonas. No tengo un porqué.</p>
+            <p class="aviso-nivel">Elige tu instrumento con el botón (<b>G</b>, <b>U</b>, <b>E</b>, <b>B</b>, <b>M</b>…) y la
+                tónica con sus botones. Como en Solista I, la tónica de la escala mayor va <b>en rojo</b> y la de su relativo menor
+                <b>con aro rojo</b>; las notas que añadimos a la pentatónica van <b>en morado</b>. En nivel <em>Aprendiz</em> (📖)
+                los diagramas llevan los grados en vez de los dedos.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="pentatonica">
+            <h2 data-corto="Pentatónica de blues">La pentatónica de blues <span class="nivel m">M</span></h2>
+            <p>Para sacar algo de sonido blues se puede tocar, como primera opción, la pentatónica menor sobre los acordes mayores (de dominante, en concreto). Venga: primera escala de blues que debemos conocer: la pentatónica de blues. Nah, mentira. Esta ya te la sabes. <b>La pentatónica de blues es la pentatónica menor de siempre.</b> Sí, la del aro rojo. Esa.</p>
+            <p>Aquí la tienes en La menor (pensada desde Do, su relativo mayor, como en Solista I): la tónica del blues es la del aro rojo.</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="Do"></div>
+            <p>Ten cuidado: hay una posición de la pentatónica (la posición frigia, en concreto) a la que tradicionalmente se le ha llamado «escala de blues menor», pero no tiene nada que ver. Los nombres de las posiciones de la pentatónica son únicamente decorativos.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="hexafona">
+            <h2 data-corto="Hexáfona de blues">Escala menor de blues (hexáfona) <span class="nivel m">M</span></h2>
+            <p>Vamos a añadirle una nota. Sólo una. La quinta bemol, <b>b5</b>. Hay quien le llama «cuarta aumentada», pero es lo mismo, y yo prefiero «quinta bemol».</p>
+            <p>Si la utilizamos como cromatismo, es decir, como nota de paso entre las dos que tiene al lado, suena genial. Y le da más vidilla a la pentatónica. Aquí, La menor de blues: la b5 de La es el Mib (en los diagramas, la nota morada).</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="Do" data-extra="3:b5" data-extra-texto="Mib, la b5 de La menor (la <i>blue note</i>)"></div>
+            <p>Fíjate en una cosa: esas mismas seis notas, pensadas desde el Do, son la pentatónica mayor de Do con una #2 (o b3). Es la <b>escala mayor de blues</b> de Do. Igual que la pentatónica mayor y la menor relativas comparten notas, las dos escalas de blues también.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="disminuida">
+            <h2 data-corto="Pentatónica disminuida">La pentatónica disminuida <span class="nivel a">A</span></h2>
+            <p>Vamos a ver una escala que viene muy bien conocer, sólo por si acaso. Es una escala estupenda para tocar encima de un acorde disminuido (¡pero los acordes disminuidos no aparecen nunca! CASI nunca. Y cuando aparezcan algo habrá que hacer, ¿no?). Lo único malo es que no es igual de forma ascendente (cuando subes) que de forma descendente (cuando bajas).</p>
+            <p>Si te fijas bien, es igual que la pentatónica que ya conoces, pero con la b2 como tónica. Si tocamos, por ejemplo, sobre un Re#º, vamos a tocar la pentatónica mayor de Re (sin sostenido), pero apoyando <b>Re – Re#</b> de forma ascendente (omitiendo el Mi), y <b>Mi – Re#</b> (omitiendo el Re) de forma descendente.</p>
+            <p>Subiendo (sin la 2ª de la pentatónica; el Re#, en morado):</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="Re" data-sin-relativa="" data-extra="1:b2" data-quitar="2" data-extra-texto="la tónica del disminuido (Re#)" data-frase="0 1 4 7 9 12 13" data-frase-texto="Escuchar subiendo"></div>
+            <p>Bajando (sin la tónica de la pentatónica):</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="Re" data-sin-relativa="" data-extra="1:b2" data-quitar="0" data-extra-texto="la tónica del disminuido (Re#)" data-frase="14 13 9 7 4 2 1" data-frase-texto="Escuchar bajando"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="eneafona">
+            <h2 data-corto="Eneáfona">La eneáfona de blues <span class="nivel a">A</span></h2>
+            <p>Hay otra escala, de nueve notas (eneáfona), que tiene sonidos muy blues. Si añadimos a la pentatónica mayor las notas que suenan a blues (las <i>blue notes</i>: #2, 4, #4 y b7) llegamos a ella. Pero es muy compleja, y en lugar de soltarla tal cual la vamos a desgranar en <a href="resoluciones-blues.html">las resoluciones de blues</a>. Por si quieres verla entera, aquí está, en La:</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="La" data-sin-relativa="" data-extra="3:#2 5:4 6:#4 10:b7" data-extra-texto="las <i>blue notes</i>: #2, 4, #4 y b7"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="solista-4.html" class="anterior">← Progresiones modales</a>
+            <a href="resoluciones-blues.html" class="siguiente">Las resoluciones de blues →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/solista.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

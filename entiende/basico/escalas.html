@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Escalas · Teoría musical</title>
+        <meta name="description" content="La escala mayor y las tres menores (natural, armónica y melódica), sus estructuras tonal y relativa, y la pentatónica, para escuchar en cualquier tono.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Lo básico</a></p>
+            <h1>La escala mayor y las tres menores</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">La escala es el andamio sobre el que colgamos la melodía.</p>
+            <p>Las escalas (que a efectos prácticos son casi lo mismo que las tonalidades) se definen como un «conjunto de
+                sonidos ordenados». Bien. Pero esto dice poco. Digamos que una escala es el andamio sobre el que vamos a
+                colgar nuestra canción. Varias escalas del mismo «tipo» (pongamos, las escalas mayores) van a compartir
+                siempre las <b>distancias</b> entre sus notas, pero no las notas.</p>
+            <p>¿Y esto qué supone? Elegir una escala nos va a imponer qué notas van a aparecer a lo largo de toda nuestra
+                canción (aunque una canción puede cambiar de tonalidad, y entonces estas notas cambian también). Vamos a
+                empezar despacio.</p>
+        </div>
+        <div class="filtro-nivel"></div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="mayor" data-nivel="B">
+            <h2 data-corto="La escala mayor">La escala mayor <span class="nivel b">B</span></h2>
+            <p>Para empezar, vamos a considerar solo la escala mayor. (¡Cuidado! Una escala mayor no tiene nada que ver con
+                un acorde mayor. Son cosas totalmente distintas: en las escalas mayores hay acordes mayores y acordes
+                menores.)</p>
+            <p>La escala mayor se rige por <b>Do mayor</b>. ¿Que qué quiere decir que «se rige»? Pues que cualquier escala
+                mayor va a tener la misma estructura de tonos y semitonos que la de Do mayor. Do mayor está compuesta por
+                las siete notas naturales (sin bemoles ni sostenidos). De momento, esto es un acto de fe, pero te pido que
+                te lo creas. Fíjate en los tonos y semitonos (pulsa las notas para oírlas):</p>
+            <div class="bb-escala" data-tipo="mayor" data-raiz="Do" data-fija></div>
+            <p class="regla">Escala mayor: T – T – S – T – T – T – S</p>
+            <p>(T: tono; S: semitono.) Cualquier escala mayor va a compartir esta estructura. Hasta ahí fácil, ¿no?</p>
+            <p>Pues ahora viene la magia: cogemos la escala de Sol, por ejemplo, con las notas tal cual. Como ves, no
+                coincide el patrón. Tenemos que poner alteraciones en las notas hasta tener el mismo patrón que en Do
+                mayor:</p>
+            <div class="tabla-desliza"><table class="tabla-cifrado bb-pasos"><tbody><tr><th>Sol a Sol sin alterar</th><td>Sol</td><td class="bb-paso-t">T</td><td>La</td><td class="bb-paso-t">T</td><td>Si</td><td class="bb-paso-t">S</td><td>Do</td><td class="bb-paso-t">T</td><td>Re</td><td class="bb-paso-t">T</td><td>Mi</td><td class="bb-paso-t"><b>S</b></td><td>Fa</td><td class="bb-paso-t"><b>T</b></td><td>Sol</td></tr><tr><th>Escala mayor (Do)</th><td>Do</td><td class="bb-paso-t">T</td><td>Re</td><td class="bb-paso-t">T</td><td>Mi</td><td class="bb-paso-t">S</td><td>Fa</td><td class="bb-paso-t">T</td><td>Sol</td><td class="bb-paso-t">T</td><td>La</td><td class="bb-paso-t">T</td><td>Si</td><td class="bb-paso-t">S</td><td>Do</td></tr><tr><th>Sol mayor</th><td>Sol</td><td class="bb-paso-t">T</td><td>La</td><td class="bb-paso-t">T</td><td>Si</td><td class="bb-paso-t">S</td><td>Do</td><td class="bb-paso-t">T</td><td>Re</td><td class="bb-paso-t">T</td><td>Mi</td><td class="bb-paso-t">T</td><td><b>Fa#</b></td><td class="bb-paso-t">S</td><td>Sol</td></tr></tbody></table></div>
+            <p>En este caso es muy sencillo, porque basta con añadir un sostenido al Fa, pero créeme: hay otras escalas
+                mucho más difíciles de encajar.</p>
+            <p>¡Y aquí es cuando salimos de dudas con los enarmónicos! ¿Por qué hemos puesto un Fa# y no un Solb, si suenan
+                igual? Pues porque ya hay un Sol en la escala, y <b>solo puede haber una nota con cada nombre</b> (ya sabes:
+                «solo puede quedar uno», como en <i>Los inmortales</i>).</p>
+            <details class="saber-mas">
+                <summary>Para saber más: el truco de los intervalos <span class="nivel b">B</span></summary>
+                <p>¿Recuerdas los <a href="intervalos.html#nombres">intervalos</a>? Te dije que había un truco muy sencillo
+                    para recordar cuánto miden. El truco es este: <b>todos los intervalos de la escala mayor, desde la
+                    tónica, son mayores o justos</b>.</p>
+                <p>Así que, si queremos saber cuántos semitonos tiene una sexta mayor, basta con contar en la escala mayor
+                    desde la tónica hasta la sexta nota: de Do a La, nueve semitonos.</p>
+                <p>¿Y si el intervalo no aparece en la escala mayor, por ejemplo, una séptima disminuida? ¡Fácil! Calculamos
+                    la séptima mayor (que sí está): once semitonos. Le quitamos uno y es una séptima menor; le quitamos otro
+                    más y es una séptima disminuida: ¡nueve semitonos!</p>
+                <p>Y, por cierto: la sexta mayor y la séptima disminuida suenan igual, PERO NO SON LO MISMO. Desde Do, la
+                    sexta mayor es La, y la séptima disminuida es Sibb (Si doble bemol). ¿Cómo se llamaban las notas que
+                    suenan igual? ¡Muy bien: enarmónicas!</p>
+            </details>
+            <p>Ya conocemos una escala, ¿no? La escala mayor. Y deberías saberte su estructura, que llamaremos a partir de
+                aquí <b>estructura tonal</b> (o fórmula interválica), o por lo menos razonarla a partir de la de Do mayor.
+                Este nombre varía según quién lo escriba: hay quien lo llama, por ejemplo, fórmula absoluta. Lo importante
+                no es cómo lo llames, sino que sepas de qué estás hablando.</p>
+            <p>Elige ahora cualquier tónica y mira qué alteraciones salen:</p>
+            <div class="bb-escala" data-tipo="mayor" data-raiz="Re"></div>
+            <details class="saber-mas">
+                <summary>Ejercicio: construye Re, Fa y Do# mayor <span class="nivel b">B</span></summary>
+                <p><b>Re mayor.</b> Empezamos mirando los pasos entre las notas naturales de Re a Re:
+                    Re a Re sin alterar: T – S – T – T – T – S – T. Escala mayor: T – T – S – T – T – T – S.</p>
+                <p>Ahora alteramos empezando por abajo, por la tónica. El Re no se puede tocar, porque es quien da nombre a
+                    la escala. El segundo paso tiene que ser de dos semitonos, y solo tenemos uno (Mi – Fa). Tenemos dos
+                    opciones: bajar Mi a Mib, o subir Fa a Fa#. ¿Cuál es la buena? Como vamos hacia arriba, no podemos tocar
+                    un paso por el que ya hayamos pasado: hay que subir Fa a Fa#. Y, al hacerlo, el tercer paso se convierte
+                    solo en un semitono. ¡Justo lo que necesitamos!</p>
+                <p>De Sol a La y de La a Si va todo bien, pero de Si a Do debería haber un tono. ¿Bajamos el Si o subimos el
+                    Do? ¡Hacia arriba! Do pasa a Do#. Y de Do# a Re queda medio tono. ¡Ya tenemos Re mayor: Re – Mi – Fa# –
+                    Sol – La – Si – Do#!</p>
+                <p><b>Fa mayor.</b> De Fa a Fa sin alterar: T – T – T – S – T – T – S. ¡Uy, casi! De La a Si debería haber
+                    un semitono, y como vamos hacia arriba, bajamos el Si. ¿Es Sib o La#? Ya tenemos un La, así que tiene que
+                    ser <b>Sib</b>: Fa – Sol – La – Sib – Do – Re – Mi.</p>
+                <p><b>Do# mayor.</b> Empezamos con Do# y vamos poniendo alteraciones de izquierda a derecha. Re#, bien.
+                    Pero ¿qué pasa con Mi? ¡Hay que subirlo! Y si subo Mi un semitono se convierte en Fa, ¿no? Otra vez la
+                    enarmonía tiene la solución: Mi más un semitono es <b>Mi#</b>. ¿Raro? Sí, mucho. Pero no deja de ser un
+                    Fa escrito de otra manera para cumplir las reglas, y no será la última vez que lo veas. Lo mismo pasa
+                    con Si, que se convierte en Si#: Do# – Re# – Mi# – Fa# – Sol# – La# – Si#.</p>
+            </details>
+            <p>Un buen ejercicio es sacar todas las escalas mayores. Aquí las tienes, ordenadas por número de
+                alteraciones:</p>
+            <div class="bb-tabla-mayores"></div>
+            <p>¿Te has fijado en que hay escalas que no están? ¿Por qué no está Sol# mayor? Tenemos la de Lab, pero hemos
+                quedado en que no son exactamente lo mismo, ¿no? Pues no aparecen porque tienen cosas muy raras, como dobles
+                sostenidos: en Sol# mayor sale un Fa## (la enarmónica de Sol, que no puede llamarse así porque ya hay un Sol#
+                en la escala). Prueba a ponerla arriba. En cambio, Fa# y Solb están las dos porque son igual de «feas»: seis
+                alteraciones simples cada una, y ninguna doble. Cuando lleguemos al <a href="circulo-quintas.html">círculo
+                de quintas</a>, podrás deducir todo este cuadro en un momento.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="formula" data-nivel="M">
+            <h2 data-corto="Fórmula relativa">Fórmula interválica y fórmula relativa <span class="nivel m">M</span></h2>
+            <p>Vamos a dar otro pasito. Normalmente, cuando se habla de una escala, casi nadie usa la estructura tonal, sino
+                otra notación que llamaremos <b>fórmula relativa</b>: tomar como referencia la escala mayor y marcar las
+                alteraciones que la separan de ella en cada nota.</p>
+            <p>¿Sabes lo que es un <b>grado</b>? Luego hablaremos más de ellos, pero es muy sencillo: es la posición de una
+                nota dentro de la escala. En Do mayor, Do es el primer grado, Re el segundo… hasta Si, que es el séptimo.
+                La fórmula relativa marca las alteraciones de los grados respecto a la escala mayor.</p>
+            <p>¡Menudo trabalenguas! Vamos a verlo despacio con otra escala: la <b>menor armónica</b> (que no es la misma
+                que la menor a secas; ya os vais conociendo). Su estructura tonal es T – S – T – T – S – H – S. ¿Una «H»?
+                Tranquilo: es tono y medio, o sea, tres semitonos. Do menor armónica tiene esta pinta:</p>
+            <div class="bb-escala" data-tipo="armonica" data-raiz="Do" data-fija></div>
+            <p>¡Pero casi nadie se sabe esa fórmula! Si la comparamos con la escala mayor de Do, vemos que Mi y La llevan un
+                bemol. O, hablando en grados, el tercer y el sexto grado tienen un bemol. La fórmula relativa de Do menor
+                armónica (y, por tanto, de cualquier menor armónica) es esta:</p>
+            <p class="regla sin-mayus">1 – 2 – b3 – 4 – 5 – b6 – 7</p>
+            <details class="saber-mas">
+                <summary>Pregunta trampa: ¿cuál es la fórmula relativa de la escala mayor? <span class="nivel m">M</span></summary>
+                <p>Como la comparamos con la propia escala mayor, no tiene ninguna alteración: 1 – 2 – 3 – 4 – 5 – 6 – 7.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="menor" data-nivel="B">
+            <h2 data-corto="Menor natural">La escala menor (o menor natural) <span class="nivel b">B</span></h2>
+            <p>Esta es la más fácil. Nos acordamos de la escala mayor de Do, ¿verdad? Vamos a reescribirla empezando por La:
+                La – Si – Do – Re – Mi – Fa – Sol – La. Pues listo. A esta escala la llamamos <b>La menor natural</b>, o
+                simplemente escala de La menor.</p>
+            <div class="bb-escala" data-tipo="menor" data-raiz="La" data-fija></div>
+            <p>Sus estructuras son estas:</p>
+            <ul class="definiciones">
+                <li><b>Estructura tonal:</b> T – S – T – T – S – T – T.</li>
+                <li><b>Fórmula relativa:</b> 1 – 2 – b3 – 4 – 5 – b6 – b7. (Para sacarla, se compara con La mayor: La – Si
+                    – Do# – Re – Mi – Fa# – Sol#. Los grados 3, 6 y 7 están medio tono más abajo.)</li>
+            </ul>
+            <p>La escala menor natural mantiene estas estructuras en cualquier tonalidad. Pruébalo:</p>
+            <div class="bb-escala" data-tipo="menor" data-raiz="Mi"></div>
+            <details class="saber-mas">
+                <summary>Ejercicio: Mi menor, Si menor y Fa# menor <span class="nivel b">B</span></summary>
+                <p>Lo primero que debemos recordar es que podemos sacarlas de dos formas: con la estructura tonal o con la
+                    fórmula relativa. ¡El resultado tiene que ser el mismo! Si quieres, hazlas de las dos maneras.</p>
+                <p><b>Mi menor (con la relativa).</b> Cogemos Mi mayor (Mi – Fa# – Sol# – La – Si – Do# – Re#) y le aplicamos
+                    1 – 2 – b3 – 4 – 5 – b6 – b7: Mi – Fa# – Sol – La – Si – Do – Re.</p>
+                <p><b>Si menor (con la tonal).</b> Ponemos las notas de Si a Si y ajustamos los pasos a T – S – T – T – S – T
+                    – T: Si – Do# – Re – Mi – Fa# – Sol – La.</p>
+                <p><b>Fa# menor.</b> Como quieras, pero tiene que salir: Fa# – Sol# – La – Si – Do# – Re – Mi.</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="armonica" data-nivel="M">
+            <h2 data-corto="Menor armónica">La escala menor armónica <span class="nivel m">M</span></h2>
+            <p>La escala menor armónica es una versión modificada de la menor natural. El único cambio es <b>subir un
+                semitono la séptima</b>: La – Si – Do – Re – Mi – Fa – Sol pasa a ser La – Si – Do – Re – Mi – Fa –
+                <b>Sol#</b>.</p>
+            <div class="bb-escala" data-tipo="armonica" data-raiz="La"></div>
+            <ul class="definiciones">
+                <li><b>Estructura tonal:</b> T – S – T – T – S – H – S.</li>
+                <li><b>Fórmula relativa:</b> 1 – 2 – b3 – 4 – 5 – b6 – 7.</li>
+            </ul>
+            <p>Esta escala nació para que el séptimo grado se quede a un semitono de la tónica (de la octava) y tenga ese
+                «olorcillo a estabilidad» de la escala mayor: la <a href="intervalos.html#con-nombre">sensible</a>.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="melodica" data-nivel="M">
+            <h2 data-corto="Menor melódica">La escala menor melódica <span class="nivel m">M</span></h2>
+            <p>Hay otra variación más de la menor que debemos conocer. Al pasar de la natural a la armónica quitábamos el
+                bemol de la séptima, ¿no? Pues ahora la hemos liado, porque en la armónica tenemos un «hueco» de tono y
+                medio (entre Fa y Sol#). Para apañarlo, podemos hacer lo mismo con el sexto grado: si lo subimos medio tono
+                (además del séptimo), llegamos a la <b>menor melódica</b>: La – Si – Do – Re – Mi – <b>Fa#</b> –
+                <b>Sol#</b>.</p>
+            <div class="bb-escala" data-tipo="melodica" data-raiz="La"></div>
+            <ul class="definiciones">
+                <li><b>Estructura tonal:</b> T – S – T – T – T – T – S.</li>
+                <li><b>Fórmula relativa:</b> 1 – 2 – b3 – 4 – 5 – 6 – 7.</li>
+            </ul>
+            <p>Estas dos escalas (menor armónica y menor melódica) las has oído muchas veces, aunque no las identifiques.
+                De momento no te compliques: ¡con que sepas que existen nos vale!</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="resumen" data-nivel="B">
+            <h2 data-corto="Resumen">Resumen de las escalas básicas <span class="nivel b">B</span></h2>
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado">
+                    <thead><tr><th>Escala</th><th>Estructura tonal</th><th>Fórmula relativa</th></tr></thead>
+                    <tbody>
+                        <tr><td>Mayor</td><td>T – T – S – T – T – T – S</td><td>1 – 2 – 3 – 4 – 5 – 6 – 7</td></tr>
+                        <tr><td>Menor natural</td><td>T – S – T – T – S – T – T</td><td>1 – 2 – b3 – 4 – 5 – b6 – b7</td></tr>
+                        <tr><td>Menor armónica</td><td>T – S – T – T – S – H – S</td><td>1 – 2 – b3 – 4 – 5 – b6 – 7</td></tr>
+                        <tr><td>Menor melódica</td><td>T – S – T – T – T – T – S</td><td>1 – 2 – b3 – 4 – 5 – 6 – 7</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Si te fijas, es tremendamente sencillo: si ya te sabes la fórmula de la menor natural, las otras dos son tan
+                fáciles como ir «quitando» bemoles. La armónica quita el bemol de la séptima, y la melódica, además, el de la
+                sexta. Compáralas tú:</p>
+            <div class="bb-escala" data-tipo="elige" data-raiz="La"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="pentatonica" data-nivel="B">
+            <h2 data-corto="Pentatónica">La pentatónica, dentro de la escala mayor <span class="nivel b">B</span></h2>
+            <p>Hay mucha gente que empieza a aprender guitarra por la escala pentatónica en lugar de por la mayor. Es más
+                sencilla (pentatónica quiere decir cinco notas, en lugar de siete), pero pierde parte de la gracia. Por
+                ejemplo, con la pentatónica no se pueden construir acordes como tal, aunque sí se puede tocar sobre
+                progresiones de acordes.</p>
+            <p>Para construirla, partimos de la escala mayor o de la menor y le quitamos <b>una nota de cada par que está a un
+                semitono</b>. ¿Y cuál de cada par? La que menos estable sea. En la escala mayor hay dos pares: en Do mayor,
+                Mi-Fa y Si-Do, es decir, entre III-IV y entre VII-I:</p>
+            <ul class="definiciones">
+                <li>Del par III-IV quitamos el <b>IV</b>, porque la tercera es parte del acorde de tónica y es la nota que
+                    nos dice si la escala es mayor o menor (a veces se la llama el grado modal).</li>
+                <li>En el par VII-I no hay ninguna duda: quitamos el <b>VII</b>. Cualquier nota es menos importante que la
+                    tónica.</li>
+            </ul>
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado bb-penta">
+                    <tbody>
+                        <tr><th>Mayor</th><td>I</td><td>II</td><td>III</td><td class="fuera">IV</td><td>V</td><td>VI</td><td class="fuera">VII</td></tr>
+                        <tr><th>Pentatónica mayor</th><td>I</td><td>II</td><td>III</td><td class="no">–</td><td>V</td><td>VI</td><td class="no">–</td></tr>
+                        <tr><th>Menor</th><td>I</td><td class="fuera">II</td><td>bIII</td><td>IV</td><td>V</td><td class="fuera">bVI</td><td>bVII</td></tr>
+                        <tr><th>Pentatónica menor</th><td>I</td><td class="no">–</td><td>bIII</td><td>IV</td><td>V</td><td class="no">–</td><td>bVII</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="nota-tabla">En la menor pasa lo mismo, pero los semitonos están en II-bIII y en V-bVI: se van el II y
+                el bVI.</p>
+            <p>Así que las pentatónicas tienen estas fórmulas: la mayor, <b>1 – 2 – 3 – 5 – 6</b>, y la menor, <b>1 – b3 – 4
+                – 5 – b7</b>. Escúchalas:</p>
+            <div class="bb-escala" data-tipo="penta-mayor" data-raiz="Do"></div>
+            <div class="bb-escala" data-tipo="penta-menor" data-raiz="La"></div>
+            <p>¿Te has fijado en que Do pentatónica mayor y La pentatónica menor tienen las mismas notas? No es casualidad:
+                son <a href="campo-armonico.html#relativos">relativas</a>, como Do mayor y La menor.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="intervalos.html" class="anterior">← Intervalos</a>
+            <a href="campo-armonico.html" class="siguiente">Campo armónico →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/basico.js"></script>
+        <script src="../../js/pie.js"></script>
+    </body>
+</html>

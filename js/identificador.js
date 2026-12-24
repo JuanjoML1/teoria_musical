@@ -192,7 +192,7 @@
             if (!midi.length) return { notas: new Set(), bajo: null, midi: [] };
             const grave = Math.min(...midi);
             // En el ukelele la 4ª es aguda: casi todo saldría invertido, así que no se mira el bajo
-            const bajo = inst === "ukelele" ? null : pc(grave);
+            const bajo = inst === "ukelele" || inst === "ukelelet" ? null : pc(grave);
             return { notas: new Set(midi.map(pc)), bajo, midi: [...midi].sort((a, b) => a - b) };
         }
 

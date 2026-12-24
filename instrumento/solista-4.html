@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Progresiones modales · Teoría musical</title>
+        <meta name="description" content="Cómo tocar en cualquier modo con las siete posiciones de la escala mayor: la regla para cambiar de modo y el orden de los modos.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#solista-1">Sigue tocando</a></p>
+            <h1>Progresiones modales</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Las mismas siete posiciones, para cualquier modo.</p>
+            <p>Ahora vamos a subir el nivel un poco. Cuando sepas qué son los modos y te encuentres más o menos cómodo con
+                ellos, te entrará la duda de cómo tocar en tu instrumento algo que suene dórico, o lidio, o frigio. Pues igual
+                que para tocar en modo mayor (jónico, en realidad) tenemos las siete posiciones, para cada modo tenemos las
+                mismas siete. Solo hay que «acentuar» más unas notas que otras. Eso que llevas adelantado.</p>
+            <p class="aviso-nivel">Esta página vale para todos los instrumentos: elige el tuyo con el botón del
+                instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>B</b>, <b>M</b>, <b>L</b>…) y los diagramas cambian solos. La tónica
+                de la escala mayor va <b>en rojo</b>, y la de su relativo menor, <b>con aro rojo</b>. En nivel
+                <em>Aprendiz</em> (📖) los diagramas llevan los grados de la escala en vez de los dedos. Pulsa ▶ para oír cada
+                posición.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="sumar">
+            <h2 data-corto="Sumar modos y posiciones">«Sumar» modos y posiciones <span class="nivel a">A</span></h2>
+            <p>Una idea más: ya sabes que puedes tocar en jónico en, por ejemplo, la posición lidia, ¿verdad? Vamos a ver
+                cómo cambiar de modo de forma «muy fácil». Te dejo la regla que uso yo:</p>
+            <p class="regla sin-mayus">PA + M − 1 = PN</p>
+            <p>Para pasar de un modo a otro, suma la posición en la que estás tocando (<b>PA</b>, posición actual) y el modo
+                al que quieres ir (<b>M</b>), y réstale uno. Si te sale más de siete, réstale siete. Esa es la posición en la que
+                tienes que tocar ahora (<b>PN</b>, posición nueva), con la mano en el mismo sitio.</p>
+            <p>Por ejemplo, si estás en Do mayor en posición locria<span data-solo="guitarra ukelelet"> (trastes 7 a
+                10)</span> y quieres tocar Do eólico: 7 (locria) + 6 (eólico) − 1 = 12; 12 − 7 = 5: posición mixolidia. Cambiando
+                de la locria a la mixolidia pasas de Do jónico a Do eólico. Pruébalo:</p>
+            <div class="sol-cuenta"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="orden">
+            <h2 data-corto="El orden de los modos">El orden de los modos <span class="nivel a">A</span></h2>
+            <p>Y lo último antes de irme: los modos tienen un orden, y no es el «normal». Es este, desde el más mayor hasta
+                el más menor:</p>
+            <p class="regla">Lidio – jónico – mixolidio – dórico – eólico – frigio – locrio</p>
+            <p data-solo="guitarra guitarlele ukelelet bajo laud">¿Y para qué sirve? Si quieres bajar la tónica una cuerda, tienes que «hacer más menor» una vez la posición en
+                la que estés. Por ejemplo, si tocas Sol jónico en posición jónica y quieres tocar en Do jónico (la tónica,
+                una cuerda más aguda, en el mismo traste), la posición de la escala de Sol pasa a ser la mixolidia: la
+                siguiente de la lista.</p>
+            <p data-solo="ukelele mandolina bouzuki">¿Y para qué sirve? Para saber, al cambiar de tónica sin mover la mano,
+                hacia dónde se mueve la posición: hacia los modos «más menores» o «más mayores». Este truco de «una cuerda»
+                funciona en los instrumentos afinados por cuartas, como la guitarra; en el tuyo las cuerdas van de otra
+                manera, así que fíate de los diagramas.</p>
+            <p>El porqué de todo esto (qué es un modo, por qué el lidio es «el más mayor») está en la teoría, en
+                <a href="../entiende/index.html">Armonía modal</a>, que viene pronto.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="solista-3.html" class="anterior">← La pentatónica</a>
+            <a href="blues.html" class="siguiente">Escalas de blues →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/solista.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

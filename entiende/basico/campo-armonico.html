@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Campo armónico · Teoría musical</title>
+        <meta name="description" content="Los acordes de la escala mayor y de las menores, en tríadas y tétradas, los grados de la escala y los relativos, para escuchar en cualquier tono.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Lo básico</a></p>
+            <h1>Campo armónico</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">¡Vamos a empezar a crear música!</p>
+            <p>Ya tenemos un conjunto de reglas básicas con las que empezar: solo vamos a usar las notas de una escala. De
+                todos los acordes que podríamos fabricar, como piezas de un puzle, ahora vamos a aprender qué piezas encajan
+                en la escala, y cuáles se quedan fuera porque, de momento, suenan raro y no las podemos meter.</p>
+            <p class="aviso-nivel">Pulsa cualquier acorde para oírlo. Cambia la tónica y mira cómo se mueven los nombres,
+                pero no los grados.</p>
+        </div>
+        <div class="filtro-nivel"></div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="triadas" data-nivel="B">
+            <h2 data-corto="En tríadas">Campo armónico de la escala mayor en tríadas <span class="nivel b">B</span></h2>
+            <p>A todo el conjunto de acordes que están dentro de una escala se le llama <b>campo armónico</b> de la escala.
+                La regla para construirlo es que solo podemos usar acordes de tres notas que tengan únicamente notas de la
+                escala en la que estamos. Seguimos con las frases difíciles, pero vamos allá.</p>
+            <p>Empecemos por la escala más sencilla: Do mayor. Nuestras notas «disponibles» son solo las naturales: Do – Re
+                – Mi – Fa – Sol – La – Si. Los acordes los vamos a formar <b>apilando terceras</b>, como en las
+                <a href="../acordes/triadas.html">tríadas</a>: una nota sí, otra no. Sobre Do: Do – <s>Re</s> – Mi –
+                <s>Fa</s> – Sol, es decir, Do – Mi – Sol. Y así con cada nota de la escala. ¿Qué acorde es cada uno? ¡Mirando
+                los intervalos que se forman!</p>
+            <div class="bb-campo" data-escala="mayor" data-raiz="Do"></div>
+            <p>¡Pues a probar! ¿Tienes un instrumento (una guitarra, un piano, algo que haga sonar tres notas a la vez)? Toca
+                cualquiera de estos acordes, en cualquier orden, como quieras. Solo te pongo una regla: empieza y acaba en
+                Do (en la tónica). ¿Ves que todo suena bien, armónico y maravilloso? ¡Estamos a un paso de componer!</p>
+            <p>¿Te acuerdas del salto que dimos en las escalas al decir que todo lo que pasa en una escala mayor pasa en las
+                demás? Pues aquí también. Cualquier escala mayor armonizada tiene esta pinta:</p>
+            <p class="regla sin-mayus">I – IIm – IIIm – IV – V – VIm – VIIº</p>
+            <p>Hay gente que prefiere poner en minúsculas los grados menores («ii» en vez de «IIm»), pero a mí me parece más
+                claro poner la «m» de menor. Y como yo soy el que escribe esto, pongo mis reglas. ¡Hala!</p>
+            <p>Con esto, si recordamos que las notas de Re mayor son Re – Mi – Fa# – Sol – La – Si – Do#, los acordes de Re
+                mayor son, inmediatamente: Re – Mim – <b>Fa#m</b> – Sol – La – Sim – Do#º. Ojo con ese Fa#m: es sostenido
+                porque el Fa de Re mayor es Fa#, y es menor porque el tercer grado de la escala mayor es un acorde menor
+                (IIIm). ¿Lío? Seguro que no es para tanto: pon Re arriba y compruébalo.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="suspendidos" data-nivel="A">
+            <h2 data-corto="Suspendidos">Acordes suspendidos de la escala mayor <span class="nivel a">A</span></h2>
+            <p>(Si no sabes qué es un acorde <a href="../acordes/triadas.html#suspendidas">suspendido</a>, sáltate esta
+                parte y vuelve cuando lo sepas.)</p>
+            <p>Muchas veces se habla de acordes «permitidos» o «prohibidos», pero a mí me gusta más hablar de acordes de la
+                escala (o <b>diatónicos</b>) y de acordes fuera de la escala. Dicho esto: ¿qué acordes sus2 y sus4 caben
+                dentro de la escala mayor? La regla es la misma de antes: los que no tengan notas de fuera. No contamos el
+                séptimo grado, porque es muy inestable. En Do mayor sale esto (tachados, los que se salen de la
+                escala):</p>
+            <div class="tabla-desliza"><table class="tabla-cifrado bb-penta bb-sus"><tbody><tr><td class=""><b>Dosus2</b><br><small>Do – Re – Sol</small><br><button type="button" class="bb-suena" data-notas="60 62 67" data-sep="0.03">▶</button></td><td class=""><b>Resus2</b><br><small>Re – Mi – La</small><br><button type="button" class="bb-suena" data-notas="62 64 69" data-sep="0.03">▶</button></td><td class="fuera"><b>Misus2</b><br><small>Mi – Fa# – Si</small><br><button type="button" class="bb-suena" data-notas="64 66 71" data-sep="0.03">▶</button></td><td class=""><b>Fasus2</b><br><small>Fa – Sol – Do</small><br><button type="button" class="bb-suena" data-notas="65 67 72" data-sep="0.03">▶</button></td><td class=""><b>Solsus2</b><br><small>Sol – La – Re</small><br><button type="button" class="bb-suena" data-notas="67 69 74" data-sep="0.03">▶</button></td><td class=""><b>Lasus2</b><br><small>La – Si – Mi</small><br><button type="button" class="bb-suena" data-notas="69 71 76" data-sep="0.03">▶</button></td></tr><tr><td class=""><b>Dosus4</b><br><small>Do – Fa – Sol</small><br><button type="button" class="bb-suena" data-notas="60 65 67" data-sep="0.03">▶</button></td><td class=""><b>Resus4</b><br><small>Re – Sol – La</small><br><button type="button" class="bb-suena" data-notas="62 67 69" data-sep="0.03">▶</button></td><td class=""><b>Misus4</b><br><small>Mi – La – Si</small><br><button type="button" class="bb-suena" data-notas="64 69 71" data-sep="0.03">▶</button></td><td class="fuera"><b>Fasus4</b><br><small>Fa – Sib – Do</small><br><button type="button" class="bb-suena" data-notas="65 71 72" data-sep="0.03">▶</button></td><td class=""><b>Solsus4</b><br><small>Sol – Do – Re</small><br><button type="button" class="bb-suena" data-notas="67 72 74" data-sep="0.03">▶</button></td><td class=""><b>Lasus4</b><br><small>La – Re – Mi</small><br><button type="button" class="bb-suena" data-notas="69 74 76" data-sep="0.03">▶</button></td></tr></tbody></table></div>
+            <p>¿Te has dado cuenta de que todos aparecen dos veces, una como sus2 y otra como sus4? ¡Fíjate: Resus4 y
+                Solsus2 tienen exactamente las mismas notas! Así que, en realidad, podríamos olvidarnos de los sus2, por
+                ejemplo, y quedarnos solo con los sus4. En grados: Isus2, IIsus2, IVsus2, Vsus2 y VIsus2; Isus4, IIsus4,
+                IIIsus4, Vsus4 y VIsus4.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="tetradas" data-nivel="B">
+            <h2 data-corto="En tétradas">Campo armónico de la escala mayor en tétradas <span class="nivel b">B</span></h2>
+            <p>Ya sabemos qué acordes de tres notas tiene cualquier escala mayor. Lo que también sabemos (o deberíamos) es que
+                hay acordes de cuatro notas, las <a href="../acordes/tetradas.html">tétradas</a>, que añaden una séptima.
+                Vamos a repetir lo de antes, pero añadiendo esa cuarta nota (otra tercera más) y buscando el nombre de cada
+                acorde según su séptima sea mayor (11 semitonos) o menor (10):</p>
+            <div class="bb-campo" data-escala="mayor" data-raiz="Do" data-tetradas="si"></div>
+            <p class="regla sin-mayus">Imaj7 – IIm7 – IIIm7 – IVmaj7 – V7 – VIm7 – VIIm7b5</p>
+            <p>Un detalle súper importante: los grados conservan las alteraciones que tengan. En Re mayor, el tercer grado
+                armonizado (IIIm7) es Fa#m7. Nada de Fam7. Ahora parece obvio, pero cuando salga, por ejemplo, el grado
+                bVII, es importante aplicarlo sobre la escala: en Re mayor, el VII es Do#, así que el bVII será Do.</p>
+            <p>Además, no tenemos por qué elegir entre tríadas o tétradas: podemos mezclar acordes de una armonización y de
+                otra. ¡Ya tenemos catorce acordes para «jugar», solo con la escala mayor!</p>
+            <p>¿Y el campo armónico de cualquier otra escala (dórica, blues, húngara…)? Lo tienes en el
+                <a href="../../campo-armonico.html">campo armónico</a>, que usa todas las escalas del diccionario.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="grados" data-nivel="B">
+            <h2 data-corto="Grados">Los grados de la escala <span class="nivel b">B</span></h2>
+            <p>En las escalas mayor y menor, cada nota ocupa una posición respecto a la tónica. A cada posición se le llama
+                <b>grado</b>, y nos dice qué función va a tener esa nota dentro de la tonalidad y lo estable que es. En Do
+                mayor:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado">
+                    <thead><tr><th>Grado</th><th>Nombre</th><th>En Do</th><th>Estabilidad</th></tr></thead>
+                    <tbody>
+                        <tr><td>I</td><td>Tónica</td><td>Do</td><td>Estable</td></tr>
+                        <tr><td>II</td><td>Supertónica</td><td>Re</td><td>Inestable</td></tr>
+                        <tr><td>III</td><td>Mediante</td><td>Mi</td><td>Estable</td></tr>
+                        <tr><td>IV</td><td>Subdominante</td><td>Fa</td><td>Inestable</td></tr>
+                        <tr><td>V</td><td>Dominante</td><td>Sol</td><td>Tensión</td></tr>
+                        <tr><td>VI</td><td>Submediante</td><td>La</td><td>Estable</td></tr>
+                        <tr><td>VII</td><td>Sensible (o subtónica)</td><td>Si</td><td>Tensión</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="definiciones">
+                <li><b>Tónica (I):</b> la nota que manda. El centro tonal, la que da nombre a la tonalidad, la referencia de
+                    todas las demás. Da sensación de estabilidad máxima y de reposo. Es la típica nota de «vale, se ha
+                    acabado la canción».</li>
+                <li><b>Supertónica (II):</b> un grado ligeramente inestable. Suele hacer de paso para ir a otro acorde, y
+                    cuando veamos armonía será importante como parte de la región de subdominante.</li>
+                <li><b>Mediante (III):</b> el típico grado al que nadie hace ni caso, pero que es fundamental. En los
+                    acordes, la tercera define si el acorde es mayor o menor; en las escalas, la mediante define si la escala
+                    es mayor o menor. Y además es bastante estable, aunque menos que la tónica.</li>
+                <li><b>Subdominante (IV):</b> un grado muy importante. Mete algo de tensión y prepara, normalmente, el
+                    momento tenso de verdad: la dominante.</li>
+                <li><b>Dominante (V):</b> este sí. La dominante es el grado de máxima tensión. Tiene tanta que intenta
+                    liberarla yendo hacia la tónica. Escucha Sol7 → Do: <button type="button" class="bb-suena" data-notas="55 59 62 65" data-sep="0.03">▶</button> <button type="button" class="bb-suena" data-notas="48 55 60 64" data-sep="0.03">▶</button></li>
+                <li><b>Submediante (VI):</b> otro de esos grados de los que nadie habla. Es suave y un poquito inestable,
+                    pero mete poca tensión y va bien con casi todo.</li>
+                <li><b>El grado VII:</b> se llama <b>sensible</b> cuando está a un semitono de la tónica, y genera mucha
+                    tensión porque tiende a resolver hacia ella, como le pasaba a la dominante. Cuando está a un tono (como
+                    en la menor natural: Sol en La menor), se llama <b>subtónica</b>, y es un grado más estable, que no tira
+                    tanto hacia la tónica. Por eso, en las menores armónica y melódica, se sube el VII (Sol pasa a Sol#):
+                    para que sea sensible.</li>
+            </ul>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="relativos" data-nivel="B">
+            <h2 data-corto="Relativos">Relativos menores y mayores <span class="nivel b">B</span></h2>
+            <p>Presta toda la atención que te quede por ahí a mano. Necesitas (repito: NECESITAS) saber qué son los
+                relativos. Y no exagero. Los acordes y las tonalidades van en parejita, como la Guardia Civil.</p>
+            <p class="regla">El relativo menor está tres semitonos por debajo del mayor</p>
+            <p>Todo acorde mayor tiene un relativo menor, y viceversa. Siempre están separados por <b>tres semitonos</b>. ¿Y
+                cuál está arriba y cuál abajo? El mayor está arriba, y el menor abajo: lo dicen los nombres. Por ejemplo, el
+                relativo menor de Do mayor es La menor.</p>
+            <p>El relativo de un acorde es casi como un acorde equivalente, pero «del otro sabor»: si es menor, un equivalente
+                mayor, y al revés. Escucha Do y Lam: <button type="button" class="bb-suena" data-notas="48 55 60 64" data-sep="0.03">▶</button> <button type="button" class="bb-suena" data-notas="45 52 57 60 64" data-sep="0.03">▶</button>
+                Esto va a ser muy importante más adelante. ¡Asegúrate de que lo entiendes bien!</p>
+            <p>De la misma forma, toda tonalidad tiene una relativa (menor o mayor) con la que comparte <b>todas las
+                notas</b>, y que está también a tres semitonos. Do mayor y La menor tienen las mismas notas, ¿te
+                acuerdas de las <a href="escalas.html#menor">escalas</a>?</p>
+            <details class="saber-mas">
+                <summary>Ejercicio: relativos de Mim, Do, Re y Do#m <span class="nivel b">B</span></summary>
+                <p><b>Mi menor:</b> como es menor, el relativo mayor está tres semitonos por encima. Contamos tres desde Mi y
+                    llegamos a… ¡Sol mayor!</p>
+                <p><b>Do mayor:</b> facilito (tienes la solución arriba). Tres semitonos hacia abajo: La menor.</p>
+                <p><b>Re mayor:</b> tres hacia abajo, Si menor.</p>
+                <p><b>Do# menor:</b> cuidado con el sostenido… Tres semitonos hacia arriba, hasta… ¡Mi mayor!</p>
+                <p>Y recuerda que una escala y su relativa tienen exactamente las mismas notas. ¿Entonces es lo mismo tocar en
+                    Mi menor que en Sol mayor? ¡No! Ni mucho menos, aunque por ahora te dejo decirlo, si te refieres a que
+                    tienen las mismas notas…</p>
+            </details>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="relativos-secundarios" data-nivel="M">
+            <h2 data-corto="Primarios y secundarios">Relativos primarios y secundarios <span class="nivel m">M</span></h2>
+            <p>En realidad, un acorde mayor no tiene un único relativo menor, sino dos. De las tres notas del acorde mayor,
+                uno de ellos comparte la tónica y la tercera, y el otro la tercera y la quinta.</p>
+            <p>Lo que hemos visto arriba es el <b>relativo primario</b>: el acorde menor que está tres semitonos por debajo.
+                Si cojo Sol mayor, su relativo primario es Mi menor. ¿Y esto por qué? Porque el acorde mayor «está
+                contenido» dentro del menor con séptima: Sol mayor tiene Sol, Si y Re, y Mim7 tiene Mi, Sol, Si y Re. ¡Las
+                tres notas de Sol están dentro de Mim7!</p>
+            <p>También podemos buscar qué acorde está dentro de nuestro acorde mayor. Si cojo Sol mayor con séptima mayor
+                (Solmaj7: Sol, Si, Re y Fa#) y cuento desde la tercera, las notas Si, Re y Fa# forman un Si menor. Este es el
+                <b>relativo secundario</b>.</p>
+            <p class="regla">Primario: una tercera por debajo. Secundario: una tercera por encima</p>
+            <p>Escucha Sol, Mim (primario) y Sim (secundario): <button type="button" class="bb-suena" data-notas="55 59 62 67" data-sep="0.03">▶</button> <button type="button" class="bb-suena" data-notas="52 55 59 64" data-sep="0.03">▶</button> <button type="button" class="bb-suena" data-notas="47 54 59 62" data-sep="0.03">▶</button></p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="menores" data-nivel="M">
+            <h2 data-corto="Escalas menores">Campo armónico de las escalas menores <span class="nivel m">M</span></h2>
+            <p>Vamos a construir el campo armónico de las otras tres escalas. Para simplificar, lo hacemos directamente en
+                tétradas: en tríadas es simplemente quitar la última nota (y el m7b5 pasa a ser º).</p>
+            <h3>Menor natural</h3>
+            <p>Como sus notas son las mismas que las de la escala mayor, pero empezando en el relativo menor, su campo
+                armónico es inmediato a partir del de la mayor: Lam7 – Sim7b5 – Domaj7 – Rem7 – Mim7 – Famaj7 – Sol7. En
+                tríadas: Lam – Siº – Do – Rem – Mim – Fa – Sol.</p>
+            <h3>Menor armónica</h3>
+            <p>La idea es que lo intentes antes de mirar… Esta no es nada fácil, y salen acordes muy «feos», como un menor
+                con séptima mayor o un aumentado con séptima mayor. Además, ¡es la primera vez que aparece el disminuido
+                séptima! En grados: Im(maj7) – IIm7b5 – bIII+maj7 – IVm7 – V7 – bVImaj7 – VIIº7. (En el primero el paréntesis
+                ayuda: «Immaj7» tiene demasiadas emes, y no se sabe si se le ha ido el dedo a alguien al escribirlo.)</p>
+            <p>Hay muy pocas canciones compuestas enteras en una menor armónica, pero casi todas toman prestado algún acorde
+                de esta escala en algún momento. Ese <b>V7</b> del modo menor se usa muchísimo, incluso en tonalidades
+                mayores, para dar tensión: la secuencia I – IIIm – VIm se convierte en I – III7 – VIm.</p>
+            <h3>Menor melódica</h3>
+            <p>Si te gusta el jazz, habrás oído esta escala (y unas cosas que ya veremos que se llaman «modos») mil millones
+                de veces. Esto ya no tiene ni pies ni cabeza: dos semidisminuidos, dos dominantes, un «engendro del mal» en
+                forma de aumentado con séptima mayor… Sin embargo, suena precioso: Im(maj7) – IIm7 – bIII+maj7 – IV7 – V7 –
+                VIm7b5 – VIIm7b5.</p>
+            <p>Escúchalas todas, en tríadas o en tétradas:</p>
+            <div class="bb-campo" data-escala="elige" data-raiz="La" data-tetradas="si"></div>
+            <h3>Resumen</h3>
+            <p>Juntando los acordes de las tres escalas menores, este es el resumen de lo que podemos usar si escribimos en
+                modo menor:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado">
+                    <thead><tr><th>Menor</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th><th>VII</th></tr></thead>
+                    <tbody>
+                        <tr><td>Natural</td><td>Im7</td><td>IIm7b5</td><td>bIIImaj7</td><td>IVm7</td><td>Vm7</td><td>bVImaj7</td><td>bVII7</td></tr>
+                        <tr><td>Armónica</td><td>Im(maj7)</td><td>IIm7b5</td><td>bIII+maj7</td><td>IVm7</td><td>V7</td><td>bVImaj7</td><td>VIIº7</td></tr>
+                        <tr><td>Melódica</td><td>Im(maj7)</td><td>IIm7</td><td>bIII+maj7</td><td>IV7</td><td>V7</td><td>VIm7b5</td><td>VIIm7b5</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Nada más y nada menos que quince acordes distintos, por los siete del modo mayor. ¿Ya ves por qué mola tanto
+                el modo menor?</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="escalas.html" class="anterior">← Escalas</a>
+            <a href="inversiones.html" class="siguiente">Inversiones →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/basico.js"></script>
+        <script src="../../js/pie.js"></script>
+    </body>
+</html>

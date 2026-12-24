@@ -14,7 +14,10 @@
 // Antes que preferencias.js aplique lo guardado: ?instrumento= manda
 (function () {
     const pedido = new URLSearchParams(location.search).get("instrumento");
-    if (pedido && typeof guardarPreferencia === "function" && (typeof OPCIONES === "object" ? OPCIONES.instrumento.map(o => o.valor) : ["guitarra", "ukelele", "guitarlele"]).includes(pedido)) {
+    if (pedido === "ukelelet" && typeof guardarPreferencia === "function") {     // ukelele con el transpositor encendido
+        guardarPreferencia("instrumento", "ukelele");
+        guardarPreferencia("transpositor", "si");
+    } else if (pedido && typeof guardarPreferencia === "function" && (typeof OPCIONES === "object" ? OPCIONES.instrumento.map(o => o.valor) : ["guitarra", "ukelele", "guitarlele"]).includes(pedido)) {
         guardarPreferencia("instrumento", pedido);
     }
 })();

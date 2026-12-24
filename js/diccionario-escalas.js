@@ -237,7 +237,15 @@ function mostrar(escala, raiz, bemol, { desdeBuscador = false } = {}) {
     if (!enNivel(escala)) mensajeEscalas(`Esta escala es del nivel «${NIVELES_ESCALAS[nivelDeEscala(escala)][1]}» (botón Avanzado).`);
     if (!desdeBuscador) document.getElementById("buscador").value = titulo;
     history.replaceState(null, "", "#" + encodeURIComponent(raizNombre + "-" + escala.id));
-    document.title = titulo + " · Diccionario de escalas";
+    const campo = typeof MODO_CAMPO !== "undefined" && MODO_CAMPO;
+    document.title = titulo + (campo ? " · Campos armónicos" : " · Diccionario de escalas");
+    // Enlace a la misma escala en el otro diccionario (escalas ⇄ campos armónicos)
+    const otro = document.getElementById("ir-otro-diccionario");
+    if (otro) {
+        otro.href = (campo ? "escalas.html#" : "campo-armonico.html#") + encodeURIComponent(raizNombre + "-" + escala.id);
+        otro.textContent = campo ? "📘 Escala" : "📙 Campo armónico";
+        otro.title = campo ? `${titulo} en el diccionario de escalas` : `Campo armónico de ${titulo}`;
+    }
 
     // Resumen
     const notas = escala.ivs.map(iv => deletrearGrado(raizNombre, raiz, iv));
@@ -257,12 +265,15 @@ function mostrar(escala, raiz, bemol, { desdeBuscador = false } = {}) {
     document.getElementById("resumen-pasos").textContent = "Distancias en semitonos: " + pasos.join(" ");
 
     // Sonido: subir y bajar una octava, desde una tónica cómoda
-    const base = 48 + raiz + (raiz > 7 ? -12 : 0) + (instrumento === "bajo" ? -12 : 0) + (instrumento === "ukelele" ? 12 : 0);
+    const base = 48 + raiz + (raiz > 7 ? -12 : 0) + (instrumento === "bajo" ? -12 : 0) + (instrumento === "ukelele" ? 12 : instrumento === "ukelelet" ? 7 : 0);
     const subida = [...escala.semis.map(s => base + s), base + 12];
     notasSonido = [...subida, ...subida.slice(0, -1).reverse()];
 
     const cont = document.getElementById("resultados");
     cont.replaceChildren();
+
+    // Página del campo armónico: misma búsqueda, otro contenido (campo-armonico.js)
+    if (campo) { pintarCampo(cont, escala, raiz, raizNombre, notas, base); return; }
 
     // Acordes que encajan y otros nombres
     const extra = document.createElement("div");
@@ -393,7 +404,7 @@ function dedosTresNotas(frets) {
 
 function seccionNotasPorCuerda(escala, raiz, instrumento, modo, etiquetaIntervalo) {
     // el ukelele es reentrante; en mando/bouzuki la caja de 7 trastes ya va a 4 notas por cuerda
-    if (instrumento === "ukelele" || INSTRUMENTOS[instrumento].caja || escala.semis.length < 5) return null;
+    if (instrumento === "ukelele" || instrumento === "ukelelet" || INSTRUMENTOS[instrumento].caja || escala.semis.length < 5) return null;
     const afin = INSTRUMENTOS[instrumento].afinacion;
     const porCuerda = escala.semis.length === 5 ? 2 : 3;
     const g = grupoEscala(`${porCuerda} notas por cuerda`,
@@ -551,7 +562,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const inicial = leerHash();
     if (inicial) mostrar(inicial.escala, inicial.raiz, inicial.bemol);
     else mostrar(LISTA_ESCALAS[0], 0, null);
+    escalasIniciado = true;
 });
 
-document.addEventListener("preferencia", () => mostrar(escalaActual, raizActual, bemolActual, { desdeBuscador: true }));
+// Hasta que no se ha leído la dirección (#Re-dorica…), no se repinta: si no, el primer aviso
+// de preferencias pintaría Do mayor y borraría la escala pedida.
+let escalasIniciado = false;
+document.addEventListener("preferencia", e => {
+    if (!escalasIniciado || e.detail.nombre === "profundidad") return;
+    mostrar(escalaActual, raizActual, bemolActual, { desdeBuscador: true });
+});
 window.addEventListener("hashchange", () => { const h = leerHash(); if (h) mostrar(h.escala, h.raiz, h.bemol); });

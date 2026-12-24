@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Intervalos · Teoría musical</title>
+        <meta name="description" content="Qué es un intervalo, cómo se nombra (distancia y especie), el tritono y la sensible, consonancias, intervalos compuestos e inversión, con su sonido.">
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link rel="stylesheet" href="../../css/teoria.css">
+        <link rel="stylesheet" href="../../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../../index.html">Teoría musical</a> › <a href="../index.html">Toda la teoría</a> › <a href="index.html">Lo básico</a></p>
+            <h1>Intervalos</h1>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Un intervalo es, simplemente, la distancia entre dos notas.</p>
+            <p>Ahora vamos a empezar a poner nombre a las cosas. Vamos a medir esa distancia en <b>semitonos</b>. Lo malo
+                es que no son tan fáciles de nombrar como parece… pero con un par de trucos se domina enseguida.</p>
+            <p class="aviso-nivel">Pulsa ▶ para oír cada intervalo: con las dos notas seguidas o a la vez.</p>
+        </div>
+        <div class="filtro-nivel"></div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="semitonos" data-nivel="B">
+            <h2 data-corto="¿Por qué semitonos?">¿Por qué medimos en semitonos? <span class="nivel b">B</span></h2>
+            <p>Por una razón muy sencilla: si mides la distancia entre, por ejemplo, Si y Sol de la forma que se suele
+                aprender («tantos tonos y tantos semitonos»), tienes 3 tonos y 2 semitonos. Pero eso es lo mismo que 4
+                tonos, ¿no? Según en qué escala estés, lo medirás como 3 + 2 o directamente como 4.</p>
+            <p>En cambio, si mides los intervalos directamente en semitonos, todo es más sencillo, o por lo menos evitas
+                llamar de varias formas a lo mismo. El mismo intervalo de antes (Si – Sol) mide <b>8 semitonos</b>, pase lo
+                que pase.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="nombres" data-nivel="B">
+            <h2 data-corto="Distancia y especie">Los intervalos: distancia y especie <span class="nivel b">B</span></h2>
+            <p>Para nombrar un intervalo no basta con decir «un intervalo de 3 semitonos». Vamos a ponerle un nombre que
+                nos diga mejor la distancia. El nombre de un intervalo se compone de <b>distancia</b> y <b>especie</b>:
+                algo así como «tercera mayor». «Tercera» es la distancia entre las notas, y «mayor» la especie. Y, además,
+                ni la distancia ni la especie tienen nada que ver directamente con los semitonos, que son el tamaño real
+                del intervalo. Y luego que por qué a la gente no le gusta estudiar música…</p>
+            <p>Para encontrar la <b>distancia</b>, vamos a contar notas «a lo bruto». Por ejemplo, entre Do y Mi hay tres
+                notas contando las dos (Do, Re y Mi), así que es un intervalo de <b>tercera</b>. ¿Y si hay alteraciones?
+                ¡Pues las quitamos! La distancia entre Do# y Mi, Do# y Mib, Do y Mi, e incluso Dob y Mi# (sí, aunque sea
+                raro escribir estas notas) son terceras, porque de Do a Mi hay tres notas, sin importar las alteraciones.
+                Solo se van a diferenciar en la especie.</p>
+            <p>¿Recuerdas los acordes mayores y menores? La tercera que se forma entre sus dos primeras notas es una
+                <b>tercera mayor</b> (dos tonos, o cuatro semitonos) en los acordes mayores, y una <b>tercera menor</b>
+                (tono y medio, o tres semitonos) en los menores. Por eso llamamos Do# a la segunda nota de La mayor, y no
+                Reb: entre La y Do# hay una tercera, pero entre La y Reb hay una cuarta (La, Si, Do y Re), aunque midan los
+                mismos semitonos.</p>
+            <p>Si te fijas, la distancia entre la primera y la tercera nota de los acordes mayores y menores es la misma:
+                entre Do y Sol, o entre La y Mi, hay una quinta. Este intervalo no depende de si el acorde es mayor o menor:
+                son siempre siete semitonos. A esta distancia la llamamos <b>quinta justa</b>. Y recuerda esto, que es
+                importante: no es ni mayor ni menor.</p>
+            <p>Pruébalo tú: elige dos notas y te digo qué intervalo forman.</p>
+            <div class="bb-intervalo"></div>
+            <p>El resto de los intervalos (si existen las terceras y las quintas, tienen que existir las cuartas, las
+                segundas, las sextas…) también tienen su nombre. Algunos pueden ser mayores o menores (como las terceras), y
+                otros no (como las quintas):</p>
+            <ul class="definiciones">
+                <li>Pueden ser <b>mayores o menores</b>: las segundas, terceras, sextas y séptimas.</li>
+                <li><b>No</b> pueden ser mayores ni menores (son <b>justos</b>): las primeras (la distancia entre una nota y
+                    sí misma, que suena absurdo, pero ahí está), las cuartas, las quintas y las octavas.</li>
+            </ul>
+            <p>¿Y hay alguna forma fácil de encontrarlos? Sí: las notas naturales (sin alteraciones) forman la escala de
+                Do mayor (de momento, créetelo sin más). Pues las notas naturales forman intervalos <b>mayores o justos</b>
+                contando desde Do:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado">
+                    <thead><tr><th>Notas</th><th>Intervalo</th><th>Semitonos</th><th></th></tr></thead>
+                    <tbody>
+                        <tr><td>Do – Re</td><td>2ª mayor</td><td>2</td><td><button type="button" class="bb-suena" data-notas="60 62" data-sep="0.55">▶</button></td></tr>
+                        <tr><td>Do – Mi</td><td>3ª mayor</td><td>4</td><td><button type="button" class="bb-suena" data-notas="60 64" data-sep="0.55">▶</button></td></tr>
+                        <tr><td>Do – Fa</td><td>4ª justa</td><td>5</td><td><button type="button" class="bb-suena" data-notas="60 65" data-sep="0.55">▶</button></td></tr>
+                        <tr><td>Do – Sol</td><td>5ª justa</td><td>7</td><td><button type="button" class="bb-suena" data-notas="60 67" data-sep="0.55">▶</button></td></tr>
+                        <tr><td>Do – La</td><td>6ª mayor</td><td>9</td><td><button type="button" class="bb-suena" data-notas="60 69" data-sep="0.55">▶</button></td></tr>
+                        <tr><td>Do – Si</td><td>7ª mayor</td><td>11</td><td><button type="button" class="bb-suena" data-notas="60 71" data-sep="0.55">▶</button></td></tr>
+                        <tr><td>Do – Do'</td><td>8ª justa</td><td>12</td><td><button type="button" class="bb-suena" data-notas="60 72" data-sep="0.55">▶</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="tabla" data-nivel="B">
+            <h2 data-corto="Todos los intervalos">Todos los intervalos hasta la octava <span class="nivel b">B</span></h2>
+            <p>¿Y más allá de la octava? ¿Existen las novenas, décimas, etcétera? ¡Pues claro! Pero hay trucos para no
+                tener que contar tanto (los vemos <a href="#compuestos">más abajo</a>). De momento, hasta la octava, te
+                dejo este cuadro para que lo tengas de referencia. La última columna es la nota que sale contando desde
+                Do:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado tabla-intervalos">
+                    <thead><tr><th>Distancia</th><th>Especie</th><th>Semitonos</th><th>Desde Do</th><th>Seguidas / a la vez</th></tr></thead>
+                    <tbody>
+                        <tr><td>Primera</td><td>Justa</td><td>0</td><td>Do</td><td><button type="button" class="bb-suena" data-notas="60 60" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 60" data-sep="0">▶</button></td></tr>
+                        <tr><td>Primera</td><td>Aumentada</td><td>1</td><td>Do#</td><td><button type="button" class="bb-suena" data-notas="60 61" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 61" data-sep="0">▶</button></td></tr>
+                        <tr><td>Segunda</td><td>Disminuida</td><td>0</td><td>Rebb</td><td><button type="button" class="bb-suena" data-notas="60 60" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 60" data-sep="0">▶</button></td></tr>
+                        <tr><td>Segunda</td><td>Menor</td><td>1</td><td>Reb</td><td><button type="button" class="bb-suena" data-notas="60 61" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 61" data-sep="0">▶</button></td></tr>
+                        <tr><td>Segunda</td><td>Mayor</td><td>2</td><td>Re</td><td><button type="button" class="bb-suena" data-notas="60 62" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 62" data-sep="0">▶</button></td></tr>
+                        <tr><td>Segunda</td><td>Aumentada</td><td>3</td><td>Re#</td><td><button type="button" class="bb-suena" data-notas="60 63" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 63" data-sep="0">▶</button></td></tr>
+                        <tr><td>Tercera</td><td>Disminuida</td><td>2</td><td>Mibb</td><td><button type="button" class="bb-suena" data-notas="60 62" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 62" data-sep="0">▶</button></td></tr>
+                        <tr><td>Tercera</td><td>Menor</td><td>3</td><td>Mib</td><td><button type="button" class="bb-suena" data-notas="60 63" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 63" data-sep="0">▶</button></td></tr>
+                        <tr><td>Tercera</td><td>Mayor</td><td>4</td><td>Mi</td><td><button type="button" class="bb-suena" data-notas="60 64" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 64" data-sep="0">▶</button></td></tr>
+                        <tr><td>Tercera</td><td>Aumentada</td><td>5</td><td>Mi#</td><td><button type="button" class="bb-suena" data-notas="60 65" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 65" data-sep="0">▶</button></td></tr>
+                        <tr><td>Cuarta</td><td>Disminuida</td><td>4</td><td>Fab</td><td><button type="button" class="bb-suena" data-notas="60 64" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 64" data-sep="0">▶</button></td></tr>
+                        <tr><td>Cuarta</td><td>Justa</td><td>5</td><td>Fa</td><td><button type="button" class="bb-suena" data-notas="60 65" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 65" data-sep="0">▶</button></td></tr>
+                        <tr class="destacada"><td>Cuarta</td><td>Aumentada</td><td>6 (tritono)</td><td>Fa#</td><td><button type="button" class="bb-suena" data-notas="60 66" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 66" data-sep="0">▶</button></td></tr>
+                        <tr class="destacada"><td>Quinta</td><td>Disminuida</td><td>6 (tritono)</td><td>Solb</td><td><button type="button" class="bb-suena" data-notas="60 66" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 66" data-sep="0">▶</button></td></tr>
+                        <tr><td>Quinta</td><td>Justa</td><td>7</td><td>Sol</td><td><button type="button" class="bb-suena" data-notas="60 67" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 67" data-sep="0">▶</button></td></tr>
+                        <tr><td>Quinta</td><td>Aumentada</td><td>8</td><td>Sol#</td><td><button type="button" class="bb-suena" data-notas="60 68" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 68" data-sep="0">▶</button></td></tr>
+                        <tr><td>Sexta</td><td>Disminuida</td><td>7</td><td>Labb</td><td><button type="button" class="bb-suena" data-notas="60 67" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 67" data-sep="0">▶</button></td></tr>
+                        <tr><td>Sexta</td><td>Menor</td><td>8</td><td>Lab</td><td><button type="button" class="bb-suena" data-notas="60 68" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 68" data-sep="0">▶</button></td></tr>
+                        <tr><td>Sexta</td><td>Mayor</td><td>9</td><td>La</td><td><button type="button" class="bb-suena" data-notas="60 69" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 69" data-sep="0">▶</button></td></tr>
+                        <tr><td>Sexta</td><td>Aumentada</td><td>10</td><td>La#</td><td><button type="button" class="bb-suena" data-notas="60 70" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 70" data-sep="0">▶</button></td></tr>
+                        <tr><td>Séptima</td><td>Disminuida</td><td>9</td><td>Sibb</td><td><button type="button" class="bb-suena" data-notas="60 69" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 69" data-sep="0">▶</button></td></tr>
+                        <tr><td>Séptima</td><td>Menor</td><td>10</td><td>Sib</td><td><button type="button" class="bb-suena" data-notas="60 70" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 70" data-sep="0">▶</button></td></tr>
+                        <tr><td>Séptima</td><td>Mayor</td><td>11</td><td>Si</td><td><button type="button" class="bb-suena" data-notas="60 71" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 71" data-sep="0">▶</button></td></tr>
+                        <tr><td>Séptima</td><td>Aumentada</td><td>12</td><td>Si#</td><td><button type="button" class="bb-suena" data-notas="60 72" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 72" data-sep="0">▶</button></td></tr>
+                        <tr><td>Octava</td><td>Disminuida</td><td>11</td><td>Dob'</td><td><button type="button" class="bb-suena" data-notas="60 71" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 71" data-sep="0">▶</button></td></tr>
+                        <tr><td>Octava</td><td>Justa</td><td>12</td><td>Do'</td><td><button type="button" class="bb-suena" data-notas="60 72" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 72" data-sep="0">▶</button></td></tr>
+                        <tr><td>Octava</td><td>Aumentada</td><td>13</td><td>Do#'</td><td><button type="button" class="bb-suena" data-notas="60 73" data-sep="0.55">▶</button> <button type="button" class="bb-suena" data-notas="60 73" data-sep="0">▶</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Hay dos intervalos un poquito especiales: ¿ves los dos que están marcados en mitad de la tabla? Sí, los dos
+                de seis semitonos. Quédate de momento con que se les llama <b>tritono</b> (al fin y al cabo, seis semitonos
+                son tres tonos, ¿no?). Lo vemos enseguida.</p>
+            <p>¡Pero esto es una locura! Bueno, en parte sí, pero no es tan difícil como parece. Recuerda que las notas
+                naturales forman intervalos mayores o justos contando desde Do. Si sabemos los semitonos de un intervalo
+                mayor o justo, podemos deducir el resto así:</p>
+            <ul class="definiciones">
+                <li>Si a un intervalo <b>mayor</b> le quitamos un semitono, se convierte en <b>menor</b>. Si lo hacemos aún
+                    más grande, en <b>aumentado</b>. Y si a uno menor lo hacemos más pequeño todavía, en
+                    <b>disminuido</b>.</li>
+                <li>Los intervalos <b>justos</b>, como no pueden ser mayores ni menores, se convierten directamente en
+                    aumentados (si los hacemos más grandes) o disminuidos (si los hacemos más pequeños).</li>
+            </ul>
+            <div class="bb-escaleras" aria-label="Especies de los intervalos">
+                <div class="bb-escalera">
+                    <span class="bb-peldano">Aumentado</span><span class="bb-flecha">(1 semitono)</span>
+                    <span class="bb-peldano base">Mayor</span><span class="bb-flecha">(1 semitono)</span>
+                    <span class="bb-peldano">Menor</span><span class="bb-flecha">(1 semitono)</span>
+                    <span class="bb-peldano">Disminuido</span>
+                </div>
+                <div class="bb-escalera">
+                    <span class="bb-peldano">Aumentado</span><span class="bb-flecha">(1 semitono)</span>
+                    <span class="bb-peldano base">Justo</span><span class="bb-flecha">(1 semitono)</span>
+                    <span class="bb-peldano">Disminuido</span>
+                </div>
+            </div>
+            <p class="nota-tabla">Segundas, terceras, sextas y séptimas (izquierda); primeras, cuartas, quintas y octavas
+                (derecha). El recuadro marcado es el que sale con las notas naturales desde Do.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="con-nombre" data-nivel="B">
+            <h2 data-corto="Con nombre propio">Intervalos con nombre propio <span class="nivel b">B</span></h2>
+            <p>Hay unos poquitos intervalos que tienen nombre propio. Conviene saber de qué hablamos cuando oigas «la
+                sensible», para que no pienses que es esa vecina que sube a las diez de la noche a decirte que hacéis mucho
+                ruido:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado">
+                    <thead><tr><th>Intervalo</th><th>Semitonos</th><th>Nombre</th><th></th></tr></thead>
+                    <tbody>
+                        <tr><td>4ª aumentada / 5ª disminuida</td><td>6</td><td>Tritono</td><td><button type="button" class="bb-suena" data-notas="60 66" data-sep="0">▶</button></td></tr>
+                        <tr><td>7ª mayor</td><td>11 (la nota que está un semitono por debajo)</td><td>Sensible</td><td><button type="button" class="bb-suena" data-notas="71 72" data-sep="0.6">▶</button></td></tr>
+                        <tr><td>2ª menor</td><td>1 (la nota que está un semitono por encima)</td><td>Falsa sensible</td><td><button type="button" class="bb-suena" data-notas="73 72" data-sep="0.6">▶</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>El tritono</h3>
+            <p>¿Pero qué es esto? ¡¿El tritono?! ¡Ese nombre suena horrible!</p>
+            <p>Pues no solo el nombre. Es un intervalo inestable, tenso, que asusta a los niños músicos por las noches
+                («¡que viene el tritono!», ya sabéis…). Cuenta la leyenda que en la Edad Media se llegó a prohibir porque
+                lo asociaban al demonio: lo llamaban <i>diabolus in musica</i>, o como diríamos ahora, «el diablo en la
+                música». En resumen, una locura. <button type="button" class="bb-suena" data-notas="60 66" data-sep="0">▶</button></p>
+            <p>Pero en realidad no es tan malo. Es, simplemente, especial. Y como es especial hay que quererlo y tener más
+                cuidado con él que con los demás intervalos, que se valen por sí solos y suenan bien casi sin ayuda.
+                Aparece, además, en uno de los acordes que más se usan: el de <b>séptima de dominante</b> (o dominante, a
+                secas), que suena a algo súper complicado, pero que no es para tanto. ¡Ya lo veremos!</p>
+            <details class="saber-mas">
+                <summary>Para saber más: ¿qué pasa si le das la vuelta a un tritono? <span class="nivel m">M</span></summary>
+                <p>Vamos a coger, por ejemplo, la cuarta aumentada, que es uno de los dos tritonos. Es una cuarta, así que su
+                    <a href="#inversion">inversión</a> será… ¡una quinta! Y además es aumentada, así que la quinta será…
+                    ¡disminuida! Fácil: la inversión del primer tritono (cuarta aumentada) es una quinta disminuida.</p>
+                <p>Vamos a por el segundo: el segundo tritono es… ¿cómo? Espera… ¿una quinta disminuida? ¿Entonces la
+                    inversión de un tritono es otro tritono?</p>
+                <p>¡Terror, destrucción, muerte, música diabólica! No, nada de esto. Simplemente son matemáticas: la octava
+                    tiene 12 semitonos, y el tritono la parte justo por la mitad (6 semitonos). Es el único intervalo
+                    simétrico: por eso tiene tanto misterio.</p>
+            </details>
+            <h3>La sensible</h3>
+            <p>El segundo intervalo «importante» es la <b>sensible</b>: el intervalo de un semitono descendente, o de once
+                semitonos ascendentes, lo que prefieras. Lo importante de este intervalo es que casi siempre va a resolver
+                hacia la tónica, es decir, la sensible va a intentar subir medio tono para hacerse más estable. ¡Simplemente
+                eso! Escucha Si → Do: <button type="button" class="bb-suena" data-notas="71 72" data-sep="0.6">▶</button></p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="consonancia" data-nivel="B">
+            <h2 data-corto="Consonantes y disonantes">Intervalos consonantes y disonantes <span class="nivel b">B</span></h2>
+            <p>Algunos intervalos suenan estables y completos, y otros piden a gritos resolver hacia otro intervalo. ¿Cuáles
+                son cada uno? Muy sencillo:</p>
+            <ul class="definiciones">
+                <li><b>Consonantes:</b> los intervalos justos, y las terceras y sextas mayores y menores.
+                    <button type="button" class="bb-suena" data-notas="60 64" data-sep="0">▶</button> 3ª mayor <button type="button" class="bb-suena" data-notas="60 67" data-sep="0">▶</button> 5ª justa <button type="button" class="bb-suena" data-notas="60 69" data-sep="0">▶</button> 6ª mayor</li>
+                <li><b>Disonantes:</b> los intervalos aumentados y disminuidos, y las segundas y séptimas mayores y menores.
+                    <button type="button" class="bb-suena" data-notas="60 61" data-sep="0">▶</button> 2ª menor <button type="button" class="bb-suena" data-notas="60 71" data-sep="0">▶</button> 7ª mayor <button type="button" class="bb-suena" data-notas="60 66" data-sep="0">▶</button> tritono</li>
+                <li><b>La excepción:</b> la cuarta justa tiene sus problemas: a veces será consonante, y a veces disonante.
+                    <button type="button" class="bb-suena" data-notas="60 65" data-sep="0">▶</button></li>
+            </ul>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="compuestos" data-nivel="M">
+            <h2 data-corto="Simples y compuestos">Intervalos simples y compuestos <span class="nivel m">M</span></h2>
+            <p class="regla">Simple: no pasa de la octava. Compuesto: la sobrepasa</p>
+            <p>¿Y qué tienen de raro los intervalos compuestos? Pues que los vamos a llamar de una forma un poco peculiar.
+                El sentido común nos dice que si existen la quinta, la séptima y la octava, el intervalo de once notas será
+                la… ¿undécima? ¿onceava? No. Lo llamaremos <b>oncena</b>. Todos los intervalos compuestos que usamos
+                terminan en «-na»:</p>
+            <div class="tabla-desliza">
+                <table class="tabla-cifrado">
+                    <thead><tr><th>Notas</th><th>Nombre</th><th>Es como una…</th><th></th></tr></thead>
+                    <tbody>
+                        <tr><td>9</td><td>Novena</td><td>2ª</td><td><button type="button" class="bb-suena" data-notas="60 74" data-sep="0">▶</button></td></tr>
+                        <tr><td>11</td><td>Oncena</td><td>4ª</td><td><button type="button" class="bb-suena" data-notas="60 77" data-sep="0">▶</button></td></tr>
+                        <tr><td>13</td><td>Trecena</td><td>6ª</td><td><button type="button" class="bb-suena" data-notas="60 81" data-sep="0">▶</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>¿Y el 10? ¿Y el 12? No se usan casi nunca. Si les restas siete para obtener el intervalo simple, llegas a las
+                terceras y las quintas, que ya forman parte del acorde y son mucho más importantes. Y, como con el resto de
+                los intervalos, existen novenas, oncenas y trecenas mayores, menores, aumentadas… porque en realidad son
+                segundas, cuartas y sextas. Son las <a href="../acordes/tensiones.html">tensiones</a> de los acordes.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="inversion" data-nivel="M">
+            <h2 data-corto="Inversión">Inversión de intervalos <span class="nivel m">M</span></h2>
+            <p>¡Seguimos! Este truco nos ayudará a calcular intervalos grandes. Si tenemos que calcular un intervalo muy
+                grande (la séptima menor de Re, por ejemplo) podemos hacerlo de forma descendente mucho más fácil,
+                <b>invirtiendo</b> el intervalo, es decir, contando notas «hacia abajo»:</p>
+            <ul class="definiciones">
+                <li>La inversión de un intervalo <b>mayor</b> es uno <b>menor</b>, y la de uno menor, uno mayor.</li>
+                <li>La inversión de un intervalo <b>justo</b> es otro <b>justo</b>.</li>
+                <li>La inversión de un intervalo <b>aumentado</b> es uno <b>disminuido</b>, y la de uno disminuido, uno
+                    aumentado.</li>
+            </ul>
+            <p class="regla">Un intervalo y su inversión suman nueve</p>
+            <p>¡Ojo! No hablamos de semitonos, sino del <b>nombre</b> del intervalo: la séptima, la tercera… Entonces, la
+                séptima menor de Re, invertida, es una segunda mayor (7 + 2 = 9, y menor pasa a mayor). Es decir: la séptima
+                menor ascendente de Re es lo mismo que «bajar un tono» desde Re, o sea, <b>Do</b>.
+                <button type="button" class="bb-suena" data-notas="62 72" data-sep="0.55">▶</button></p>
+            <p>Y para intervalos todavía más grandes, mayores que la octava:</p>
+            <p class="regla">Entre un intervalo compuesto y su simple hay siete</p>
+            <p>Es decir, hablar de una oncena o de una cuarta (11 – 7 = 4) es casi lo mismo: la misma nota, una octava más
+                arriba.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="notas.html" class="anterior">← Las notas</a>
+            <a href="escalas.html" class="siguiente">Escalas →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../../js/barra_lateral.js"></script>
+        <script src="../../js/preferencias.js"></script>
+        <script src="../../js/sonido.js"></script>
+        <script src="../../js/pagina.js"></script>
+        <script src="../../js/basico.js"></script>
+        <script src="../../js/pie.js"></script>
+    </body>
+</html>

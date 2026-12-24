@@ -160,7 +160,24 @@ function posicionBajo(entrada) {
     return { trastes: afin.map((_, c) => c === mejor.c ? mejor.f : -1), dedos: afin.map((_, c) => c === mejor.c && mejor.f ? String(Math.min(mejor.f, 4)) : "-"), cuerda: 4 - mejor.c, traste: mejor.f };
 }
 // Posición de una entrada para el instrumento elegido (en el bajo, su nota del bajo)
+// Ukelele transpositor: la posición de guitarra, con sus cuatro cuerdas agudas (si ahí está el acorde entero)
+function posicionUkeleleT(entrada) {
+    const g = posicionAbierta(entrada);
+    const t = g.trastes.slice(2);
+    if (t.every(x => x >= 0)) {
+        const a = leerCifrado(entrada.acorde);
+        const notas = new Set(notasDe(t, INSTRUMENTOS.ukelelet.afinacion).map(n => n % 12));
+        const permitidas = new Set([...TIPOS[a.tipo].i.map(i => (a.raiz + i) % 12), ...(a.bajo != null ? [a.bajo] : [])]);
+        const esenciales = notasEsenciales(a.tipo).map(i => (a.raiz + i) % 12);
+        if ([...notas].every(n => permitidas.has(n)) && esenciales.every(n => notas.has(n))) {
+            const d = asignarDedos(t);
+            return { trastes: t, dedos: d.dedos, cejilla: d.cejilla };
+        }
+    }
+    return posiciones(leerCifrado(entrada.acorde), "ukelelet")[0] || { trastes: [-1, -1, -1, -1], dedos: [0, 0, 0, 0] };
+}
 function posicionPara(entrada, instrumento) {
+    if (instrumento === "ukelelet") return posicionUkeleleT(entrada);
     // si la entrada ya es del instrumento (sus propias listas), se usa tal cual
     if (ES_CALCULADO(instrumento) && entrada.trastes &&
         entrada.trastes.trim().split(/\s+/).length === INSTRUMENTOS[instrumento].afinacion.length) return posicionAbierta(entrada);
@@ -168,7 +185,8 @@ function posicionPara(entrada, instrumento) {
 }
 // Las listas de acordes del bajo son las de la guitarra (los nombres), con su nota del bajo
 // (mandolina, bouzuki, laúd: sus listas si las tienen; si no, las de guitarra con posiciones calculadas)
-const listasDe = (juego, instrumento) => juego[ES_BAJO(instrumento) || (ES_CALCULADO(instrumento) && !juego[instrumento]) ? "guitarra" : instrumento];
+// (ukelele transpositor: los acordes de guitarra, con sus cuatro cuerdas agudas)
+const listasDe = (juego, instrumento) => juego[ES_BAJO(instrumento) || instrumento === "ukelelet" || (ES_CALCULADO(instrumento) && !juego[instrumento]) ? "guitarra" : instrumento];
 
 function nombreAbierto(entrada) {
     const acorde = leerCifrado(entrada.acorde);
@@ -239,6 +257,12 @@ const FORMAS_CEJILLA = {
 };
 
 // Sube la forma abierta n trastes: lo que estaba al aire lo pisa la cejilla (dedo 1)
+// Ukelele transpositor: las formas de la guitarra, con sus cuatro cuerdas agudas
+FORMAS_CEJILLA.ukelelet = FORMAS_CEJILLA.guitarra.map(f => {
+    const cuatro = x => ({ trastes: x.trastes.split(" ").slice(2).join(" "), dedos: x.dedos.split(" ").slice(2).join(" ") });
+    return { ...f, mayor: cuatro(f.mayor), menor: cuatro(f.menor) };
+});
+
 // La cejilla va de la primera a la última cuerda que estaba al aire (si solo había una, hasta la 1ª).
 // Las formas sin cuerdas al aire (las móviles del laúd) solo se suben: mismos dedos, sin cejilla nueva.
 function conCejilla(forma, n) {
@@ -409,6 +433,11 @@ function botonesGruposPractica(contenedor, activos, alCambiar) {
                 if (vistos.has(nombre.lat)) return;
                 vistos.add(nombre.lat);
             }
+            if (instrumento === "ukelelet") {       // versiones de guitarra que en 4 cuerdas quedan iguales: una vez
+                const k = nombre.lat + ":" + pos.trastes.join(",");
+                if (vistos.has(k)) return;
+                vistos.add(k);
+            }
             const tarjeta = document.createElement("figure");
             tarjeta.className = "acorde-abierto";
 
@@ -436,7 +465,8 @@ function botonesGruposPractica(contenedor, activos, alCambiar) {
 
             if (calculado) {
                 // sin fotos: las de las listas son de guitarra
-            } else if (entrada.foto) {
+            } else if (entrada.foto && instrumento !== "ukelelet") {
+                // (el ukelele transpositor usa las listas de guitarra, pero no sus fotos)
                 const img = document.createElement("img");
                 img.src = raizFotos + entrada.foto;
                 img.alt = `Foto de una mano tocando ${nombre.lat}`;

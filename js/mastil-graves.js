@@ -39,6 +39,11 @@
             { n: 2, midi: 64 },
             { n: 3, midi: 60 }
         ],
+        ukelelet: [  // transpositor: con los nombres de la guitarra (Mi, Si, Sol)
+            { n: 1, midi: 64 },
+            { n: 2, midi: 59 },
+            { n: 3, midi: 55 }
+        ],
         mandolina: [ // la 3ª (Re) y la 4ª (Sol)
             { n: 3, midi: 62 },
             { n: 4, midi: 55 }
@@ -73,7 +78,7 @@
     function crear(caja) {
         INSTRUMENTO = typeof preferenciaActual === "function" ? preferenciaActual("instrumento") : "guitarra";
         CUERDAS = CUERDAS_DE[INSTRUMENTO] || CUERDAS_DE.guitarra;
-        const esUke = INSTRUMENTO === "ukelele";
+        const esUke = INSTRUMENTO === "ukelele" || INSTRUMENTO === "ukelelet";
         // data-acordes="no": solo notas (sin el acorde con cejilla de cada traste)
         const conAcordes = caja.dataset.acordes !== "no" && !esUke && INSTRUMENTO !== "bajo" && !(INSTRUMENTOS[INSTRUMENTO] && INSTRUMENTOS[INSTRUMENTO].calculado);
         // Colores propios del instrumento (data-verdes-ukelele...) o, si no hay, los generales

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Las resoluciones de blues · Teoría musical</title>
+        <meta name="description" content="Las seis formas tradicionales de resolver las blue notes de la eneáfona, en las cinco posiciones de la pentatónica.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#solista-2">Sigue tocando</a></p>
+            <h1>Las resoluciones de blues</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+
+        <div class="entradilla">
+            <p class="lema">Cuatro notas extra, seis maneras de resolverlas.</p>
+            <p>Llegamos a lo que posiblemente sea uno de los temas más complicados que te voy a contar. Si añadimos las notas que
+                suenan a blues (<i>blue notes</i>) a la pentatónica llegamos a una escala de nueve notas, la
+                <a href="blues.html#eneafona">eneáfona</a>. Y cada una de esas cuatro notas extra es una disonancia que hay que
+                saber resolver para que suene bien.</p>
+            <p>Existen seis formas de resolverlas tradicionalmente, pero luego en tu mano está experimentar y probar variaciones o
+                resoluciones nuevas. Todas están en La (la pentatónica mayor de La, con la tónica en rojo), y cada una con su botón
+                para oír la frase.</p>
+            <p class="aviso-nivel">Elige tu instrumento con el botón (<b>G</b>, <b>U</b>, <b>E</b>, <b>B</b>, <b>M</b>…) y la
+                tónica con sus botones. Como en Solista I, la tónica de la escala mayor va <b>en rojo</b> y la de su relativo menor
+                <b>con aro rojo</b>; las notas que añadimos a la pentatónica van <b>en morado</b>. En nivel <em>Aprendiz</em> (📖)
+                los diagramas llevan los grados en vez de los dedos.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="estudiar">
+            <h2 data-corto="Cómo estudiarlas">Cómo estudiar las resoluciones <span class="nivel m">M</span></h2>
+            <p>A ver, no te agobies, que nos conocemos. Son un montón de notas, sí. Y de posiciones, también. Pero poquito a poco vamos a poder con ello. Cógete una posición de la pentatónica, la que más te guste. Mi consejo personal es que sea la locria o la eólica (en las pentatónicas, la 1 y la 5), que son fáciles. Ahora coge la primera resolución para esa posición y prueba. Intenta sacarle algún sonido interesante. Estate un buen rato con ella, viendo cómo suena y qué te sale.</p>
+            <p>Ve poquito a poco, y céntrate en una posición en concreto. Yo abordé primero las tres primeras resoluciones (que son muy parecidas) con la posición locria, y luego con la posición eólica.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="primera">
+            <h2 data-corto="1 · Segunda aumentada">Primera resolución: segunda aumentada <span class="nivel m">M</span></h2>
+            <p>Esta resolución es sencilla. Consiste en sustituir la segunda mayor de la pentatónica por la segunda aumentada (subirla medio tono) y resolver en la tercera, tanto de forma ascendente como de forma descendente. Ascendente: <b>1 – #2 – 3 – 5</b>; descendente: <b>5 – #2 – 3 – 1</b>.</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="La" data-sin-relativa="" data-extra-texto="las notas de la resolución" data-frase-texto="Escuchar la resolución" data-extra="3:#2" data-quitar="2" data-frase="0 3 4 7 3 4 0"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="segunda">
+            <h2 data-corto="2 · Tercera menor">Segunda resolución: tercera menor <span class="nivel m">M</span></h2>
+            <p>Espera, espera… Si echas cuentas, una tercera menor es, exactamente, una segunda aumentada, y eso ya lo hemos visto hace un momento, ¿no? Sí y no. Es el mismo intervalo, pero no es lo mismo. ¿Recuerdas lo de «sólo puede quedar uno» de la escala mayor? Si hay una segunda aumentada no puede haber una segunda, y si hay una tercera menor, quitamos la tercera mayor. La resolución es tercera menor y segunda, y sólo funciona de forma descendente: <b>5 – b3 – 2 – 1</b>.</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="La" data-sin-relativa="" data-extra-texto="las notas de la resolución" data-frase-texto="Escuchar la resolución" data-extra="3:b3" data-quitar="4" data-frase="7 3 2 0"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="tercera">
+            <h2 data-corto="3 · Segunda aumentada y cuarta">Tercera resolución: segunda aumentada y cuarta <span class="nivel m">M</span></h2>
+            <p>Muy parecida a la primera. Simplemente añadimos una nota antes de la resolución: una cuarta, luego la segunda aumentada y resuelve en la tercera. Hacia arriba: <b>1 – 4 – #2 – 3 – 5</b>; hacia abajo: <b>5 – 4 – #2 – 3 – 1</b>.</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="La" data-sin-relativa="" data-extra-texto="las notas de la resolución" data-frase-texto="Escuchar la resolución" data-extra="3:#2 5:4" data-quitar="2" data-frase="0 5 3 4 7 5 3 4 0"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="cuarta">
+            <h2 data-corto="4 · Todas en fila">Cuarta resolución: todas en fila y primera resolución <span class="nivel a">A</span></h2>
+            <p>Una resolución muy divertida. La gracia es tocar todas las notas entre la tercera y la quinta, y terminar con la primera resolución (segunda aumentada y tercera): <b>3 – 4 – #4 – 5 – #2 – 3</b>.</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="La" data-sin-relativa="" data-extra-texto="las notas de la resolución" data-frase-texto="Escuchar la resolución" data-extra="3:#2 5:4 6:#4" data-frase="4 5 6 7 3 4"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="quinta">
+            <h2 data-corto="5 · Rebote">Quinta resolución: rebote y primera resolución <span class="nivel a">A</span></h2>
+            <p>La más complicada. Tiene dos partes: quinta bemol, cuarta, segunda aumentada, cuarta, y la primera resolución (segunda aumentada y tercera): <b>b5 – 4 – #2 – 4 – #2 – 3</b>.</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="La" data-sin-relativa="" data-extra-texto="las notas de la resolución" data-frase-texto="Escuchar la resolución" data-extra="3:#2 5:4 6:b5" data-frase="6 5 3 5 3 4"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="sexta">
+            <h2 data-corto="6 · Las séptimas">Sexta resolución: jugando con las séptimas <span class="nivel m">M</span></h2>
+            <p>La séptima tiene mucho peso en el blues. Esta resolución consiste en dejar tal cual la posición pentatónica y añadirle una séptima menor que resuelva a la sexta o a la quinta: <b>b7 – 6 – 5</b> o <b>b7 – 5</b>.</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="La" data-sin-relativa="" data-extra-texto="las notas de la resolución" data-frase-texto="Escuchar la resolución" data-extra="10:b7" data-frase="10 9 7 10 7"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="blues.html" class="anterior">← Escalas de blues</a>
+            <a href="pentatonicas-progresiones.html" class="siguiente">Pentatónicas en progresiones →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/solista.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Acordes de jazz · Teoría musical</title>
+        <meta name="description" content="Acordes genéricos: menores de séptima, mayores y suspendidos con tensiones, con la tónica donde quieras.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#ritmico-2">Sigue tocando</a></p>
+            <h1>Acordes de jazz</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+
+        <div class="entradilla">
+            <p class="lema">Te presento a un nuevo amigo: se llama «X».</p>
+            <p>Ahora que ya sabes tocar casi cualquier acorde, vamos a empezar a hablar de Xmaj7, Xm7, Xadd9… ¿Sabes qué nota es
+                X? ¡Cualquiera! A partir de este punto, los acordes que vamos a ver pueden estar donde quieras en el mástil, para que
+                los puedas transportar a cualquier tonalidad.</p>
+            <p>Además, te dejo, al menos, dos posturas para tocarlos: una con la tónica en la 6ª cuerda y otra con la tónica en la
+                5ª. Así puedes tocar CUALQUIER acorde más o menos cerca de la zona del mástil en la que estés.</p>
+            <p class="aviso-nivel">Elige tu instrumento con el botón (<b>G</b>, <b>U</b>, <b>E</b>…) y la nota con los
+                botones de «Tónica»: todos los diagramas de la página cambian a la vez. Pulsa ▶ para oír cada postura y 📘 para
+                abrirla en el diccionario de acordes, donde tienes todas las demás.</p>
+            <p data-solo="mandolina bouzuki laud bajo">En tu instrumento estas posturas no salen de los apuntes de
+                guitarra: las calcula el diccionario, buscando las más cómodas cerca de la cejuela.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="menores">
+            <h2 data-corto="Menores extendidos">Menores extendidos <span class="nivel m">M</span></h2>
+            <p>Cualquier acorde menor diatónico puede ser de séptima. Esto no quiere decir que vaya a sonar bien, ojo, sino que no va a sonar a rayos. Pero no son los únicos menores extendidos: al armonizar las escalas menores armónica y melódica aparecen acordes <b>mmaj7</b>, a los que se les puede añadir, cómo no, la 9. También existen acordes m11 o m13, pero creo que no tienen demasiado interés por ahora (una vez más: ¡investiga si te suenan bien!).</p>
+            <div class="rt-selector" data-raiz="Do"></div>
+            <div class="rt-familia" data-tipos="m7 m9 mmaj7 mmaj9"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="mayores">
+            <h2 data-corto="Mayores extendidos">Mayores extendidos <span class="nivel m">M</span></h2>
+            <p>Aquí vuelve a pasar lo mismo. Los grados I y IV de una escala mayor pueden ser maj7, pero suele resultar raro que suenen bien en una canción cualquiera. Acostúmbrate a cómo suenan, no abuses de ellos, y utilízalos sabiamente.</p>
+            <div class="rt-familia" data-tipos="add9 6 6add9 maj7 maj9 maj13 maj7(#11) add9(#11)"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="suspendidos">
+            <h2 data-corto="Suspendidos">Suspendidos con tensiones <span class="nivel a">A</span></h2>
+            <p>Los acordes sus2 y sus4 también admiten séptimas, sextas y novenas. Suenan abiertos, «sin decidirse», y en el jazz y en el pop moderno aparecen mucho. Primero la familia del sus2:</p>
+            <div class="rt-familia" data-tipos="sus2 7sus2 maj7sus2 6sus2"></div>
+            <p>Y la del sus4:</p>
+            <div class="rt-familia" data-tipos="sus4 7sus4 maj7sus4 6(sus4) add9(sus4) (6/9)sus4"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="no-estudies">
+            <h2 data-corto="No te los estudies">No te los estudies todos <span class="nivel m">M</span></h2>
+            <p>No estudies todo esto. Repito: NO TE ESTUDIES TODOS ESTOS ACORDES. Utiliza los que quieras y necesites, y poco a poco te irán sonando las posiciones.</p>
+            <p>Si quieres ver de dónde sale cada uno (qué notas tiene y por qué se llama así), lo tienes en <a href="../entiende/index.html">Entiende</a>, en la formación de acordes; y todas las posturas, en el <a href="../acordes.html">diccionario de acordes</a>.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="caged.html" class="anterior">← El sistema CAGED</a>
+            <a href="disminuidos-aumentados.html" class="siguiente">Disminuidos y aumentados →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/ritmico.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

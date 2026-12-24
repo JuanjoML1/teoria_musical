@@ -17,7 +17,7 @@
 
 (function () {
     // Pareja con la que empieza el ejercicio en cada instrumento
-    const POR_DEFECTO = { guitarra: ["C", "G"], guitarlele: ["C", "G"], ukelele: ["C", "F"] };
+    const POR_DEFECTO = { guitarra: ["C", "G"], guitarlele: ["C", "G"], ukelele: ["C", "F"], ukelelet: ["G", "C"] };
     const TIEMPOS_POR_COMPAS = 4;
 
     function instrumentoActual() {

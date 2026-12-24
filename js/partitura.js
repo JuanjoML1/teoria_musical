@@ -19,6 +19,7 @@
         guitarra:   { instrument: "guitar", label: "Guitarra", tuning: ["E,", "A,", "D", "G", "B", "e"] },
         guitarlele: { instrument: "guitar", label: "Guitalele", tuning: ["A,", "D", "G", "c", "e", "a"] },
         ukelele:    { instrument: "violin", label: "Ukelele", tuning: ["G,", "C", "E", "A"] },
+        ukelelet:   { instrument: "violin", label: "Ukelele (transpositor)", tuning: ["D,", "G,", "B,", "E"] },   // con los nombres de la guitarra
         mandolina:  { instrument: "mandolin", label: "Mandolina", tuning: ["G,", "D", "A", "e"] },
         bouzuki:    { instrument: "violin", label: "Bouzuki", tuning: ["G,", "D", "A", "d"] },  // una octava por encima, como se escribe
         laud:       { instrument: "guitar", label: "Laúd/bandurria", tuning: ["^G,", "^C", "^F", "B", "e", "a"] }       // como la bandurria (el laúd suena una octava más grave)

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>La pentatónica · Teoría musical</title>
+        <meta name="description" content="La escala pentatónica mayor y la menor: qué notas se quitan a la escala mayor y sus cinco posiciones en tu instrumento.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#solista-1">Sigue tocando</a></p>
+            <h1>La pentatónica</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Cinco notas, cinco posiciones y todo el rock por delante.</p>
+            <p>¿Cuántas notas tiene la escala mayor? Venga, cuenta: Do, Re, Mi, Fa, Sol, La y Si. ¡Siete! ¿Y una escala
+                «pentatónica»? ¿Cuántos lados tiene un PENTÁgono? ¡Cinco! O sea, que quitándole dos notas a la escala
+                MAYOR llegamos a la pentatónica MAYOR.</p>
+            <p>Casi todo el mundo empieza por esta escala, y a lo mejor llevan razón, pero a mí me gusta más este orden:
+                una vez te sabes las posiciones de la escala mayor, casi todas las de la pentatónica son «tan sencillas» como
+                quitar dos notas.</p>
+            <p class="aviso-nivel">Esta página vale para todos los instrumentos: elige el tuyo con el botón del
+                instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>B</b>, <b>M</b>, <b>L</b>…) y los diagramas cambian solos. La tónica
+                de la escala mayor va <b>en rojo</b>, y la de su relativo menor, <b>con aro rojo</b>. En nivel
+                <em>Aprendiz</em> (📖) los diagramas llevan los grados de la escala en vez de los dedos. Pulsa ▶ para oír cada
+                posición.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="quitar">
+            <h2 data-corto="Quitando notas">Quitando notas a una escala <span class="nivel b">B</span></h2>
+            <p>¿Qué notas quitamos? Para la pentatónica mayor, la <b>cuarta</b> y la <b>séptima</b> (en Do, el Fa y el Si),
+                porque están a medio tono de una nota del acorde de la tónica (del acorde de Do mayor, en el ejemplo) y son
+                las más inestables. ¿Te suenan? ¡Son las «notas zamburguesa» de la escala mayor!</p>
+            <p class="regla sin-mayus">Pentatónica mayor: 1 – 2 – 3 – 5 – 6</p>
+            <p>Por cierto: cuando diga «pentatónica», a secas, me refiero a la pentatónica mayor. Pero ¿cuántas pentatónicas
+                hay? Muchísimas. ¿Cuántos grupos de cinco notas puedes hacer con doce? Cuando yo estudiaba (y no fue hace
+                tanto…) a esto se le llamaba «combinaciones sin repetición de 12 elementos tomados de 5 en 5». Si echas la
+                cuenta, salen <b>792</b> posibles escalas pentatónicas. Prohibido entrar en pánico: de momento, nos vamos a
+                saber solo una. El porqué de las notas que se quitan lo tienes en
+                <a href="../entiende/basico/escalas.html#pentatonica">Entiende: la pentatónica</a>.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="menor">
+            <h2 data-corto="La pentatónica menor">La pentatónica menor: el relativo <span class="nivel b">B</span></h2>
+            <p>Un relativo menor es… sabes acabar la frase, ¿verdad? Si empezamos la pentatónica mayor por la nota que está a
+                una sexta de la tónica tenemos la <b>pentatónica menor</b>. Es muy fácil: en la pentatónica mayor, es la nota
+                anterior a la tónica. Do pentatónica mayor y La pentatónica menor tienen las mismas notas, así que se tocan
+                con los mismos dibujos: de punto rojo a punto rojo, la mayor; de aro a aro, la menor.</p>
+            <p class="regla sin-mayus">Pentatónica menor: 1 – b3 – 4 – 5 – b7</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="posiciones">
+            <h2 data-corto="Las cinco posiciones">Las cinco posiciones <span class="nivel b">B</span></h2>
+            <p>Igual que había siete posiciones para la escala mayor porque había siete notas, ahora hay <b>cinco</b>. Y
+                no son escalas distintas: todo es la misma pentatónica, empezando en otra nota. Al lado de cada nombre va
+                la posición de la escala mayor de la que sale. Los nombres aquí son solo informativos: no se usan para
+                nada, no te los aprendas.</p>
+            <div class="sol-posiciones" data-escala="penta" data-tonica="Sol"></div>
+            <p>Como antes, mis trucos, por si te valen:</p>
+            <ul>
+                <li>Las más importantes (si hay alguna) son la primera y la última: la de la <b>pentatónica mayor</b> y la de
+                    la <b>pentatónica menor</b>. Empieza por estas.</li>
+                <li>La segunda y la cuarta son, con mucho, las que menos se parecen a las posiciones de la escala mayor.</li>
+                <li>Estas escalas son los «andamios» sobre los que luego construimos otras. Sobre la pentatónica menor, por
+                    ejemplo, encajan el modo dórico, el frigio y el eólico: cada uno añade sus dos notas.</li>
+            </ul>
+            <h3>Todo el mástil</h3>
+            <div class="sol-mastil" data-escala="penta" data-tonica="Sol"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="solista-2.html" class="anterior">← La escala mayor en el mástil</a>
+            <a href="solista-4.html" class="siguiente">Progresiones modales →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/solista.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

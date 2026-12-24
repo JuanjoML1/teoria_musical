@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tus dos primeras escalas · Teoría musical</title>
+        <meta name="description" content="Tus dos primeras escalas para tocar solos: la escala mayor y su relativa menor en una posición, y cómo moverlas a cualquier tono, en tu instrumento.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#solista-1">Sigue tocando</a></p>
+            <h1>Tus dos primeras escalas</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+        <div class="entradilla">
+            <p class="lema">Del acorde a la melodía: tus dos primeras escalas.</p>
+            <p>El salto de tocar acordes a tocar solos, riffs, <i>licks</i> o intros (que en realidad es todo lo mismo, o
+                casi) a mí me costó mucho tiempo. No, en serio, MUCHO tiempo. Más del que me habría gustado. La idea es que
+                no te pase, así que empieza YA a tocar escalas. Algo facilito, pero empieza: tu mano se tiene que
+                acostumbrar. ¡Mucho ánimo!</p>
+            <p class="aviso-nivel">Esta página vale para todos los instrumentos: elige el tuyo con el botón del
+                instrumento (<b>G</b>, <b>U</b>, <b>E</b>, <b>B</b>, <b>M</b>, <b>L</b>…) y los diagramas cambian solos. La tónica
+                de la escala mayor va <b>en rojo</b>, y la de su relativo menor, <b>con aro rojo</b>. En nivel
+                <em>Aprendiz</em> (📖) los diagramas llevan los grados de la escala en vez de los dedos. Pulsa ▶ para oír cada
+                posición.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="antes">
+            <h2 data-corto="Antes de empezar">Antes de empezar <span class="nivel b">B</span></h2>
+            <p>Vamos a intentar hacerlo fácil, pero necesitas saber un poquito de música. Si eres capaz de responder a
+                estas preguntas, estás listo:</p>
+            <ul>
+                <li>¿Qué es la <b>tónica</b> de una escala? (Pista: nada que ver con la ginebra.)</li>
+                <li>¿Qué notas tiene la escala de <b>Do mayor</b>?</li>
+                <li>¿Qué es el <b>relativo menor</b> de una escala? ¿Cuál es el de Do mayor?</li>
+                <li>¿Qué nota suena en el quinto traste de tu cuerda más grave? ¿Y en el tercero de la siguiente?</li>
+            </ul>
+            <p>Si alguna se te atraganta, lo tienes en <a href="../entiende/basico/escalas.html">Entiende: escalas</a>,
+                en <a href="../entiende/basico/campo-armonico.html#relativos">los relativos</a> y en la tabla de notas de
+                <a href="cejilla-2.html#mueve">Acordes con cejilla II</a> (si sabes tocar acordes con cejilla, ya te sabes
+                las notas de las cuerdas graves).</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="repaso">
+            <h2 data-corto="Repaso: escala mayor">Repaso rápido: la escala mayor <span class="nivel b">B</span></h2>
+            <p>Te acuerdas de ella, ¿verdad? ¡¿VERDAD?! Con el <a href="../entiende/basico/circulo-quintas.html#alteraciones">círculo
+                de quintas</a> sacas las notas de cualquier escala mayor en un momento. Mi forma de pensar, por ejemplo, para
+                La mayor:</p>
+            <ol>
+                <li>Tiene que tener sostenidos, porque las que tienen bemoles se llaman «algo» bemol (Sib, Mib…), salvo Fa.</li>
+                <li>Cuento quintas desde Do hasta llegar a La: Sol (1), Re (2), La (3). Tres sostenidos.</li>
+                <li>Los sostenidos van, en orden, en Fa, Do y Sol. Las demás notas son naturales.</li>
+                <li>La mayor: <b>La, Si, Do#, Re, Mi, Fa#, Sol#</b>. ¡Listo!</li>
+            </ol>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="primera">
+            <h2 data-corto="Tu primera escala">Tu primera escala <span class="nivel b">B</span></h2>
+            <p>Vamos a empezar. Así de rápido. Coge tu instrumento e intenta tocar esto: es la escala de <b>Sol mayor</b>.</p>
+            <div class="sol-posiciones" data-escala="mayor" data-tonica="Sol" data-solo-una="6" data-sin-selector></div>
+            <p>¿No entiendes el dibujo? Tranquilo, te ayudo:</p>
+            <ul>
+                <li>Los puntos rojos son la <b>tónica</b>, la nota que da nombre a la escala: aquí, Sol. Si consigues que
+                    los puntos rojos estén en la nota Sol, la escala será de Sol.</li>
+                <li>El dibujo ocupa cuatro o cinco trastes, que PUEDEN SER CUALESQUIERA del mástil, según la tonalidad en la
+                    que estemos. Para Sol, el punto rojo de abajo va en el Sol de tu cuerda más grave<span
+                    data-solo="guitarra ukelelet"> (el tercer traste de la 6ª cuerda)</span>.</li>
+                <li>Cada dedo se queda <b>fijo en un traste</b> y solo cambia de cuerda: el índice toca todo lo de su traste,
+                    el corazón lo del siguiente, y así. Los números del dibujo son los dedos.</li>
+                <li>Se toca de la nota más grave a la más aguda, cuerda por cuerda, y luego de vuelta.</li>
+            </ul>
+            <p>A este dibujo le vamos a llamar de momento «escala mayor», y deberías aprendértelo antes de seguir.</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="relativo">
+            <h2 data-corto="Y la menor, de regalo">Y la menor, de regalo <span class="nivel b">B</span></h2>
+            <p>¿Cuál es el relativo menor de Sol mayor? <b>Mi menor</b>. Como comparten las mismas notas, deberían ser el
+                mismo dibujo, ¿no? Pues efectivamente: las notas con aro rojo son los Mi. Ya puedes tocar tus dos primeras
+                escalas: <b>Sol mayor</b> (de punto rojo a punto rojo) y <b>Mi menor</b> (de aro a aro).</p>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="mover">
+            <h2 data-corto="Moviendo escalas">Moviendo escalas <span class="nivel b">B</span></h2>
+            <p>¿Y si en lugar de encajar los puntos rojos en un Sol los encajamos, por ejemplo, en Si? ¡Pues tendremos la
+                escala de <b>Si mayor</b>! Y la de su relativo, Sol# menor. Es la misma forma, unos trastes más arriba.
+                Elige la tónica y mira cómo se mueve:</p>
+            <div class="sol-posiciones" data-escala="mayor" data-tonica="Si" data-solo-una="6"></div>
+            <p>Ahora que ya sabes esto, mi consejo: prueba, toca, coge una canción facilita, mira en qué tono está (por qué
+                acorde empieza) e intenta tocar con esta escala encima. Intenta que tu mano se suelte y que cada nota suene
+                bien. Cuesta, lo sé, ¡pero tú puedes! Intenta sacar la melodía de la canción, prueba cómo suena cada nota…
+                Juega un poco y pásatelo bien: merece la pena.</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="index.html#solista-1" class="anterior">← Sigue tocando</a>
+            <a href="solista-2.html" class="siguiente">La escala mayor en el mástil →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/solista.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

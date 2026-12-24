@@ -224,6 +224,9 @@ const INSTRUMENTOS = {
     guitarra:   { nombre: "Guitarra",   afinacion: [40, 45, 50, 55, 59, 64] },               // Mi La Re Sol Si Mi
     guitarlele: { nombre: "Guitalele", afinacion: [45, 50, 55, 60, 64, 69], desdeGuitarra: 5 },  // La Re Sol Do Mi La
     ukelele:    { nombre: "Ukelele",    afinacion: [67, 60, 64, 69], desdeGuitarra: 5, cuerdas: [2, 3, 4, 5] }, // Sol Do Mi La
+    // Ukelele transpositor: las mismas formas, pero con el nombre que tendrían en la guitarra
+    // (como una guitarra sin las dos cuerdas graves: Re Sol Si Mi, con la 4ª aguda)
+    ukelelet:   { nombre: "Ukelele transpositor", afinacion: [62, 55, 59, 64], desdeGuitarra: 0, cuerdas: [2, 3, 4, 5], transpositor: "ukelele" },
     bajo:       { nombre: "Bajo",       afinacion: [28, 33, 38, 43], soloNotas: true },
     // Cuerdas dobles (órdenes): cada orden cuenta como una cuerda. Sus acordes los calcula el motor.
     mandolina:  { nombre: "Mando/bouzuki", afinacion: [55, 62, 69, 76], calculado: true, caja: 7 },   // Sol Re La Mi (por quintas; el bouzuki, una octava más grave)
@@ -699,7 +702,7 @@ function posiciones(acorde, instrumento = "guitarra") {
         lista = lista.map(p => ({ ...p, formaGuitarra: formaDeGuitarra(raizGuitarra, acorde.tipo) }));
     }
 
-    if (instrumento === "ukelele") {
+    if (inst.cuerdas) {                       // ukelele (y ukelele transpositor): las 4 cuerdas agudas de la guitarra
         const f = TIPOS[acorde.tipo].i;
         const permitidas = new Set(f.map(i => (acorde.raiz + i) % 12));
         const esenciales = notasEsenciales(acorde.tipo).map(i => (acorde.raiz + i) % 12);
@@ -742,9 +745,9 @@ function posiciones(acorde, instrumento = "guitarra") {
     lista = lista.filter(p => Math.max(...p.trastes) <= TRASTE_MAXIMO);
 
     // Si no queda ninguna, se calculan (por debajo del traste 12)
-    if (!lista.length && instrumento !== "ukelele") lista = generarPosiciones(acorde, inst.afinacion);
+    if (!lista.length && !inst.cuerdas) lista = generarPosiciones(acorde, inst.afinacion);
     // Último recurso (tríadas con notas muy juntas, como la lidia o la frigia): en tres cuerdas
-    if (!lista.length && instrumento !== "ukelele") lista = generarPosiciones(acorde, inst.afinacion, 6, 3);
+    if (!lista.length && !inst.cuerdas) lista = generarPosiciones(acorde, inst.afinacion, 6, 3);
 
     lista = lista.map(p => ({ ...p, estado: estadoInversion(p.trastes, inst.afinacion, acorde.raiz, acorde.tipo) }));
 

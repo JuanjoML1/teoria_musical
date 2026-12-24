@@ -123,18 +123,25 @@ function dibujarDiagramaNotas(notas, opciones) {
     for (let c = 0; c < n; c++)
         svg.appendChild(svgEl("line", { x1: mx + c * sep, x2: mx + c * sep, y1: my, y2: my + filas * alto, class: "cuerda" }));
 
-    notas.forEach(({ c, t, dedo }) => {
+    notas.forEach(({ c, t, dedo, gris, extra, suave }) => {
         const x = mx + c * sep;
+        // nota cercana que no se toca en esta forma: círculo gris, sin número
+        if (gris) {
+            if (t > 0) svg.appendChild(svgEl("circle", { cx: x, cy: my + (t - inicio + 0.5) * alto, r: 9, class: "punto gris" }));
+            return;
+        }
         const semitonos = afinacion[c] + t - opciones.raiz;
         const intervalo = opciones.etiquetaIntervalo ? opciones.etiquetaIntervalo(semitonos) : nombreIntervalo(semitonos, opciones.tipo);
         const esRaiz = ((semitonos % 12) + 12) % 12 === 0;
+        // opciones.relativa: semitonos (desde la raíz) de una segunda nota que se marca aparte (la tónica del relativo)
+        const esRel = !esRaiz && opciones.relativa !== undefined && ((semitonos % 12) + 12) % 12 === opciones.relativa;
         if (t === 0) {
-            svg.appendChild(svgEl("circle", { cx: x, cy: my - 16, r: 6, class: "aire" + (esRaiz ? " raiz" : "") }));
+            svg.appendChild(svgEl("circle", { cx: x, cy: my - 16, r: 6, class: "aire" + (esRaiz ? " raiz" : esRel ? " relativa" : "") + (extra ? " extra" : "") }));
             if (modo === "intervalos") svg.appendChild(svgEl("text", { x, y: my - 26, class: "etiqueta-aire" }, intervalo));
             return;
         }
         const y = my + (t - inicio + 0.5) * alto;
-        svg.appendChild(svgEl("circle", { cx: x, cy: y, r: 10, class: "punto" + (esRaiz ? " raiz" : "") }));
+        svg.appendChild(svgEl("circle", { cx: x, cy: y, r: 10, class: "punto" + (esRaiz ? " raiz" : esRel ? " relativa" : "") + (extra ? " extra" : "") + (suave ? " suave" : "") }));
         const etiqueta = modo === "intervalos" ? intervalo : (dedo || "");
         const largo = String(etiqueta).length;
         if (etiqueta !== "") svg.appendChild(svgEl("text", { x, y: y + (largo > 2 ? 4 : 5), class: "etiqueta" + (largo > 2 ? " larga" : (largo > 1 ? " media" : "")) }, etiqueta));

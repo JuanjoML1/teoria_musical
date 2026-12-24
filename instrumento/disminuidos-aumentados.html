@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Disminuidos y aumentados · Teoría musical</title>
+        <meta name="description" content="Los acordes simétricos: sólo hay tres acordes disminuidos de séptima y cuatro aumentados.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#ritmico-2">Sigue tocando</a></p>
+            <h1>Disminuidos y aumentados</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+
+        <div class="entradilla">
+            <p class="lema">Cuatro acordes en uno (o tres en uno).</p>
+            <p>Los disminuidos y los aumentados se forman apilando siempre el mismo intervalo. Por eso son simétricos: si
+                mueves la postura un trozo fijo del mástil, sale el mismo acorde con otro nombre.</p>
+            <p class="aviso-nivel">Elige tu instrumento con el botón (<b>G</b>, <b>U</b>, <b>E</b>…) y la nota con los
+                botones de «Tónica»: todos los diagramas de la página cambian a la vez. Pulsa ▶ para oír cada postura y 📘 para
+                abrirla en el diccionario de acordes, donde tienes todas las demás.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="disminuidos">
+            <h2 data-corto="Disminuidos">Disminuidos de séptima <span class="nivel a">A</span></h2>
+            <p>Si has llegado hasta aquí, igual lo que te voy a contar ya lo sabes (de hecho, deberías…), pero así repasamos. Los acordes disminuidos son simétricos por terceras menores, es decir, cada tres semitonos se repiten, por lo cual sólo existen <b>tres</b> acordes disminuidos de séptima disminuida, que es como se llaman en realidad.</p>
+            <p>La equivalencia entre ellos es esta. Cada fila es el mismo acorde:</p>
+            <table class="rt-simetria">
+                <tr><th></th><th>+3 semitonos</th><th>+6</th><th>+9</th></tr>
+                <tr><td>Doº7</td><td>Mibº7</td><td>Fa#º7</td><td>Laº7</td></tr>
+                <tr><td>Do#º7</td><td>Miº7</td><td>Solº7</td><td>Sibº7</td></tr>
+                <tr><td>Reº7</td><td>Faº7</td><td>Labº7</td><td>Siº7</td></tr>
+            </table>
+            <p>En la guitarra eso quiere decir que una postura de disminuido, subida tres trastes, es <b>otra inversión del mismo
+                acorde</b>. Una postura te vale para cuatro acordes.</p>
+            <div class="rt-selector" data-raiz="Do"></div>
+            <div class="rt-familia" data-tipos="dim7" data-max="4"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="aumentados">
+            <h2 data-corto="Aumentados">Aumentados <span class="nivel a">A</span></h2>
+            <p>Otra tanda de acordes raros (por cierto, estos no son tétradas: ¡son triádicos!). Los acordes aumentados son muy bonitos, y en música indie aparecen de vez en cuando. También pueden ser sustitutos de una dominante, o cosas más raras: ¡investiga y estudia!</p>
+            <p>También les pasa como a los disminuidos: como se forman apilando dos veces el mismo intervalo (en este caso, terceras mayores), se repiten cada cuatro semitonos, y en realidad sólo existen <b>cuatro</b> acordes aumentados:</p>
+            <table class="rt-simetria">
+                <tr><th></th><th>+4 semitonos</th><th>+8</th></tr>
+                <tr><td>Do+</td><td>Mi+</td><td>Sol#+</td></tr>
+                <tr><td>Do#+</td><td>Fa+</td><td>La+</td></tr>
+                <tr><td>Re+</td><td>Fa#+</td><td>La#+</td></tr>
+                <tr><td>Mib+</td><td>Sol+</td><td>Si+</td></tr>
+            </table>
+            <div class="rt-familia" data-tipos="aug aug(add9) maj7(#5)" data-max="3"></div>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="acordes-jazz.html" class="anterior">← Acordes de jazz</a>
+            <a href="dominantes-extendidos.html" class="siguiente">Dominantes extendidos →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/ritmico.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

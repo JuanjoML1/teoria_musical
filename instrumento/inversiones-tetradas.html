@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Inversiones de tétradas · Teoría musical</title>
+        <meta name="description" content="Acordes maj7, m7, 7 y m7b5 en posición fundamental y en sus tres inversiones, por juegos de cuerdas.">
+        <link rel="stylesheet" href="../css/colores.css">
+        <link rel="stylesheet" href="../css/estilo.css">
+        <link rel="stylesheet" href="../css/estilo-texto.css">
+        <link rel="stylesheet" href="../css/teoria.css">
+        <link rel="stylesheet" href="../css/pagina.css">
+    </head>
+
+    <body class="pagina-contenido">
+
+        <header id="barra-superior">
+            <div id="lateral-controles">
+                <button id="btn-theme">🌙</button>
+                <button id="btn-portada" title="Portada" aria-label="Portada">🏠</button>
+                <button id="btn-menu" title="Apartados" aria-label="Apartados">☰</button>
+                <button id="btn-nivel" title="Nivel" aria-label="Nivel">🎸</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
+            </div>
+        </header>
+
+        <div id="barra-fija">
+            <p class="miga"><a href="../index.html">Teoría musical</a> › <a href="index.html#ritmico-2">Sigue tocando</a></p>
+            <h1>Inversiones de tétradas</h1>
+        </div>
+
+        <!-- Menú del instrumento (lo abre y cierra barra_lateral.js) -->
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Mi La Re Sol Si Mi</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele</span>
+                <small>Sol Do Mi La</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarlele">
+                <span>E · Guitalele</span>
+                <small>La Re Sol Do Mi La</small>
+            </button>
+        </div>
+
+        <!-- Menú ☰: se rellena solo con los apartados (pagina.js) -->
+        <div id="secciones-lateral"></div>
+
+
+        <div class="entradilla">
+            <p class="lema">Cuatro notas, cuatro estados.</p>
+            <p>Hace un rato veíamos las inversiones de los acordes formados por tres notas. Vamos con los de cuatro: los cuatro
+                tipos de séptima que salen al armonizar la escala mayor. Con cuatro notas hay tres inversiones: la tercera, la quinta
+                o la séptima en el bajo.</p>
+            <p class="aviso-nivel">Elige tu instrumento con el botón (<b>G</b>, <b>U</b>, <b>E</b>…) y la nota con los
+                botones de «Tónica»: todos los diagramas de la página cambian a la vez. Pulsa ▶ para oír cada postura y 📘 para
+                abrirla en el diccionario de acordes, donde tienes todas las demás.</p>
+        </div>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="maj7">
+            <h2 data-corto="maj7">Mayor séptima (maj7) <span class="nivel a">A</span></h2>
+            <div class="rt-selector" data-raiz="Do"></div>
+            <div class="rt-inversiones" data-tipo="maj7"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="m7">
+            <h2 data-corto="m7">Menor séptima (m7) <span class="nivel a">A</span></h2>
+            <div class="rt-inversiones" data-tipo="m7"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="7">
+            <h2 data-corto="7">Séptima de dominante (7) <span class="nivel a">A</span></h2>
+            <div class="rt-inversiones" data-tipo="7"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="m7b5">
+            <h2 data-corto="m7b5">Semidisminuido (m7b5) <span class="nivel a">A</span></h2>
+            <div class="rt-inversiones" data-tipo="m7b5"></div>
+        </section>
+
+        <!-- =============================================== -->
+
+        <section class="apartado" id="despedida">
+            <h2 data-corto="Despedida">Y con esto, me despido <span class="nivel a">A</span></h2>
+            <p>Y con esto, me despido. Repito: <b>no te estudies todos estos acordes</b>. Utiliza los que quieras y necesites, y poco a poco te irán sonando las posiciones. ¡Mucho ánimo, y hasta otra!</p>
+        </section>
+
+        <nav class="anterior-siguiente" aria-label="Navegación entre temas">
+            <a href="inversiones-triadas.html" class="anterior">← Inversiones de tríadas</a>
+            <a href="index.html#solista-1" class="siguiente">Sigue tocando →</a>
+        </nav>
+
+        <footer></footer>
+
+        <script src="../js/barra_lateral.js"></script>
+        <script src="../js/preferencias.js"></script>
+        <script src="../datos/acordes-guitarra.js"></script>
+        <script src="../js/motor-acordes.js"></script>
+        <script src="../js/diagrama.js"></script>
+        <script src="../js/sonido.js"></script>
+        <script src="../js/arpegios.js"></script>
+        <script src="../js/pagina.js"></script>
+        <script src="../js/ritmico.js"></script>
+        <script src="../js/pie.js"></script>
+    </body>
+</html>

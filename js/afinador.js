@@ -150,7 +150,8 @@
 
         // Botones de cuerda: se rehacen al cambiar de instrumento
         function pintarCuerdas() {
-            const instrumento = typeof preferenciaActual === "function" ? preferenciaActual("instrumento") : "guitarra";
+            // se afina el instrumento de verdad (con el transpositor encendido, el ukelele sigue siendo Sol Do Mi La)
+            const instrumento = typeof instrumentoReal === "function" ? instrumentoReal() : typeof preferenciaActual === "function" ? preferenciaActual("instrumento") : "guitarra";
             const d = Number(op.desplazamiento) || 0;
             CUERDAS = (AFINACIONES[instrumento] || AFINACIONES.guitarra).map(c =>
                 ({ ...c, midi: c.midi + d, nota: NOMBRES[(c.midi + d) % 12], en: NOMBRES_EN[(c.midi + d) % 12] }));
