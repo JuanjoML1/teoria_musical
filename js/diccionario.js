@@ -40,6 +40,27 @@ const TITULO_GRUPO = {
     calculada: ["Otras posiciones", "Más formas de tocar este acorde."]
 };
 
+/* -----------------------------------------------------
+   Enlaces con acorde e instrumento (desde los cancioneros):
+     acordes.html#Am&instrumento=ukelele&transpositor=si
+   El acorde va primero; lo demás, opcional, se guarda como
+   preferencia (se lee antes de que preferencias.js la aplique).
+   ----------------------------------------------------- */
+function leerHash() {
+    const [acorde, ...resto] = decodeURIComponent(location.hash.slice(1)).split("&");
+    const params = {};
+    resto.forEach(p => { const [k, v] = p.split("="); if (k) params[k] = v || ""; });
+    return { acorde, params };
+}
+
+function preferenciasDelHash() {
+    const { params } = leerHash();
+    if (params.instrumento) guardarPreferencia("instrumento", params.instrumento);
+    if (params.transpositor) guardarPreferencia("transpositor", params.transpositor === "si" ? "si" : "no");
+    return !!(params.instrumento || params.transpositor);
+}
+preferenciasDelHash();
+
 let acordeActual = null;
 // La misma página sirve de diccionario de arpegios (arpegios.html, con body[data-diccionario="arpegios"])
 const MODO_ARPEGIOS = document.body && document.body.dataset.diccionario === "arpegios";
@@ -276,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (MODO_ARPEGIOS) tocarArpegioActual();
         else if (listaActual[0]) tocarPosicion(listaActual[0], preferenciaActual("instrumento"));
     });
-    const inicial = leerCifrado(decodeURIComponent(location.hash.slice(1))) || leerCifrado("Do");
+    const inicial = leerCifrado(leerHash().acorde) || leerCifrado("Do");
     mostrar(inicial);
 });
 
@@ -286,6 +307,7 @@ document.addEventListener("preferencia", () => {
 });
 
 window.addEventListener("hashchange", () => {
-    const a = leerCifrado(decodeURIComponent(location.hash.slice(1)));
+    if (preferenciasDelHash()) aplicarPreferencia("instrumento", instrumentoReal());
+    const a = leerCifrado(leerHash().acorde);
     if (a) mostrar(a);
 });
